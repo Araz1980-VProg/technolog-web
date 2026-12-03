@@ -17,9 +17,9 @@ export default async function HomePage({
 }
 
 const FOUNDER = {
-  en: { badge: "Founded by Mahdi Ebrahimzadeh", text: "Chemical engineer (Sharif), ex-petrochemical process engineer and founder of a certified flow-control hardware company. Technolog is where I now build smart farm sensor and control systems.", link: "About the founder" },
-  tr: { badge: "Kurucu: Mahdi Ebrahimzadeh", text: "Kimya mühendisi (Sharif), eski petrokimya proses mühendisi ve devlet onaylı bir akış kontrol donanımı şirketinin kurucusu. Technolog’da artık akıllı tarım sensör ve kontrol sistemleri geliştiriyorum.", link: "Kurucu hakkında" },
-  fa: { badge: "بنیان‌گذار: مهدی ابراهیم‌زاده", text: "مهندس شیمی (شریف)، مهندس فرایند پیشین پتروشیمی و بنیان‌گذار یک شرکت دانش‌بنیان سخت‌افزار کنترل جریان. اکنون در تکنولاگ سامانه‌های حسگر و کنترل مزرعه هوشمند می‌سازم.", link: "درباره بنیان‌گذار" },
+  en: { badge: "Founded by Mahdi Ebrahimzadeh", text: "Chemical engineer (Sharif University of Technology), ex-petrochemical process engineer and founder of a certified flow-control hardware company. Technolog is where I now build smart farm sensor and control systems.", link: "About the founder" },
+  tr: { badge: "Kurucu: Mahdi Ebrahimzadeh", text: "Kimya mühendisi (Sharif Teknoloji Üniversitesi), eski petrokimya proses mühendisi ve devlet onaylı bir akış kontrol donanımı şirketinin kurucusu. Technolog’da artık akıllı tarım sensör ve kontrol sistemleri geliştiriyorum.", link: "Kurucu hakkında" },
+  fa: { badge: "بنیان‌گذار: مهدی ابراهیم‌زاده", text: "مهندس شیمی (دانشگاه صنعتی شریف)، مهندس فرایند پیشین پتروشیمی و بنیان‌گذار یک شرکت دانش‌بنیان سخت‌افزار کنترل جریان. اکنون در تکنولاگ سامانه‌های حسگر و کنترل مزرعه هوشمند می‌سازم.", link: "درباره بنیان‌گذار" },
 };
 
 function HomeContent({ locale }: { locale: string }) {

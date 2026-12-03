@@ -7,7 +7,7 @@
  * change; nothing is fetched, so the steps work even with very little data.
  */
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type Dispatch, type SetStateAction } from 'react';
 import type { FarmCropRow } from '@/lib/crop-types';
 import { Droplets, Wrench, Users, Wallet, CalendarDays, ClipboardCheck, Printer, Info } from 'lucide-react';
 
@@ -41,6 +41,16 @@ export interface FarmPlan {
   waterPriceTlPerM3: number;
   usdRate: number;
   crops: Record<string, CropPlan>;
+  /** % of total land per crop id (user-edited). Missing → shares the remainder equally. */
+  landPct?: Record<string, number>;
+  /** % of land for buildings, roads, tank… null/undefined → suggested from area. */
+  nonFarmPct?: number | null;
+  /** Work hours per decare for each month (index 0 = Jan), per crop id. Missing → default profile. */
+  laborMonthly?: Record<string, number[]>;
+  /** Hours one hired worker works in a month. */
+  workerHoursPerMonth?: number;
+  /** ₺ per decare per year for seeds / fertilizer / plant protection, per crop id. */
+  cropCosts?: Record<string, InputCosts>;
 }
 
 const PLAN_STORAGE_KEY = 'technolog-farm-builder-plan-v1';
@@ -55,8 +65,17 @@ type Group = 'vegetables' | 'fruits' | 'cereals' | 'pulses' | 'forage' | 'roots'
 const LABOR_HOURS_PER_DECARE: Record<Group, number> = {
   vegetables: 250, fruits: 80, cereals: 6, pulses: 15, forage: 10, roots: 120, medicinal: 150, other: 60,
 };
-const INPUTS_TL_PER_DECARE: Record<Group, number> = {
-  vegetables: 6000, fruits: 3000, cereals: 1500, pulses: 1800, forage: 1200, roots: 4000, medicinal: 3500, other: 2500,
+type InputCosts = { seed: number; fert: number; prot: number };
+/** Rough starting values, ₺ per decare per year (editable on the Budget step). */
+const INPUT_COSTS_DEFAULT: Record<Group, InputCosts> = {
+  vegetables: { seed: 2500, fert: 2000, prot: 1500 },
+  fruits: { seed: 500, fert: 1500, prot: 1000 },
+  cereals: { seed: 500, fert: 700, prot: 300 },
+  pulses: { seed: 600, fert: 700, prot: 500 },
+  forage: { seed: 400, fert: 600, prot: 200 },
+  roots: { seed: 1500, fert: 1500, prot: 1000 },
+  medicinal: { seed: 1500, fert: 1200, prot: 800 },
+  other: { seed: 800, fert: 1000, prot: 700 },
 };
 const SCHEDULE_DEFAULT: Record<Group, { start: number; duration: number }> = {
   vegetables: { start: 2, duration: 6 },
@@ -156,6 +175,17 @@ const T = {
   hiredHours: { en: 'Hired hours needed per year', tr: 'Yıllık gereken ücretli iş saati', fa: 'ساعت کار اجیر مورد نیاز در سال' },
   fte: { en: 'Full-time workers equivalent', tr: 'Tam zamanlı işçi karşılığı', fa: 'معادل کارگر تمام‌وقت' },
   wage: { en: 'Hourly wage (₺)', tr: 'Saatlik ücret (₺)', fa: 'دستمزد ساعتی (لیر)' },
+  workerHours: { en: 'Hours per hired worker per month', tr: 'İşçi başına aylık çalışma saati', fa: 'ساعت کار هر کارگر در ماه' },
+  laborTable: { en: 'Work needed per month (hours per decare — editable)', tr: 'Aylık iş ihtiyacı (dekar başına saat — düzenlenebilir)', fa: 'کار لازم در هر ماه (ساعت به ازای هر دکار — قابل ویرایش)' },
+  laborTableNote: { en: 'Starting values: typical yearly hours for the crop type, spread over its growing months (from the schedule), with planting and harvest months doubled. Change any cell.', tr: 'Başlangıç değerleri: ürün tipi için tipik yıllık saat, yetişme aylarına (takvimden) dağıtılmış; ekim ve hasat ayları iki kat. Her hücreyi değiştirebilirsiniz.', fa: 'مقادیر اولیه: ساعت کار سالانه معمول برای نوع محصول، پخش‌شده روی ماه‌های رشد (از برنامه زمانی)، با دو برابر برای ماه‌های کاشت و برداشت. هر خانه قابل تغییر است.' },
+  areaDa: { en: 'Area (da)', tr: 'Alan (da)', fa: 'مساحت (دکار)' },
+  perYear: { en: 'h/yr', tr: 'saat/yıl', fa: 'ساعت/سال' },
+  rowNeed: { en: 'Total hours', tr: 'Toplam saat', fa: 'جمع ساعت' },
+  rowOwner: { en: 'You cover', tr: 'Sizin payınız', fa: 'سهم شما' },
+  rowHired: { en: 'Hired hours', tr: 'Ücretli saat', fa: 'ساعت اجیر' },
+  rowWorkers: { en: 'Workers needed', tr: 'Gereken işçi', fa: 'کارگر لازم' },
+  peakWorkers: { en: 'Peak workers (busiest month)', tr: 'En yoğun ayda işçi', fa: 'کارگر در شلوغ‌ترین ماه' },
+  resetLabor: { en: 'Reset to typical values', tr: 'Tipik değerlere sıfırla', fa: 'بازگشت به مقادیر معمول' },
   peakNote: { en: 'Work is not even: planting and harvest months need 2–3× more hands.', tr: 'İş dengeli değildir: ekim ve hasat aylarında 2–3 kat daha fazla el gerekir.', fa: 'کار یکنواخت نیست: ماه‌های کاشت و برداشت ۲ تا ۳ برابر نیرو لازم دارند.' },
   // step 6
   s6Title: { en: 'Budget', tr: 'Bütçe', fa: 'بودجه' },
@@ -163,6 +193,16 @@ const T = {
   waterPrice: { en: 'Water cost (₺ per m³, incl. pumping energy)', tr: 'Su maliyeti (m³ başına ₺, pompa enerjisi dahil)', fa: 'هزینه آب (لیر هر متر مکعب، با انرژی پمپ)' },
   startup: { en: 'Start-up cost (one time)', tr: 'Kuruluş maliyeti (tek sefer)', fa: 'هزینه راه‌اندازی (یک‌بار)' },
   yearly: { en: 'Yearly running cost', tr: 'Yıllık işletme maliyeti', fa: 'هزینه جاری سالانه' },
+  costTable: { en: 'Yearly costs per crop', tr: 'Ürün bazında yıllık giderler', fa: 'هزینه سالانه به تفکیک محصول' },
+  costTableNote: { en: 'Seeds, fertilizer and plant protection are ₺ per decare (editable; rough starting values by crop type). Water = irrigation m³ × water price. Hired labor = hired hours from the Workforce step × hourly wage. Totals are for each crop’s own area.', tr: 'Tohum, gübre ve bitki koruma dekar başına ₺’dir (düzenlenebilir; ürün tipine göre kaba başlangıç değerleri). Su = sulama m³ × su fiyatı. Ücretli işçilik = İş Gücü adımındaki ücretli saat × saatlik ücret. Toplamlar her ürünün kendi alanı içindir.', fa: 'بذر، کود و سم به لیر برای هر دکار است (قابل ویرایش؛ مقادیر اولیه تقریبی بر اساس نوع محصول). آب = متر مکعب آبیاری × قیمت آب. کارگر اجیر = ساعت اجیر از مرحله نیروی کار × دستمزد ساعتی. جمع‌ها برای مساحت خود هر محصول است.' },
+  seed: { en: 'Seeds (₺/da)', tr: 'Tohum (₺/da)', fa: 'بذر (لیر/دکار)' },
+  fert: { en: 'Fertilizer (₺/da)', tr: 'Gübre (₺/da)', fa: 'کود (لیر/دکار)' },
+  prot: { en: 'Protection (₺/da)', tr: 'Bitki koruma (₺/da)', fa: 'سم و حفاظت (لیر/دکار)' },
+  inputsSum: { en: 'Inputs', tr: 'Girdiler', fa: 'نهاده‌ها' },
+  waterCol: { en: 'Water', tr: 'Su', fa: 'آب' },
+  laborCol: { en: 'Hired labor', tr: 'Ücretli işçilik', fa: 'کارگر اجیر' },
+  cropTotal: { en: 'Crop total', tr: 'Ürün toplamı', fa: 'جمع محصول' },
+  resetCosts: { en: 'Reset to typical values', tr: 'Tipik değerlere sıfırla', fa: 'بازگشت به مقادیر معمول' },
   inputs: { en: 'Seeds, fertilizer, plant protection', tr: 'Tohum, gübre, bitki koruma', fa: 'بذر، کود، سم' },
   water: { en: 'Water', tr: 'Su', fa: 'آب' },
   labor: { en: 'Hired labor', tr: 'Ücretli iş gücü', fa: 'نیروی کار اجیر' },
@@ -236,17 +276,92 @@ export function useFarmPlan() {
   return [plan, setPlan] as const;
 }
 
+// ---------- monthly labour profile ----------
+
+/** Default h/decare per month: yearly hours spread over the crop's active months, planting & harvest months weighted ×2. */
+function defaultLaborProfile(group: Group, start: number, duration: number): number[] {
+  const out = new Array(12).fill(0);
+  const d = Math.min(12, Math.max(1, Math.round(duration)));
+  const w = Array.from({ length: d }, (_, k) => (d > 2 && (k === 0 || k === d - 1) ? 2 : 1));
+  const sw = w.reduce((a, b) => a + b, 0);
+  for (let k = 0; k < d; k++) out[(((start + k) % 12) + 12) % 12] += Math.round((LABOR_HOURS_PER_DECARE[group] * w[k] / sw) * 10) / 10;
+  return out;
+}
+
+// ---------- land split (crop % + non-farm %) ----------
+
+/** Rough suggestion: ~400 m² for house/shed/tank/paths, between 2% and 20% of the parcel. */
+export function suggestNonFarmPct(areaM2: number | null): number {
+  if (!areaM2 || areaM2 <= 0) return 10;
+  return Math.min(20, Math.max(2, Math.round((400 / areaM2) * 100)));
+}
+
+const clampPct = (v: number) => Math.min(100, Math.max(0, Math.round(v * 10) / 10));
+
+/** Resolves the % of land for every crop and for non-farm use. */
+export function resolveLandShares(crops: FarmCropRow[], plan: FarmPlan, areaM2: number | null) {
+  const nonFarmAuto = plan.nonFarmPct === null || plan.nonFarmPct === undefined;
+  const nonFarm = nonFarmAuto ? suggestNonFarmPct(areaM2) : clampPct(plan.nonFarmPct as number);
+  const saved = plan.landPct ?? {};
+  const explicit = crops.filter((c) => saved[c.id] !== undefined);
+  const explicitSum = explicit.reduce((s, c) => s + saved[c.id], 0);
+  const free = crops.length - explicit.length;
+  const each = free > 0 ? Math.max(0, 100 - nonFarm - explicitSum) / free : 0;
+  const pct: Record<string, number> = {};
+  for (const c of crops) pct[c.id] = saved[c.id] !== undefined ? saved[c.id] : Math.round(each * 10) / 10;
+  const cropSum = crops.reduce((s, c) => s + pct[c.id], 0);
+  const total = Math.round((cropSum + nonFarm) * 10) / 10;
+  return { pct, nonFarm, nonFarmAuto, cropSum, total };
+}
+
+export function useLandShareControls(crops: FarmCropRow[], plan: FarmPlan, setPlan: Dispatch<SetStateAction<FarmPlan>>, areaM2: number | null) {
+  const shares = resolveLandShares(crops, plan, areaM2);
+  const setCrop = (id: string, v: number) =>
+    setPlan((p) => ({ ...p, landPct: { ...(p.landPct ?? {}), [id]: clampPct(v) } }));
+  const setNonFarm = (v: number | null) => setPlan((p) => ({ ...p, nonFarmPct: v === null ? null : clampPct(v) }));
+  /** Scale crop shares so crops + non-farm = 100%. */
+  const balance = () =>
+    setPlan((p) => {
+      const r = resolveLandShares(crops, p, areaM2);
+      const target = 100 - r.nonFarm;
+      const next: Record<string, number> = {};
+      if (r.cropSum > 0) for (const c of crops) next[c.id] = clampPct((r.pct[c.id] / r.cropSum) * target);
+      else for (const c of crops) next[c.id] = clampPct(target / Math.max(crops.length, 1));
+      return { ...p, landPct: next };
+    });
+  const reset = () => setPlan((p) => ({ ...p, landPct: {}, nonFarmPct: null }));
+  return { ...shares, setCrop, setNonFarm, balance, reset };
+}
+
+export const LAND_TEXT = {
+  column: { en: 'Land share (%)', tr: 'Arazi payı (%)', fa: 'سهم زمین (٪)' } as L,
+  nonFarm: { en: 'Non-farm land (%)', tr: 'Tarım dışı alan (%)', fa: 'زمین غیرزراعی (٪)' } as L,
+  nonFarmNote: {
+    en: 'Buildings, storage, water tank, roads and paths. The starting value is a rough suggestion (about 400 m², between 2% and 20% of your land). In Türkiye, building on agricultural land needs a permit and the allowed built area is limited — check with the municipality or İl Tarım Müdürlüğü.',
+    tr: 'Binalar, depo, su deposu, yollar ve patikalar. Başlangıç değeri kabaca bir öneridir (yaklaşık 400 m², arazinizin %2–%20’si arası). Türkiye’de tarım arazisine yapı izne tabidir ve yapılaşma alanı sınırlıdır — belediye veya İl Tarım Müdürlüğü ile teyit edin.',
+    fa: 'ساختمان، انبار، مخزن آب، جاده و مسیرها. مقدار اولیه یک پیشنهاد تقریبی است (حدود ۴۰۰ متر مربع، بین ۲٪ تا ۲۰٪ زمین شما). در ترکیه ساخت‌وساز روی زمین کشاورزی مجوز لازم دارد و سطح مجاز محدود است — با شهرداری یا اداره کشاورزی استان (İl Tarım) چک کنید.',
+  } as L,
+  total: { en: 'Total', tr: 'Toplam', fa: 'جمع کل' } as L,
+  mustBe100: { en: 'Crops + non-farm land must add up to 100%.', tr: 'Ürünler + tarım dışı alan toplamı %100 olmalı.', fa: 'جمع محصولات و زمین غیرزراعی باید ۱۰۰٪ شود.' } as L,
+  balance: { en: 'Fit crops to 100%', tr: 'Ürünleri %100’e uydur', fa: 'تنظیم خودکار به ۱۰۰٪' } as L,
+  reset: { en: 'Reset to suggested', tr: 'Önerilene sıfırla', fa: 'بازگشت به پیشنهاد' } as L,
+  suggested: { en: 'suggested', tr: 'önerilen', fa: 'پیشنهادی' } as L,
+};
+
 // ---------- calculations ----------
 
 function useCalc(areaM2Raw: number | null, crops: FarmCropRow[], plan: FarmPlan) {
   return useMemo(() => {
     const areaM2 = areaM2Raw && areaM2Raw > 0 ? areaM2Raw : 1000;
     const areaDa = areaM2 / 1000;
-    const n = Math.max(crops.length, 1);
-    const shareM2 = areaM2 / n;
+    const land = resolveLandShares(crops, plan, areaM2Raw);
+    const farmM2 = (areaM2 * (100 - land.nonFarm)) / 100;
+    // Normalize crop % to the farmable part so totals stay consistent even if the user's sum ≠ 100.
+    const shareOf = (id: string) => (land.cropSum > 0 ? (farmM2 * land.pct[id]) / land.cropSum : farmM2 / Math.max(crops.length, 1));
     const eff = EFFICIENCY[plan.system];
 
     const cropRows = crops.map((crop) => {
+      const shareM2 = shareOf(crop.id);
       const group = cropGroup(crop);
       const needMm = cropWaterMm(crop);
       const deficitMm = plan.system === 'rainfed' ? 0 : Math.max(0, needMm - plan.annualRainMm * (plan.greenhouse ? 0 : 0.6));
@@ -256,14 +371,23 @@ function useCalc(areaM2Raw: number | null, crops: FarmCropRow[], plan: FarmPlan)
         startMonth: SCHEDULE_DEFAULT[group].start,
         durationMonths: SCHEDULE_DEFAULT[group].duration,
       };
+      const hPerDa = plan.laborMonthly?.[crop.id] ?? defaultLaborProfile(group, cp.startMonth, cp.durationMonths);
+      const monthlyH = hPerDa.map((h) => (h || 0) * (shareM2 / 1000));
       const yieldKg = crop.yieldKgPerDecare ? crop.yieldKgPerDecare * (shareM2 / 1000) * (plan.greenhouse ? 2 : 1) : 0;
       return {
         crop,
         group,
+        shareM2,
         needMm,
         waterM3,
-        laborH: LABOR_HOURS_PER_DECARE[group] * (shareM2 / 1000),
-        inputsTl: INPUTS_TL_PER_DECARE[group] * (shareM2 / 1000),
+        hPerDa,
+        monthlyH,
+        laborH: monthlyH.reduce((a, b) => a + b, 0),
+        costDa: plan.cropCosts?.[crop.id] ?? INPUT_COSTS_DEFAULT[group],
+        inputsTl: 0,
+        waterTl: waterM3 * plan.waterPriceTlPerM3,
+        hiredH: 0,
+        laborTl: 0,
         yieldKg,
         revenueTl: yieldKg * (cp.pricePerKgTl || 0),
         plan: cp,
@@ -284,8 +408,23 @@ function useCalc(areaM2Raw: number | null, crops: FarmCropRow[], plan: FarmPlan)
     const equipmentTotal = equipment.reduce((s, e) => s + e.total, 0);
 
     const laborH = cropRows.reduce((s, r) => s + r.laborH, 0);
-    const ownerH = plan.ownerHoursPerWeek * 48;
-    const hiredH = Math.max(0, laborH - ownerH);
+    const workerHM = plan.workerHoursPerMonth && plan.workerHoursPerMonth > 0 ? plan.workerHoursPerMonth : 160;
+    const ownerHM = plan.ownerHoursPerWeek * 4;
+    const needM = Array.from({ length: 12 }, (_, m) => cropRows.reduce((sum, r) => sum + r.monthlyH[m], 0));
+    const ownerM = needM.map((h) => Math.min(h, ownerHM));
+    const hiredM = needM.map((h) => Math.max(0, h - ownerHM));
+    const workersM = hiredM.map((h) => h / workerHM);
+    const ownerH = ownerM.reduce((a, b) => a + b, 0);
+    const hiredH = hiredM.reduce((a, b) => a + b, 0);
+    const peakWorkers = Math.max(0, ...workersM);
+    const fte = hiredH / (workerHM * 12);
+    // Per-crop: inputs from editable ₺/da; hired hours split by each crop's share of that month's work.
+    for (const r of cropRows) {
+      const da = r.shareM2 / 1000;
+      r.inputsTl = (r.costDa.seed + r.costDa.fert + r.costDa.prot) * da;
+      r.hiredH = r.monthlyH.reduce((sum, h, m) => sum + (needM[m] > 0 ? (h / needM[m]) * hiredM[m] : 0), 0);
+      r.laborTl = r.hiredH * plan.wageTlPerHour;
+    }
     const inputsTl = cropRows.reduce((s, r) => s + r.inputsTl, 0);
     const waterTl = totalWaterM3 * plan.waterPriceTlPerM3;
     const laborTl = hiredH * plan.wageTlPerHour;
@@ -295,8 +434,8 @@ function useCalc(areaM2Raw: number | null, crops: FarmCropRow[], plan: FarmPlan)
 
     return {
       areaKnown: !!(areaM2Raw && areaM2Raw > 0),
-      areaM2, areaDa, shareM2, eff, cropRows, totalWaterM3, peakFlowM3h,
-      equipment, equipmentTotal, laborH, ownerH, hiredH,
+      areaM2, areaDa, farmM2, nonFarmPct: land.nonFarm, eff, cropRows, totalWaterM3, peakFlowM3h,
+      equipment, equipmentTotal, laborH, ownerH, hiredH, needM, ownerM, hiredM, workersM, peakWorkers, fte, workerHM,
       inputsTl, waterTl, laborTl, yearlyCost, revenue, result,
     };
   }, [areaM2Raw, crops, plan]);
@@ -419,9 +558,9 @@ export default function FarmPlanSteps({
                 {calc.cropRows.map((r) => (
                   <tr key={r.crop.id} className="border-b border-[#1B6C1E]/15 text-gray-200">
                     <td className="py-2">{r.crop.turkishName}</td>
-                    <td className="py-2 text-end font-mono" dir="ltr">{nf1.format(calc.shareM2 / 1000)} {t('decare')}</td>
-                    <td className="py-2 text-end font-mono" dir="ltr">{nf.format(r.needMm)}</td>
-                    <td className="py-2 text-end font-mono" dir="ltr">{nf.format(r.waterM3)}</td>
+                    <td className="py-2 text-end font-mono"><span dir="ltr">{nf1.format(r.shareM2 / 1000)} {t('decare')}</span></td>
+                    <td className="py-2 text-end font-mono"><span dir="ltr">{nf.format(r.needMm)}</span></td>
+                    <td className="py-2 text-end font-mono"><span dir="ltr">{nf.format(r.waterM3)}</span></td>
                   </tr>
                 ))}
               </tbody>
@@ -463,7 +602,7 @@ export default function FarmPlanSteps({
                   <td className="py-2">{def.name[loc]}</td>
                   <td className="py-2"><input type="number" min={0} value={item.quantity} onChange={(e) => updateEquipment(def.id, { quantity: Math.max(0, Number(e.target.value) || 0) })} className={`${input} text-end`} /></td>
                   <td className="py-2 ps-2"><input type="number" min={0} step={100} value={item.unitCostTl} onChange={(e) => updateEquipment(def.id, { unitCostTl: Math.max(0, Number(e.target.value) || 0) })} className={`${input} text-end`} /></td>
-                  <td className="py-2 text-end font-mono" dir="ltr">₺{nf.format(total)}</td>
+                  <td className="py-2 text-end font-mono"><span dir="ltr">₺{nf.format(total)}</span></td>
                 </tr>
               ))}
             </tbody>
@@ -479,19 +618,78 @@ export default function FarmPlanSteps({
 
   // ----- Step 5: Workforce -----
   if (step === 5) {
+    const months = MONTHS[loc];
+    const setCell = (id: string, base: number[], m: number, v: number) =>
+      setPlan((p) => {
+        const row = [...base];
+        row[m] = Math.max(0, v);
+        return { ...p, laborMonthly: { ...(p.laborMonthly ?? {}), [id]: row } };
+      });
+    const cell = 'w-14 rounded border border-[#1B6C1E]/40 bg-[#0D150F] px-1 py-1 text-center font-mono text-xs text-white focus:border-farmLime focus:outline-none';
+    const sumRow = (label: string, vals: number[], digits: Intl.NumberFormat, accent = false) => (
+      <tr className={`border-t border-[#1B6C1E]/20 ${accent ? 'text-farmLime' : 'text-gray-300'}`}>
+        <td className="py-1.5 pe-2 font-medium" colSpan={2}>{label}</td>
+        {vals.map((v, m) => <td key={m} className="py-1.5 text-center font-mono" dir="ltr">{v ? digits.format(v) : '–'}</td>)}
+        <td className="py-1.5 text-center font-mono" dir="ltr">{digits.format(vals.reduce((x, y) => x + y, 0))}</td>
+      </tr>
+    );
     return (
       <section>
         {header(<Users className="h-5 w-5 text-farmLime" />, t('s5Title'))}
         {noCrops}
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-3">
           <NumberField label={t('ownerHours')} value={plan.ownerHoursPerWeek} onChange={(n) => update('ownerHoursPerWeek', n)} />
+          <NumberField label={t('workerHours')} value={calc.workerHM} onChange={(n) => setPlan((p) => ({ ...p, workerHoursPerMonth: n }))} step={10} />
           <NumberField label={t('wage')} value={plan.wageTlPerHour} onChange={(n) => update('wageTlPerHour', n)} step={5} />
         </div>
+
+        {calc.cropRows.length > 0 && (
+          <div className="mt-5">
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              <h3 className="text-sm font-semibold text-white">{t('laborTable')}</h3>
+              <button type="button" onClick={() => setPlan((p) => ({ ...p, laborMonthly: {} }))} className="ms-auto rounded-md border border-[#1B6C1E]/50 px-3 py-1 text-xs text-gray-300 hover:bg-white/5">
+                {t('resetLabor')}
+              </button>
+            </div>
+            <div className="overflow-x-auto rounded-lg border border-[#1B6C1E]/30">
+              <table className="w-full min-w-[980px] text-xs">
+                <thead className="bg-[#0D150F] text-gray-400">
+                  <tr>
+                    <th className="px-2 py-2 text-start">{t('crop')}</th>
+                    <th className="px-1 py-2 text-center">{t('areaDa')}</th>
+                    {months.map((m) => <th key={m} className="px-0.5 py-2 text-center font-normal">{m.slice(0, 3)}</th>)}
+                    <th className="px-1 py-2 text-center">{t('perYear')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {calc.cropRows.map((r) => (
+                    <tr key={r.crop.id} className="border-t border-[#1B6C1E]/20">
+                      <td className="px-2 py-1.5 text-white">{r.crop.turkishName}</td>
+                      <td className="px-1 py-1.5 text-center font-mono text-gray-300" dir="ltr">{nf1.format(r.shareM2 / 1000)}</td>
+                      {r.hPerDa.map((h, m) => (
+                        <td key={m} className="px-0.5 py-1.5 text-center">
+                          <input type="number" min={0} step={1} dir="ltr" value={h} onChange={(e) => setCell(r.crop.id, r.hPerDa, m, Number(e.target.value) || 0)} className={cell} aria-label={`${r.crop.turkishName} ${months[m]}`} />
+                        </td>
+                      ))}
+                      <td className="px-1 py-1.5 text-center font-mono text-gray-300" dir="ltr">{nf.format(r.laborH)}</td>
+                    </tr>
+                  ))}
+                  {sumRow(t('rowNeed'), calc.needM, nf)}
+                  {sumRow(t('rowOwner'), calc.ownerM, nf)}
+                  {sumRow(t('rowHired'), calc.hiredM, nf, true)}
+                  {sumRow(t('rowWorkers'), calc.workersM, nf1, true)}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-xs text-gray-500">{t('laborTableNote')}</p>
+          </div>
+        )}
+
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Stat label={t('laborHours')} value={nf.format(calc.laborH)} />
-          <Stat label={t('ownerCovers')} value={nf.format(Math.min(calc.ownerH, calc.laborH))} />
           <Stat label={t('hiredHours')} value={nf.format(calc.hiredH)} accent />
-          <Stat label={t('fte')} value={nf1.format(calc.hiredH / 1800)} />
+          <Stat label={t('peakWorkers')} value={nf1.format(calc.peakWorkers)} accent />
+          <Stat label={t('fte')} value={nf1.format(calc.fte)} />
         </div>
         <p className="mt-3 text-xs text-gray-500">{t('peakNote')}</p>
       </section>
@@ -521,6 +719,63 @@ export default function FarmPlanSteps({
           </div>
         </div>
 
+        {calc.cropRows.length > 0 && (
+          <div className="mt-6">
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              <h3 className="text-sm font-semibold text-white">{t('costTable')}</h3>
+              <button type="button" onClick={() => setPlan((p) => ({ ...p, cropCosts: {} }))} className="ms-auto rounded-md border border-[#1B6C1E]/50 px-3 py-1 text-xs text-gray-300 hover:bg-white/5">
+                {t('resetCosts')}
+              </button>
+            </div>
+            <div className="overflow-x-auto rounded-lg border border-[#1B6C1E]/30">
+              <table className="w-full min-w-[860px] text-xs">
+                <thead className="bg-[#0D150F] text-gray-400">
+                  <tr>
+                    <th className="px-2 py-2 text-start">{t('crop')}</th>
+                    <th className="px-1 py-2 text-center">{t('areaDa')}</th>
+                    <th className="px-1 py-2 text-center">{t('seed')}</th>
+                    <th className="px-1 py-2 text-center">{t('fert')}</th>
+                    <th className="px-1 py-2 text-center">{t('prot')}</th>
+                    <th className="px-1 py-2 text-center">{t('inputsSum')}</th>
+                    <th className="px-1 py-2 text-center">{t('waterCol')}</th>
+                    <th className="px-1 py-2 text-center">{t('laborCol')}</th>
+                    <th className="px-1 py-2 text-center">{t('cropTotal')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {calc.cropRows.map((r) => {
+                    const setCost = (k: 'seed' | 'fert' | 'prot', v: number) =>
+                      setPlan((p) => ({ ...p, cropCosts: { ...(p.cropCosts ?? {}), [r.crop.id]: { ...r.costDa, [k]: Math.max(0, v) } } }));
+                    return (
+                      <tr key={r.crop.id} className="border-t border-[#1B6C1E]/20 text-gray-300">
+                        <td className="px-2 py-1.5 text-white">{r.crop.turkishName}</td>
+                        <td className="px-1 py-1.5 text-center font-mono" dir="ltr">{nf1.format(r.shareM2 / 1000)}</td>
+                        {(['seed', 'fert', 'prot'] as const).map((k) => (
+                          <td key={k} className="px-1 py-1.5 text-center">
+                            <input type="number" min={0} step={50} dir="ltr" value={r.costDa[k]} onChange={(e) => setCost(k, Number(e.target.value) || 0)} aria-label={`${r.crop.turkishName} ${t(k)}`} className="w-20 rounded border border-[#1B6C1E]/40 bg-[#0D150F] px-1 py-1 text-center font-mono text-xs text-white focus:border-farmLime focus:outline-none" />
+                          </td>
+                        ))}
+                        <td className="px-1 py-1.5 text-center font-mono" dir="ltr">₺{nf.format(r.inputsTl)}</td>
+                        <td className="px-1 py-1.5 text-center font-mono" dir="ltr">₺{nf.format(r.waterTl)}</td>
+                        <td className="px-1 py-1.5 text-center font-mono" dir="ltr">₺{nf.format(r.laborTl)}</td>
+                        <td className="px-1 py-1.5 text-center font-mono font-semibold text-white" dir="ltr">₺{nf.format(r.inputsTl + r.waterTl + r.laborTl)}</td>
+                      </tr>
+                    );
+                  })}
+                  <tr className="border-t border-[#1B6C1E]/40 font-semibold text-farmLime">
+                    <td className="px-2 py-2" colSpan={5}>{t('total')}</td>
+                    <td className="px-1 py-2 text-center font-mono" dir="ltr">₺{nf.format(calc.inputsTl)}</td>
+                    <td className="px-1 py-2 text-center font-mono" dir="ltr">₺{nf.format(calc.waterTl)}</td>
+                    <td className="px-1 py-2 text-center font-mono" dir="ltr">₺{nf.format(calc.laborTl)}</td>
+                    <td className="px-1 py-2 text-center font-mono" dir="ltr">₺{nf.format(calc.yearlyCost)}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-xs text-gray-500">{t('costTableNote')}</p>
+          </div>
+        )}
+
         <h3 className="mb-2 mt-6 text-sm font-semibold text-white">{t('revenue')}</h3>
         <p className="mb-2 text-xs text-gray-500">{t('revenueHint')}</p>
         {noCrops || (
@@ -538,9 +793,9 @@ export default function FarmPlanSteps({
                 {calc.cropRows.map((r) => (
                   <tr key={r.crop.id} className="border-b border-[#1B6C1E]/15 text-gray-200">
                     <td className="py-2">{r.crop.turkishName}</td>
-                    <td className="py-2 text-end font-mono" dir="ltr">{r.yieldKg ? nf.format(r.yieldKg) : '—'}</td>
+                    <td className="py-2 text-end font-mono"><span dir="ltr">{r.yieldKg ? nf.format(r.yieldKg) : '—'}</span></td>
                     <td className="py-2 ps-2"><input type="number" min={0} step={0.5} value={r.plan.pricePerKgTl} onChange={(e) => updateCrop(r.crop.id, r.plan, { pricePerKgTl: Math.max(0, Number(e.target.value) || 0) })} className={`${input} text-end`} /></td>
-                    <td className="py-2 text-end font-mono" dir="ltr">₺{nf.format(r.revenueTl)}</td>
+                    <td className="py-2 text-end font-mono"><span dir="ltr">₺{nf.format(r.revenueTl)}</span></td>
                   </tr>
                 ))}
               </tbody>
@@ -651,7 +906,7 @@ export default function FarmPlanSteps({
         </div>
         <div className={card}>
           <h3 className="mb-2 text-sm font-semibold text-farmLime">{t('s5Title')}</h3>
-          <p className="font-mono text-sm text-gray-300" dir="ltr">{nf.format(calc.laborH)} h/yr · {nf1.format(calc.hiredH / 1800)} FTE</p>
+          <p className="font-mono text-sm text-gray-300" dir="ltr">{nf.format(calc.laborH)} h/yr · {nf1.format(calc.fte)} FTE</p>
         </div>
       </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -662,5 +917,58 @@ export default function FarmPlanSteps({
       </div>
       <p className="mt-4 text-xs text-gray-500">{t('disclaimer')}</p>
     </section>
+  );
+}
+
+// ---------- land split footer (shown under the Step 2 selected-crops table) ----------
+
+export function LandShareFooter({
+  locale,
+  areaM2,
+  controls,
+}: {
+  locale: string;
+  areaM2: number | null;
+  controls: ReturnType<typeof useLandShareControls>;
+}) {
+  const loc = (['en', 'tr', 'fa'].includes(locale) ? locale : 'en') as Loc;
+  const t = (l: L) => l[loc];
+  const ok = Math.abs(controls.total - 100) < 0.05;
+  const nonFarmM2 = areaM2 && areaM2 > 0 ? Math.round((areaM2 * controls.nonFarm) / 100) : null;
+  return (
+    <div className="mt-3 space-y-3 rounded-lg border border-[#1B6C1E]/30 bg-[#0D150F] p-4 text-sm">
+      <div className="flex flex-wrap items-center gap-3">
+        <label htmlFor="nonfarm-pct" className="font-medium text-white">{t(LAND_TEXT.nonFarm)}</label>
+        <input
+          id="nonfarm-pct"
+          type="number"
+          min={0}
+          max={100}
+          step={1}
+          dir="ltr"
+          value={controls.nonFarm}
+          onChange={(e) => controls.setNonFarm(Number(e.target.value) || 0)}
+          className="w-20 rounded-md border border-[#1B6C1E]/50 bg-black/40 px-2 py-1 text-right font-mono text-white focus:border-farmLime focus:outline-none"
+        />
+        {controls.nonFarmAuto && <span className="text-xs text-gray-500">({t(LAND_TEXT.suggested)})</span>}
+        {nonFarmM2 !== null && <span className="font-mono text-xs text-gray-400" dir="ltr">≈ {nonFarmM2.toLocaleString('en-US')} m²</span>}
+      </div>
+      <p className="text-xs leading-relaxed text-gray-400">{t(LAND_TEXT.nonFarmNote)}</p>
+      <div className="flex flex-wrap items-center gap-3 border-t border-[#1B6C1E]/30 pt-3">
+        <span className="font-semibold text-white">{t(LAND_TEXT.total)}:</span>
+        <span className={`font-mono font-semibold ${ok ? 'text-farmLime' : 'text-amber-400'}`} dir="ltr">{controls.total}%</span>
+        {!ok && <span className="text-xs text-amber-400">{t(LAND_TEXT.mustBe100)}</span>}
+        <div className="ms-auto flex gap-2">
+          {!ok && (
+            <button type="button" onClick={controls.balance} className="rounded-md bg-farmGreen px-3 py-1.5 text-xs font-semibold text-white hover:bg-farmDark">
+              {t(LAND_TEXT.balance)}
+            </button>
+          )}
+          <button type="button" onClick={controls.reset} className="rounded-md border border-[#1B6C1E]/50 px-3 py-1.5 text-xs text-gray-300 hover:bg-white/5">
+            {t(LAND_TEXT.reset)}
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }

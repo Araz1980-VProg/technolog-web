@@ -205,6 +205,48 @@ export const projects: Project[] = [
     ]
   },
   {
+    slug: "windcrop-urban-wind-turbine",
+    categories: ["wind_turbine", "energy_generation", "mechatronics"],
+    title: {
+      en: "Windcrop 2–5 kW Urban Wind Turbine (HAWT)",
+      fa: "توربین بادی شهری ۲ تا ۵ کیلووات Windcrop (محور افقی)",
+      tr: "Windcrop 2–5 kW Kentsel Rüzgâr Türbini (Yatay Eksenli)"
+    },
+    summary: {
+      en: "A small horizontal-axis wind turbine for homes and small businesses, developed at Enercrop under the Windcrop brand. Design targets: 2–5 kW rated power, 3–6 polyamide/fiber blades of 3.2–6 m, a direct-drive axial-flux permanent-magnet generator (48–72 poles, 100–300 rpm, 120–240 V), cut-in wind 1–1.5 m/s, cut-out 25 m/s and survival 35 m/s, plus remote monitoring of wind, weather and turbine data. The complete nacelle, hub, rotor and tail were designed and refined in SolidWorks through four versions (V1 → 2 kW → 5 kW V3 → optimized V4), and a 5 kW industrial-scale proposal was submitted to a national renewable-energy technology program.",
+      fa: "یک توربین بادی کوچک محور افقی برای منازل و کسب‌وکارهای کوچک که در Enercrop با برند Windcrop توسعه یافت. اهداف طراحی: توان نامی ۲ تا ۵ کیلووات، ۳ تا ۶ پره پلی‌آمید/الیاف به طول ۳٫۲ تا ۶ متر، ژنراتور آهنربای دائم شار محوری با درایو مستقیم (۴۸ تا ۷۲ قطب، ۱۰۰ تا ۳۰۰ دور بر دقیقه، ۱۲۰ تا ۲۴۰ ولت)، سرعت باد شروع ۱ تا ۱٫۵، قطع ۲۵ و تحمل ۳۵ متر بر ثانیه، همراه با پایش از راه دور داده‌های باد، هوا و توربین. ناسل، هاب، روتور و دم به‌طور کامل در SolidWorks طی چهار نسخه (V1 ← ۲ کیلووات ← ۵ کیلووات V3 ← نسخه بهینه V4) طراحی و اصلاح شد و طرح ۵ کیلوواتی در مقیاس صنعتی به ستاد توسعه فناوری انرژی‌های تجدیدپذیر ارائه شد.",
+      tr: "Enercrop’ta Windcrop markasıyla geliştirilen, evler ve küçük işletmeler için küçük bir yatay eksenli rüzgâr türbini. Tasarım hedefleri: 2–5 kW nominal güç, 3,2–6 m uzunluğunda 3–6 adet poliamid/elyaf kanat, doğrudan tahrikli eksenel akılı sabit mıknatıslı jeneratör (48–72 kutup, 100–300 d/dk, 120–240 V), 1–1,5 m/s devreye girme, 25 m/s durma ve 35 m/s dayanım rüzgâr hızı; ayrıca rüzgâr, hava ve türbin verilerinin uzaktan izlenmesi. Nasel, göbek, rotor ve kuyruk SolidWorks’te dört sürümde (V1 → 2 kW → 5 kW V3 → optimize V4) eksiksiz tasarlanıp iyileştirildi ve 5 kW endüstriyel ölçekli bir öneri ulusal bir yenilenebilir enerji teknoloji programına sunuldu."
+    },
+    tags: ["HAWT", "SolidWorks", "Axial-Flux PMSG", "Wind Energy", "Telemonitoring"],
+    phases: [
+      { key: "concept", progress: 100, status: "completed" },
+      { key: "simulation", progress: 100, status: "completed" },
+      { key: "cad_design", progress: 100, status: "completed" },
+      { key: "prototyping", progress: 0, status: "pending" }
+    ]
+  },
+  {
+    slug: "axial-flux-generator-design-app",
+    categories: ["energy_generation", "software", "ai"],
+    title: {
+      en: "Axial-Flux PM Generator Design & Optimization App (MATLAB)",
+      fa: "نرم‌افزار طراحی و بهینه‌سازی ژنراتور آهنربای دائم شار محوری (MATLAB)",
+      tr: "Eksenel Akılı Sabit Mıknatıslı Jeneratör Tasarım ve Optimizasyon Uygulaması (MATLAB)"
+    },
+    summary: {
+      en: "A MATLAB tool for designing the direct-drive generator of the Windcrop turbine. It builds an analytical 2D/3D model of a surface-mounted axial-flux permanent-magnet synchronous generator (magnetic field, coil fill factor, back-EMF and its spectrum, dynamic response), then searches the design space with a genetic algorithm and sensitivity analysis to meet power, voltage and size targets. Results were checked against ANSYS Maxwell finite-element simulations of 2 kW and 5 kW machines.",
+      fa: "ابزاری در MATLAB برای طراحی ژنراتور درایو مستقیم توربین Windcrop. مدل تحلیلی دوبعدی/سه‌بعدی ژنراتور سنکرون آهنربای دائم شار محوری با آهنرباهای سطحی را می‌سازد (میدان مغناطیسی، ضریب پرشدگی کویل، ولتاژ القایی و طیف آن، پاسخ دینامیکی) و سپس با الگوریتم ژنتیک و تحلیل حساسیت فضای طراحی را برای رسیدن به اهداف توان، ولتاژ و ابعاد جست‌وجو می‌کند. نتایج با شبیه‌سازی اجزای محدود ANSYS Maxwell برای ماشین‌های ۲ و ۵ کیلوواتی مقایسه و تأیید شد.",
+      tr: "Windcrop türbininin doğrudan tahrikli jeneratörünü tasarlamak için bir MATLAB aracı. Yüzeye monteli eksenel akılı sabit mıknatıslı senkron jeneratörün analitik 2B/3B modelini kurar (manyetik alan, bobin doluluk faktörü, endüklenen gerilim ve spektrumu, dinamik yanıt), ardından güç, gerilim ve boyut hedeflerine ulaşmak için genetik algoritma ve duyarlılık analiziyle tasarım uzayını tarar. Sonuçlar 2 kW ve 5 kW makinelerin ANSYS Maxwell sonlu eleman simülasyonlarıyla karşılaştırılarak doğrulandı."
+    },
+    tags: ["MATLAB", "Genetic Algorithm", "ANSYS Maxwell", "FEM", "Electric Machines"],
+    phases: [
+      { key: "concept", progress: 100, status: "completed" },
+      { key: "simulation", progress: 100, status: "completed" },
+      { key: "ai_research", progress: 100, status: "completed" },
+      { key: "field_testing", progress: 60, status: "in_progress" }
+    ]
+  },
+  {
     slug: "technolog-minimal-lamp",
     categories: ["lighting", "home_appliances", "3d-printing"],
     title: {
@@ -247,146 +289,119 @@ export const projects: Project[] = [
     ]
   },
   {
-    slug: "ang-gas-storage-mof",
-    categories: ["energy_storage", "mechatronics"],
+    slug: "mini-stirling-engine",
+    categories: ["energy_generation", "mechatronics"],
     title: {
-      fa: "ذخیره‌سازی متان روی MOFها (ANG)",
-      en: "Adsorbed Natural Gas (ANG) via MOFs",
-      tr: "MOF'lar Üzerinde Metan Depolama (ANG)"
+      en: "Mini Stirling Engine — Built Prototype",
+      fa: "موتور استرلینگ کوچک — نمونه ساخته‌شده",
+      tr: "Mini Stirling Motoru — Üretilmiş Prototip"
     },
     summary: {
-      fa: "پروژه ANG یک سیستم پیشرفته ذخیره‌سازی گاز طبیعی است که به‌جای تکیه صرف بر فشار بالا، از فناوری جذب سطحی روی چارچوب‌های فلزی-آلی (MOF) استفاده می‌کند. این روش با افزایش چگالی ذخیره‌سازی، ایمنی مخازن را بهبود داده و نیاز به فشارهای کاری بسیار بالا را به‌طور قابل‌توجهی کاهش می‌دهد. در این پروژه، ما فرآیند کامل شامل انتخاب و سنتز جاذب‌های نانومتخلخل، طراحی سیستم‌های مکانیکی و ابزار دقیق، تا ساخت پایلوت و نمونه نهایی صنعتی را پیش می‌بریم. چالش اصلی در این مسیر، بهینه‌سازی بستر جاذب برای توزیع یکنواخت گاز و مدیریت حرارتی در حین فرآیند واجذب است. هدف نهایی، دستیابی به یک محصول صنعتی قابل‌اطمینان است که جایگزین بهینه‌ای برای مخازن CNG فعلی باشد. این طرح شامل بررسی‌های فنی دقیق برای تجاری‌سازی و تست‌های میدانی جهت اطمینان از عملکرد سیستم در شرایط واقعی است.",
-      en: "The ANG project is an advanced natural gas storage system that utilizes Adsorbed Natural Gas (ANG) technology via Metal-Organic Frameworks (MOFs) instead of high-pressure compression alone. By increasing storage density, this method enhances tank safety and reduces the required working pressures significantly. Throughout this project, we move from the selection and synthesis of nanoporous adsorbents and the design of mechanical and instrumentation systems to the development of a pilot and the final industrial prototype. The primary technical challenge lies in optimizing the adsorbent bed for uniform gas distribution and effective thermal management during the desorption process. The ultimate goal is to deliver a reliable industrial product that serves as an efficient alternative to conventional CNG tanks. This plan encompasses rigorous technical validation for commercialization and field tests to ensure operational reliability under real-world conditions.",
-      tr: "ANG projesi, sadece yüksek basınçlı sıkıştırma yerine Metal-Organik Çerçeveler (MOF) aracılığıyla Adsorbe Edilmiş Doğal Gaz (ANG) teknolojisini kullanan gelişmiş bir doğal gaz depolama sistemidir. Bu yöntem, depolama yoğunluğunu artırarak tank güvenliğini iyileştirmekte ve gerekli çalışma basınçlarını önemli ölçüde düşürmektedir. Proje boyunca, nanoporlu adsorbentlerin seçimi ve sentezinden, mekanik ve enstrümantasyon sistemlerinin tasarımına, pilot üretimden nihai endüstriyel prototip geliştirilmesine kadar ilerlemekteyiz. Temel teknik zorluk, gazın homojen dağılımı için adsorbent yatağının optimize edilmesi ve desorpsiyon işlemi sırasında termal yönetimin sağlanmasıdır. Nihai hedef, geleneksel CNG tanklarına verimli bir alternatif oluşturan güvenilir bir endüstriyel ürün sunmaktır. Bu plan, ticarileştirme için titiz teknik validasyonları ve gerçek dünya koşullarında operasyonel güvenilirliği sağlamak için saha testlerini kapsamaktadır."
+      en: "A small hot-air (Stirling) engine designed in SolidWorks through several versions (V0.1 → V1.0) with full part drawings, then machined from brass and aluminum and run as a working prototype in 2016. It was a hands-on study of heat engines for small off-grid power and solar heat use.",
+      fa: "یک موتور هوای گرم (استرلینگ) کوچک که طی چند نسخه (V0.1 ← V1.0) با نقشه کامل قطعات در SolidWorks طراحی شد، سپس از برنج و آلومینیوم ماشین‌کاری و در سال ۲۰۱۶ به‌عنوان نمونه کارا راه‌اندازی شد. یک مطالعه عملی روی موتورهای حرارتی برای تولید برق کوچک مستقل از شبکه و استفاده از گرمای خورشید.",
+      tr: "SolidWorks’te birkaç sürümde (V0.1 → V1.0) tüm parça çizimleriyle tasarlanan, ardından pirinç ve alüminyumdan işlenerek 2016’da çalışan prototip olarak çalıştırılan küçük bir sıcak hava (Stirling) motoru. Şebekeden bağımsız küçük güç üretimi ve güneş ısısı kullanımı için ısı motorları üzerine uygulamalı bir çalışma."
     },
-    tags: ["MOF", "Natural Gas", "Energy Storage", "Nanomaterials", "Process Engineering"],
+    tags: ["Stirling Engine", "SolidWorks", "Machining", "Thermodynamics"],
     phases: [
       { key: "concept", progress: 100, status: "completed" },
-      { key: "cad_design", progress: 80, status: "in_progress" },
-      { key: "prototyping", progress: 0, status: "pending" }
+      { key: "cad_design", progress: 100, status: "completed" },
+      { key: "prototyping", progress: 100, status: "completed" }
     ],
-    feasibility: {
-      estimatedCost: "Medium-High", // به دلیل هزینه‌های ساخت کپسول و جاذب MOF
-      marketReadiness: 'pilot',
-      roiPotential: "High", // به دلیل جایگزینی ایمن‌تر با CNG
-      notes: "پتانسیل بالا در بازار حمل‌ونقل عمومی و سامانه‌های توزیع گاز صنعتی. گلوگاه اقتصادی، هزینه‌ی سنتز MOF در مقیاس صنعتی است."
-    },
-    bottlenecks: [
-      { task: 'Synthesizing industrial-grade MOFs', isSolved: false },
-      { task: 'Manifold system design', isSolved: true },
-      { task: 'Thermal management during desorption', isSolved: false }
+    media: [
+      {
+        type: "image",
+        url: "/images/projects/mini-stirling.jpg",
+        alt: "Machined brass mini Stirling engine",
+        caption: { en: "The finished mini Stirling engine (2016)", fa: "موتور استرلینگ کوچک ساخته‌شده (۲۰۱۶)", tr: "Tamamlanmış mini Stirling motoru (2016)" }
+      }
     ]
   },
   {
-    slug: "pricing-bot-automation",
-    categories: ["software", "ai"],
+    slug: "ang-gas-storage-mof",
+    categories: ["energy_storage"],
     title: {
-      en: "FastAPI Automated Crypto Pricing Engine",
-      fa: "موتور خودکار استعلام قیمت صرافی با FastAPI",
-      tr: "FastAPI Otomatik Kripto Fiyat Motoru"
+      fa: "ذخیره‌سازی گاز طبیعی به روش جذب سطحی (ANG) روی MOFها",
+      en: "Adsorbed Natural Gas (ANG) Storage with MOFs — Concept",
+      tr: "MOF'larla Adsorbe Doğal Gaz (ANG) Depolama — Konsept"
     },
     summary: {
-      en: "High-performance pricing service running systemd on VPS, querying APIs with scheduled tasks and SQLite persistence.",
-      fa: "سرویس توزیع داده و استعلام لحظه‌ای قیمت روی VPS لینوکس با پردازش پس‌زمینه و ثبت SQLite.",
-      tr: "Linux VPS üzerinde systemd ile çalışan, SQLite ve zamanlanmış görevlerle fiyat takip servisi."
+      fa: "ایده‌ای در Enercrop برای ذخیره گاز طبیعی با جذب سطحی روی چارچوب‌های فلزی-آلی (MOF) به‌جای فشرده‌سازی بسیار بالا مانند CNG. فشار کاری کمتر یعنی مخازن ایمن‌تر و ارزان‌تر. در این مرحله پروپوزال فنی نوشته شد و طرح اولیه مخزن در SolidWorks آماده شد.",
+      en: "An Enercrop concept for storing natural gas by adsorption on metal-organic frameworks (MOFs) instead of very high compression as in CNG. Lower working pressure means safer, cheaper tanks. A technical proposal was written and a first tank design was drawn in SolidWorks.",
+      tr: "Doğal gazı CNG’deki gibi çok yüksek basınçla sıkıştırmak yerine metal-organik çerçeveler (MOF) üzerinde adsorpsiyonla depolamak için bir Enercrop konsepti. Daha düşük çalışma basıncı daha güvenli ve ucuz tanklar demektir. Teknik bir öneri yazıldı ve ilk tank tasarımı SolidWorks’te çizildi."
     },
-    tags: ["FastAPI", "Python", "SQLite", "Systemd"],
+    tags: ["MOF", "Natural Gas", "Energy Storage", "Adsorption", "SolidWorks"],
+    phases: [
+      { key: "concept", progress: 100, status: "completed" },
+      { key: "cad_design", progress: 30, status: "in_progress" },
+      { key: "prototyping", progress: 0, status: "pending" }
+    ],
+    bottlenecks: [
+      { task: { en: "Industrial-scale MOF supply and cost", fa: "تأمین و هزینه MOF در مقیاس صنعتی", tr: "Endüstriyel ölçekte MOF tedariki ve maliyeti" }, isSolved: false },
+      { task: { en: "Heat management during adsorption / desorption", fa: "مدیریت حرارت در جذب و واجذب", tr: "Adsorpsiyon / desorpsiyon sırasında ısı yönetimi" }, isSolved: false }
+    ]
+  },
+  {
+    slug: "instagram-price-bot",
+    categories: ["software"],
+    title: {
+      en: "Instagram Shop Price Bot (USDT → Toman)",
+      fa: "ربات قیمت‌گذاری فروشگاه اینستاگرام (تتر ← تومان)",
+      tr: "Instagram Mağaza Fiyat Botu (USDT → Toman)"
+    },
+    summary: {
+      en: "A small automation built for selling Technolog products on Instagram. The bot reads the live USDT-to-Toman rate from a website, recalculates product prices, and answers customers automatically when they ask for a price in DMs or with commands. It ran as a Python (FastAPI) service on a Linux VPS with systemd and SQLite.",
+      fa: "یک اتوماسیون کوچک برای فروش محصولات تکنولاگ در اینستاگرام. ربات نرخ لحظه‌ای تتر به تومان را از یک وب‌سایت می‌خواند، قیمت محصولات را دوباره محاسبه می‌کند و وقتی مشتری در دایرکت یا با دستور قیمت می‌پرسد، خودکار پاسخ می‌دهد. به‌صورت سرویس پایتون (FastAPI) روی VPS لینوکس با systemd و SQLite اجرا می‌شد.",
+      tr: "Technolog ürünlerini Instagram’da satmak için geliştirilmiş küçük bir otomasyon. Bot, canlı USDT-Toman kurunu bir web sitesinden okur, ürün fiyatlarını yeniden hesaplar ve müşteriler DM’de ya da komutla fiyat sorduğunda otomatik yanıt verir. Linux VPS üzerinde systemd ve SQLite ile Python (FastAPI) servisi olarak çalıştı."
+    },
+    tags: ["Python", "FastAPI", "Instagram", "SQLite", "systemd"],
     phases: [
       { key: "concept", progress: 100, status: "completed" },
       { key: "firmware", progress: 100, status: "completed" },
-      { key: "field_testing", progress: 85, status: "in_progress" }
+      { key: "field_testing", progress: 100, status: "completed" }
     ]
   },
   {
     slug: "smart-pet-fountain",
-    categories: ["mechatronics", "3d-printing", "pet_supplies", "pump_compressor"],
+    categories: ["3d-printing", "pet_supplies", "pump_compressor"],
     title: {
-      en: "Smart Hydroponic Pet Water Fountain",
-      fa: "فواره هوشمند آب حیوانات خانگی",
-      tr: "Akıllı Evcil Hayvan Su Çeşmesi"
+      en: "Pet Water Fountain (200 mm)",
+      fa: "آبخوری چرخشی حیوانات خانگی (۲۰۰ میلی‌متر)",
+      tr: "Evcil Hayvan Su Çeşmesi (200 mm)"
     },
     summary: {
-      en: "Custom 3D-designed 200mm circular pet fountain with integrated filtration, silent pump mount, and flow optimization.",
-      fa: "طراحی و نمونه‌سازی مهندسی بدنه دایره‌ای ۲۰۰ میلی‌متری با جریان آب بهینه و فیلتراسیون یکپارچه.",
-      tr: "Entegre filtreleme ve optimize edilmiş su akışına sahip 200 mm 3D tasarımlı evcil hayvan çeşmesi."
+      en: "A 200 mm round pet water fountain designed for 3D printing, with a built-in filter, a quiet pump mount and an optimized water flow path. The full design is ready in SolidWorks.",
+      fa: "آبخوری دایره‌ای ۲۰۰ میلی‌متری برای حیوانات خانگی، طراحی‌شده برای چاپ سه‌بعدی، با فیلتر داخلی، محل نصب پمپ کم‌صدا و مسیر جریان بهینه. طراحی کامل در SolidWorks آماده است.",
+      tr: "3D baskı için tasarlanmış, dahili filtreli, sessiz pompa yuvalı ve optimize su akış yollu 200 mm yuvarlak evcil hayvan su çeşmesi. Tam tasarım SolidWorks’te hazır."
     },
-    tags: ["FreeCAD", "3D Printing", "Rapid Prototyping"],
+    tags: ["SolidWorks", "3D Printing", "Product Design"],
     phases: [
       { key: "concept", progress: 100, status: "completed" },
       { key: "cad_design", progress: 100, status: "completed" },
-      { key: "prototyping", progress: 60, status: "in_progress" },
-      { key: "field_testing", progress: 0, status: "pending" }
-    ]
-  },
-  {
-    slug: "vacuum-wax-degasser",
-    categories: ["mechatronics", "workshop_tools", "pump_compressor"],
-    title: {
-      en: "Precision Wax Casting Bubble Removal Chamber",
-      fa: "محفظه حباب‌گیری وکیوم قالب‌گیری موم",
-      tr: "Hassas Mum Döküm Vakum Gaz Giderme Odası"
-    },
-    summary: {
-      en: "Custom chamber engineering to eliminate micro-bubbles during high-detail casting and resin curing.",
-      fa: "طراحی محفظه خلأ جهت حذف حباب‌های میکروسکوپی در فرایند ریخته‌گری دقیق موم و رزین.",
-      tr: "Hassas döküm işlemlerinde mikro kabarcıkları yok etmek için tasarlanmış vakum odası."
-    },
-    tags: ["Mechanical Design", "Vacuum Systems", "Casting"],
-    phases: [
-      { key: "concept", progress: 100, status: "completed" },
-      { key: "cad_design", progress: 100, status: "completed" },
-      { key: "prototyping", progress: 40, status: "in_progress" },
-      { key: "field_testing", progress: 0, status: "pending" }
-    ]
-  },
-  {
-    slug: "smart-gantry-dispenser",
-    categories: ["mechatronics", "workshop_tools", "ai", "microcontroller"],
-    title: {
-      en: "Precision Automated Gantry Dispenser",
-      fa: "سیستم هوشمند گنتری توزیع دقیق مایعات صنعتی",
-      tr: "Hassas Otomatik Sıvı Dağıtım Gantry Sistemi"
-    },
-    summary: {
-      en: "High-precision 3-axis CNC dispenser with AI surface scanning, closed-loop stepper control, and automated fluid dynamic tuning.",
-      fa: "سیستم سه‌محوره صنعتی با اسکن هوشمند سطح، کنترل حلقه بسته استپر موتورها و بهینه‌سازی دینامیک سیالات در مقیاس صنعتی.",
-      tr: "AI yüzey tarama, kapalı döngü step motor kontrolü ve akışkan dinamiği optimizasyonuna sahip 3 eksenli hassas dispenser."
-    },
-    tags: ["Mechatronics", "CNC", "Embedded Systems", "CFD", "Computer Vision"],
-    phases: [
-      { key: "ai_research", progress: 100, status: "completed" },
-      { key: "concept", progress: 100, status: "completed" },
-      { key: "simulation", progress: 100, status: "completed" },
-      { key: "cad_design", progress: 100, status: "completed" },
-      { key: "electronics", progress: 100, status: "completed" },
-      { key: "firmware", progress: 100, status: "completed" },
-      { key: "prototyping", progress: 100, status: "completed" },
-      { key: "industrial_scale", progress: 65, status: "in_progress" },
-      { key: "field_testing", progress: 0, status: "pending" }
+      { key: "prototyping", progress: 0, status: "pending" }
     ]
   },
   {
     slug: "persona-ai-assistant",
     categories: ["ai", "software"],
     title: {
-      en: "Persona — Autonomous Interactive AI Assistant",
-      fa: "پرسونا — دستیار تعاملی خودکار هوش مصنوعی",
-      tr: "Persona — Otonom Etkileşimli Yapay Zeka Asistanı"
+      en: "Persona — AI Persona Builder",
+      fa: "پرسونا — سازنده پرسونای هوش مصنوعی",
+      tr: "Persona — Yapay Zekâ Persona Oluşturucu"
     },
     summary: {
-      en: "A modular AI persona framework integrating natural conversational memory, contextual awareness, task execution pipelines, and local multi-agent orchestration for productivity and automated operations.",
-      fa: "چارچوب ماژولار هوش مصنوعی پرسونال با حافظه بلندمدت تعاملی، درک عمیق کانتکست، پایپ‌لاین اجرای خودکار تسک‌ها و مدیریت چندعاملی محلی برای اتوماسیون شخصی و شرکتی.",
-      tr: "Uzun vadeli konuşma hafızası, bağlamsal farkındalık, görev yürütme ardışık düzenleri ve yerel çoklu ajan orkestrasyonunu birleştiren modüler yapay zeka persona çerçevesi."
+      en: "An AI persona builder: it turns a person's books, speeches and articles into a conversational persona that answers in their voice and style, with long-term memory and context awareness. It works end to end and runs online on a VPS; the current low-cost server makes it slow, so performance is the next step.",
+      fa: "سازنده پرسونای هوش مصنوعی: کتاب‌ها، سخنرانی‌ها و مقالات یک شخص را به پرسونایی گفت‌وگومحور تبدیل می‌کند که با لحن و سبک او پاسخ می‌دهد و حافظه بلندمدت و درک کانتکست دارد. به‌طور کامل کار می‌کند و روی یک VPS آنلاین است؛ سرور ارزان فعلی آن را کند کرده و گام بعدی بهبود سرعت است.",
+      tr: "Bir yapay zekâ persona oluşturucu: bir kişinin kitaplarını, konuşmalarını ve makalelerini, onun sesi ve üslubuyla yanıt veren, uzun süreli hafızası ve bağlam farkındalığı olan bir sohbet personasına dönüştürür. Uçtan uca çalışıyor ve bir VPS üzerinde çevrimiçi; mevcut düşük maliyetli sunucu onu yavaşlatıyor, sıradaki adım performans."
     },
     tags: ["AI Agents", "LLM", "Orchestration", "Context Memory", "Automation", "TypeScript", "Python"],
     phases: [
       { key: "market_research", progress: 100, status: "completed" },
-      { key: "architecture_design", progress: 95, status: "in_progress" },
-      { key: "core_backend", progress: 80, status: "in_progress" },
-      { key: "ai_pipeline_rag", progress: 65, status: "in_progress" },
-      { key: "ui_integration", progress: 40, status: "in_progress" },
-      { key: "evaluation_qa", progress: 20, status: "in_progress" },
-      { key: "deployment_scale", progress: 10, status: "in_progress" }
+      { key: "architecture_design", progress: 100, status: "completed" },
+      { key: "core_backend", progress: 100, status: "completed" },
+      { key: "ai_pipeline_rag", progress: 100, status: "completed" },
+      { key: "ui_integration", progress: 80, status: "in_progress" },
+      { key: "evaluation_qa", progress: 50, status: "in_progress" },
+      { key: "deployment_scale", progress: 40, status: "in_progress" }
     ],
     bottlenecks: [
       {
@@ -411,18 +426,6 @@ export const projects: Project[] = [
       { title: "Chroma — Vector DB for RAG", url: "https://www.trychroma.com" },
       { title: "FastMCP — Model Context Protocol Framework", url: "https://gofastmcp.com" },
       { title: "Next.js", url: "https://nextjs.org" }
-    ],
-    media: [
-      {
-        type: "image",
-        url: "/images/projects/persona/hero.webp",
-        alt: "Persona AI assistant",
-        caption: {
-          en: "Persona — autonomous interactive AI assistant",
-          fa: "پرسونا — دستیار تعاملی خودکار هوش مصنوعی",
-          tr: "Persona — otonom etkileşimli yapay zeka asistanı"
-        }
-      }
     ]
   }
 ];

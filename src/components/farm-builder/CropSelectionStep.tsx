@@ -1,5 +1,6 @@
 'use client';
 
+import type React from 'react';
 import {
   useCallback,
   useEffect,
@@ -124,6 +125,14 @@ interface CropSelectionStepProps {
   labels: CropSelectionLabels;
   /** Farm center from Step 1 — enables the climate suitability score. */
   location?: FarmLocation | null;
+  /** Optional editable land-share column (% of total land per crop). */
+  landShare?: {
+    header: string;
+    pct: Record<string, number>;
+    onChange: (id: string, value: number) => void;
+  };
+  /** Rendered under the selected-crops table (non-farm land row, totals). */
+  selectedFooter?: React.ReactNode;
 }
 
 function displayText(value: string | null | undefined): string {
@@ -319,12 +328,12 @@ function SortHeader({
   const indicator = !active || dir === null ? '◇' : dir === 'asc' ? '▲' : '▼';
 
   return (
-    <th scope="col" className="px-2 py-2 text-left text-xs font-semibold text-gray-300">
+    <th scope="col" className="px-2 py-2 text-start text-xs font-semibold text-gray-300">
       <button
         type="button"
         onClick={onClick}
         className={[
-          'inline-flex items-start gap-1 text-left transition-colors hover:text-farmLime',
+          'inline-flex items-start gap-1 text-start transition-colors hover:text-farmLime',
           active ? 'text-farmLime' : '',
         ].join(' ')}
       >
@@ -340,6 +349,8 @@ function SortHeader({
 export default function CropSelectionStep({
   selectedCrops,
   onSelectedCropsChange,
+  landShare,
+  selectedFooter,
   labels,
   location = null,
 }: CropSelectionStepProps) {
@@ -597,7 +608,7 @@ export default function CropSelectionStep({
                   className="h-4 w-4 accent-farmGreen"
                 />
               </th>
-              <th scope="col" className="px-2 py-2 text-left text-xs font-semibold text-gray-300">
+              <th scope="col" className="px-2 py-2 text-start text-xs font-semibold text-gray-300">
                 {labels.columns.image}
               </th>
               <SortHeader
@@ -722,18 +733,18 @@ export default function CropSelectionStep({
                     <td className="px-2 py-2 text-gray-300">
                       {crop.category ? translateCategory(crop.category) : EMPTY}
                     </td>
-                    <td className="px-2 py-2 text-farmLime" dir="ltr">
+                    <td className="px-2 py-2 text-farmLime rtl:text-right" dir="ltr">
                       {crop.suitabilityPercent === null
                         ? EMPTY
                         : `${crop.suitabilityPercent.toLocaleString(undefined, {
                             maximumFractionDigits: 0,
                           })}%`}
                     </td>
-                    <td className="px-2 py-2 text-gray-300" dir="ltr">
+                    <td className="px-2 py-2 text-gray-300 rtl:text-right" dir="ltr">
                       {displayText(crop.waterRequirement)}
                     </td>
                     <td className="px-2 py-2 text-gray-300">{displayText(crop.cycleType)}</td>
-                    <td className="px-2 py-2 text-gray-300" dir="ltr">
+                    <td className="px-2 py-2 text-gray-300 rtl:text-right" dir="ltr">
                       {displayNumber(crop.yieldKgPerDecare)}
                     </td>
                   </tr>
@@ -765,45 +776,50 @@ export default function CropSelectionStep({
           <table className="min-w-full border-collapse text-sm">
             <thead className="bg-[#0D150F]">
               <tr className="border-b border-[#1B6C1E]/30">
-                <th scope="col" className="px-2 py-2 text-left text-xs font-semibold text-gray-300">
+                <th scope="col" className="px-2 py-2 text-start text-xs font-semibold text-gray-300">
                   {labels.columns.actions}
                 </th>
-                <th scope="col" className="px-2 py-2 text-left text-xs font-semibold text-gray-300">
+                <th scope="col" className="px-2 py-2 text-start text-xs font-semibold text-gray-300">
                   {labels.columns.image}
                 </th>
-                <th scope="col" className="px-2 py-2 text-left text-xs font-semibold text-gray-300">
+                <th scope="col" className="px-2 py-2 text-start text-xs font-semibold text-gray-300">
                   {labels.columns.turkishName}
                 </th>
-                <th scope="col" className="px-2 py-2 text-left text-xs font-semibold text-gray-300">
+                <th scope="col" className="px-2 py-2 text-start text-xs font-semibold text-gray-300">
                   {labels.columns.scientificName}
                 </th>
-                <th scope="col" className="px-2 py-2 text-left text-xs font-semibold text-gray-300">
+                <th scope="col" className="px-2 py-2 text-start text-xs font-semibold text-gray-300">
                   {labels.columns.category}
                 </th>
-                <th scope="col" className="px-2 py-2 text-left text-xs font-semibold text-gray-300">
+                <th scope="col" className="px-2 py-2 text-start text-xs font-semibold text-gray-300">
                   <HeaderCaption
                     title={labels.columns.suitability.title}
                     unit={labels.columns.suitability.unit}
                   />
                 </th>
-                <th scope="col" className="px-2 py-2 text-left text-xs font-semibold text-gray-300">
+                <th scope="col" className="px-2 py-2 text-start text-xs font-semibold text-gray-300">
                   <HeaderCaption
                     title={labels.columns.water.title}
                     unit={labels.columns.water.unit}
                   />
                 </th>
-                <th scope="col" className="px-2 py-2 text-left text-xs font-semibold text-gray-300">
+                <th scope="col" className="px-2 py-2 text-start text-xs font-semibold text-gray-300">
                   <HeaderCaption
                     title={labels.columns.yield.title}
                     unit={labels.columns.yield.unit}
                   />
                 </th>
+                {landShare && (
+                  <th scope="col" className="px-2 py-2 text-start text-xs font-semibold text-gray-300">
+                    {landShare.header}
+                  </th>
+                )}
               </tr>
             </thead>
             <tbody>
               {selectedCrops.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="px-3 py-6 text-center text-gray-500">
+                  <td colSpan={landShare ? 9 : 8} className="px-3 py-6 text-center text-gray-500">
                     {labels.selectedEmpty}
                   </td>
                 </tr>
@@ -837,24 +853,40 @@ export default function CropSelectionStep({
                   <td className="px-2 py-2 text-gray-300">
                     {crop.category ? translateCategory(crop.category) : EMPTY}
                   </td>
-                  <td className="px-2 py-2 text-farmLime" dir="ltr">
+                  <td className="px-2 py-2 text-farmLime rtl:text-right" dir="ltr">
                     {crop.suitabilityPercent === null
                       ? EMPTY
                       : `${crop.suitabilityPercent.toLocaleString(undefined, {
                           maximumFractionDigits: 0,
                         })}%`}
                   </td>
-                  <td className="px-2 py-2 text-gray-300" dir="ltr">
+                  <td className="px-2 py-2 text-gray-300 rtl:text-right" dir="ltr">
                     {displayText(crop.waterRequirement)}
                   </td>
-                  <td className="px-2 py-2 text-gray-300" dir="ltr">
+                  <td className="px-2 py-2 text-gray-300 rtl:text-right" dir="ltr">
                     {displayNumber(crop.yieldKgPerDecare)}
                   </td>
+                  {landShare && (
+                    <td className="px-2 py-2">
+                      <input
+                        type="number"
+                        min={0}
+                        max={100}
+                        step={1}
+                        dir="ltr"
+                        value={landShare.pct[crop.id] ?? 0}
+                        onChange={(e) => landShare.onChange(crop.id, Number(e.target.value) || 0)}
+                        aria-label={`${landShare.header} — ${displayText(crop.turkishName)}`}
+                        className="w-20 rounded-md border border-[#1B6C1E]/50 bg-[#0D150F] px-2 py-1 text-right font-mono text-white focus:border-farmLime focus:outline-none"
+                      />
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+        {selectedFooter}
       </div>
 
       {previewCrop && (

@@ -2,7 +2,9 @@ import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { projects, PROJECT_CATEGORIES } from '@/data/projects';
-import { ArrowLeft, ArrowRight, Tag, Layers, Cpu } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowLeft, ArrowRight, Tag, Layers, Cpu, Activity } from 'lucide-react';
+import { PHASE_CONFIG } from '@/components/ProjectProgressBar';
 import { BottlenecksSection } from '../BottlenecksSection'; // مسیر اصلاح شده
 
 export async function generateStaticParams() {
@@ -92,24 +94,68 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           </div>
         </div>
 
-        {/* جایگاه اطلاعات تکمیلی / مستندات مهندسی */}
-        <div className="bg-zinc-900/30 border border-zinc-800/80 rounded-xl p-8 space-y-4 text-center">
-          <Layers className="w-10 h-10 text-zinc-600 mx-auto" />
-          <h2 className="text-lg font-medium text-zinc-300">
-            {locale === 'fa'
-              ? 'مستندات فنی، فایل‌های CAD و دیاگرام‌ها'
-              : locale === 'tr'
-              ? 'Teknik Dokümantasyon ve CAD Dosyaları'
-              : 'Technical Documentation & CAD Schematics'}
-          </h2>
-          <p className="text-sm text-zinc-500 max-w-md mx-auto">
-            {locale === 'fa'
-              ? 'محتوا، شماتیک‌ها و گالری تصاویر این پروژه در حال تکمیل است.'
-              : locale === 'tr'
-              ? 'Bu projeye ait şemalar ve görseller yakında eklenecektir.'
-              : 'Detailed schematics, bill of materials, and media will be displayed here.'}
-          </p>
-        </div>
+        {/* Progress by phase */}
+        {project.phases && project.phases.length > 0 && (
+          <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 space-y-4">
+            <div className="flex items-center gap-2 text-sm font-semibold text-zinc-300">
+              <Activity className="w-4 h-4 text-cyan-400" />
+              <span>{locale === 'fa' ? 'وضعیت پروژه' : locale === 'tr' ? 'Proje durumu' : 'Project status'}</span>
+            </div>
+            <ul className="space-y-3">
+              {project.phases.map((phase) => {
+                const cfg = PHASE_CONFIG[phase.key];
+                if (!cfg) return null;
+                return (
+                  <li key={phase.key} className="space-y-1">
+                    <div className="flex justify-between text-xs text-zinc-400">
+                      <span>{cfg.label[locale]}</span>
+                      <span className="font-mono" dir="ltr">{Math.round(phase.progress)}%</span>
+                    </div>
+                    <div className="h-1.5 rounded-full bg-zinc-800 overflow-hidden" dir="ltr">
+                      <div className={`h-full ${cfg.color}`} style={{ width: `${phase.progress}%` }} />
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+
+        {project.bottlenecks && project.bottlenecks.length > 0 && (
+          <BottlenecksSection bottlenecks={project.bottlenecks} locale={locale} />
+        )}
+
+        {/* Media (images) or placeholder */}
+        {project.media?.some((m) => m.type === 'image') ? (
+          <div className="grid gap-4 sm:grid-cols-2">
+            {project.media
+              .filter((m): m is Extract<typeof m, { type: 'image' | 'video' }> => m.type === 'image')
+              .map((m) => (
+                <figure key={m.url} className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
+                  <Image src={m.url} alt={m.alt ?? ''} width={800} height={800} className="h-auto w-full object-cover" />
+                  {m.caption && <figcaption className="p-3 text-xs text-zinc-400">{m.caption[locale] || m.caption.en}</figcaption>}
+                </figure>
+              ))}
+          </div>
+        ) : (
+          <div className="bg-zinc-900/30 border border-zinc-800/80 rounded-xl p-8 space-y-4 text-center">
+            <Layers className="w-10 h-10 text-zinc-600 mx-auto" />
+            <h2 className="text-lg font-medium text-zinc-300">
+              {locale === 'fa'
+                ? 'مستندات فنی، فایل‌های CAD و دیاگرام‌ها'
+                : locale === 'tr'
+                ? 'Teknik Dokümantasyon ve CAD Dosyaları'
+                : 'Technical Documentation & CAD Schematics'}
+            </h2>
+            <p className="text-sm text-zinc-500 max-w-md mx-auto">
+              {locale === 'fa'
+                ? 'تصاویر و نقشه‌های این پروژه به‌زودی اضافه می‌شود.'
+                : locale === 'tr'
+                ? 'Bu projeye ait çizimler ve görseller yakında eklenecektir.'
+                : 'Drawings and photos of this project will be added soon.'}
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

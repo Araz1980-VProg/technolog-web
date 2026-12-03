@@ -110,6 +110,20 @@ const c = {
   ],
   wifiNote: { en: 'Designed for small greenhouses first, then larger farms.', tr: 'Önce küçük seralar, ardından büyük çiftlikler için tasarlandı.', fa: 'ابتدا برای گلخانه‌های کوچک و سپس مزارع بزرگ‌تر طراحی شده است.' } as L,
 
+  researchTitle: { en: 'Earlier research & proposals', tr: 'Önceki araştırmalar ve öneriler', fa: 'تحقیقات و پروپوزال‌های پیشین' } as L,
+  researchLead: {
+    en: 'Topics studied at Enercrop (2014–2021): literature review, calculations, first designs or technical proposals — not built products.',
+    tr: 'Enercrop’ta incelenen konular (2014–2021): literatür taraması, hesaplamalar, ilk tasarımlar veya teknik öneriler — üretilmiş ürünler değil.',
+    fa: 'موضوعاتی که در Enercrop بررسی شد (۲۰۱۴ تا ۲۰۲۱): مرور منابع، محاسبات، طرح‌های اولیه یا پروپوزال فنی — نه محصول ساخته‌شده.',
+  } as L,
+  research: [
+    { en: 'Tesla (bladeless) turbine', tr: 'Tesla (kanatsız) türbini', fa: 'توربین تسلا (بدون پره)' },
+    { en: 'Compressed-air energy storage (CAES) for small wind', tr: 'Küçük rüzgâr için basınçlı hava enerji depolama (CAES)', fa: 'ذخیره انرژی هوای فشرده (CAES) برای توربین‌های کوچک' },
+    { en: 'Water from wind (condensation)', tr: 'Rüzgârdan su (yoğuşma)', fa: 'تولید آب از باد (میعان)' },
+    { en: 'Smart irrigation management system (2017)', tr: 'Akıllı sulama yönetim sistemi (2017)', fa: 'سامانه هوشمند مدیریت آبیاری (۲۰۱۷)' },
+    { en: 'Android remote monitoring for plant DCS (2016)', tr: 'Tesis DCS için Android uzaktan izleme (2016)', fa: 'پایش از راه دور DCS با اندروید (۲۰۱۶)' },
+    { en: 'AVR ambient pressure sensor board', tr: 'AVR ortam basıncı sensör kartı', fa: 'برد حسگر فشار محیط با AVR' },
+  ] as L[],
   ctaTitle: { en: 'Work with the lab', tr: 'Laboratuvarla çalışın', fa: 'همکاری با آزمایشگاه' } as L,
   ctaText: {
     en: 'Looking for a pilot greenhouse, a hardware prototype or an engineer who can take a product from idea to test bench?',
@@ -257,6 +271,19 @@ export default async function LabPage({ params }: { params: Promise<{ locale: st
               </div>
             </div>
           )}
+        </section>
+
+        {/* Earlier research */}
+        <section className="space-y-4">
+          <h2 className="text-2xl font-bold text-white">{t(c.researchTitle)}</h2>
+          <p className="text-sm text-zinc-400">{t(c.researchLead)}</p>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {c.research.map((r) => (
+              <li key={r.en} className="flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950/60 px-4 py-3 text-sm text-zinc-300">
+                <Lightbulb className="h-4 w-4 shrink-0 text-amber-400" /> {t(r)}
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* CTA */}

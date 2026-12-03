@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import LandMapDrawer, { type LatLng, type LandGeoSummary } from '@/components/farm-builder/LandMapDrawer';
 import GeoSummaryCards from '@/components/farm-builder/GeoSummaryCards';
 import CropSelectionStep from '@/components/farm-builder/CropSelectionStep';
-import FarmPlanSteps, { useFarmPlan } from '@/components/farm-builder/FarmPlanSteps';
+import FarmPlanSteps, { useFarmPlan, useLandShareControls, LandShareFooter, LAND_TEXT } from '@/components/farm-builder/FarmPlanSteps';
 import type { FarmCropRow } from '@/lib/crop-types';
 import type { TapuErrorCode, TapuLookupResult } from '@/lib/tapu-types';
 
@@ -310,6 +310,9 @@ export default function FarmBuilderPage() {
     }
     return `${landDetails.province} / ${landDetails.district} — ${landDetails.ada}/${landDetails.parsel}`;
   }, [landDetails, t]);
+
+  const landControls = useLandShareControls(farmCropList, farmPlan, setFarmPlan, landAreaM2);
+  const landLoc = (locale === 'fa' || locale === 'tr' ? locale : 'en') as 'en' | 'fa' | 'tr';
 
   const handleFarmCropListChange = useCallback((crops: FarmCropRow[]) => {
     setFarmCropList(crops);
@@ -801,6 +804,12 @@ export default function FarmBuilderPage() {
               selectedCrops={farmCropList}
               onSelectedCropsChange={handleFarmCropListChange}
               location={farmLocation}
+              landShare={{ header: LAND_TEXT.column[landLoc], pct: landControls.pct, onChange: landControls.setCrop }}
+              selectedFooter={
+                farmCropList.length > 0 ? (
+                  <LandShareFooter locale={landLoc} areaM2={landAreaM2} controls={landControls} />
+                ) : null
+              }
               labels={{
                 heading: t('step2.heading'),
                 searchPlaceholder: t('step2.searchPlaceholder'),
