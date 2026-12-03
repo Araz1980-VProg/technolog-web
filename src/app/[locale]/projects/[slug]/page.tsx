@@ -94,6 +94,20 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           </div>
         </div>
 
+        {project.details && project.details.length > 0 && (
+          <section className="space-y-6">
+            <h2 className="text-xl font-bold text-zinc-100">
+              {locale === 'fa' ? 'مراحل طراحی و بهینه‌سازی' : locale === 'tr' ? 'Tasarım ve optimizasyon adımları' : 'Design & optimization steps'}
+            </h2>
+            {project.details.map((d) => (
+              <div key={d.title.en} className="space-y-2 border-s-2 border-cyan-500/40 ps-4">
+                <h3 className="font-semibold text-cyan-300">{d.title[locale] || d.title.en}</h3>
+                <p className="text-sm leading-relaxed text-zinc-300">{d.body[locale] || d.body.en}</p>
+              </div>
+            ))}
+          </section>
+        )}
+
         {/* Progress by phase */}
         {project.phases && project.phases.length > 0 && (
           <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 space-y-4">
@@ -126,13 +140,17 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
         )}
 
         {/* Media (images) or placeholder */}
-        {project.media?.some((m) => m.type === 'image') ? (
+        {project.media?.some((m) => m.type === 'image' || m.type === 'video') ? (
           <div className="grid gap-4 sm:grid-cols-2">
             {project.media
-              .filter((m): m is Extract<typeof m, { type: 'image' | 'video' }> => m.type === 'image')
+              .filter((m): m is Extract<typeof m, { type: 'image' | 'video' }> => m.type === 'image' || m.type === 'video')
               .map((m) => (
                 <figure key={m.url} className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
-                  <Image src={m.url} alt={m.alt ?? ''} width={800} height={800} className="h-auto w-full object-cover" />
+                  {m.type === 'video' ? (
+                    <video src={m.url} controls playsInline preload="metadata" className="max-h-[640px] w-full bg-black object-contain" aria-label={m.alt ?? ''} />
+                  ) : (
+                    <Image src={m.url} alt={m.alt ?? ''} width={800} height={800} className="h-auto w-full object-cover" />
+                  )}
                   {m.caption && <figcaption className="p-3 text-xs text-zinc-400">{m.caption[locale] || m.caption.en}</figcaption>}
                 </figure>
               ))}

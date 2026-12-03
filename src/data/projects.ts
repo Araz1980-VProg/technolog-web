@@ -89,6 +89,8 @@ export const PROJECT_CATEGORIES: CategoryMeta[] = [
   { id: "woodworking", label: { fa: "صنایع چوب", en: "Woodworking", tr: "Ahşap İşleri" } },
   { id: "flow_control", label: { fa: "کنترل جریان و فشار", en: "Flow & Pressure Control", tr: "Akış ve Basınç Kontrolü" } },
   { id: "agritech", label: { fa: "کشاورزی هوشمند", en: "Smart Agriculture", tr: "Akıllı Tarım" } },
+  { id: "process_engineering", label: { fa: "مهندسی و کنترل فرآیند", en: "Process Engineering & Control", tr: "Proses Mühendisliği ve Kontrol" } },
+  { id: "environment", label: { fa: "محیط زیست و آب", en: "Environment & Water", tr: "Çevre ve Su" } },
   { id: "lighting", label: { fa: "روشنایی", en: "Lighting", tr: "Aydınlatma" } },
   { id: "toys_fun", label: { fa: "اسباب بازی و سرگرمی", en: "Toys & Gadgets", tr: "Oyuncak ve Hobi" } },
 ];
@@ -105,6 +107,8 @@ export interface Project {
   resources?: Resource[];
   media?: MediaContent[];
   feasibility?: Feasibility; // بخش جدید
+  /** Longer step-by-step write-up shown on the project page. */
+  details?: { title: LocalizedText; body: LocalizedText }[];
 }
 
 export const projects: Project[] = [
@@ -157,6 +161,38 @@ export const projects: Project[] = [
       { key: "prototyping", progress: 100, status: "completed" },
       { key: "field_testing", progress: 60, status: "in_progress" },
       { key: "industrial_scale", progress: 0, status: "pending" }
+    ],
+    media: [
+      {
+        type: "image",
+        url: "/images/projects/enercrop-proportional-valve.jpg",
+        alt: "Enercrop electrical proportional valve with spec sheet",
+        caption: { en: "Built valve and its main specs", fa: "شیر ساخته‌شده و مشخصات اصلی", tr: "Üretilen valf ve temel özellikleri" }
+      },
+      {
+        type: "video",
+        url: "/videos/enercrop-proportional-valve.mp4",
+        alt: "Real proportional valve video",
+        caption: { en: "The real valve on video", fa: "ویدیوی شیر واقعی", tr: "Gerçek valfin videosu" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/valve-flow-curve.jpg",
+        alt: "Valve flow curve",
+        caption: { en: "Measured flow vs. opening (opening / closing, air)", fa: "دبی اندازه‌گیری‌شده بر حسب درصد بازشدگی (باز و بسته شدن، هوا)", tr: "Açıklığa göre ölçülen debi (açılma / kapanma, hava)" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/valve-datasheet.jpg",
+        alt: "V13901NC / V13902NC datasheet",
+        caption: { en: "Datasheet: V13901NC / V13902NC", fa: "دیتاشیت V13901NC / V13902NC", tr: "Veri sayfası: V13901NC / V13902NC" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/valve-package.jpg",
+        alt: "Valve packaging design",
+        caption: { en: "Product box design (dieline)", fa: "طراحی جعبه محصول", tr: "Ürün kutusu tasarımı" }
+      }
     ]
   },
   {
@@ -180,6 +216,56 @@ export const projects: Project[] = [
       { key: "firmware", progress: 100, status: "completed" },
       { key: "prototyping", progress: 100, status: "completed" },
       { key: "field_testing", progress: 30, status: "in_progress" }
+    ],
+    media: [
+      {
+        type: "image",
+        url: "/images/projects/mfc-board-in-case.jpg",
+        alt: "MFC board in its case",
+        caption: { en: "Final board in its 3D-printed case", fa: "برد نهایی در قاب پرینت سه‌بعدی", tr: "3D baskı kutusunda son kart" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/controller-sensor-block.jpg",
+        alt: "Machined sensor block",
+        caption: { en: "Machined flow/pressure sensor block", fa: "بلوک حسگر ماشین‌کاری‌شده", tr: "İşlenmiş sensör bloğu" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/controller-board-prototype.jpg",
+        alt: "First controller board prototype",
+        caption: { en: "First controller board prototype (Ethernet, HX711, driver)", fa: "نخستین نمونه برد کنترلر (اترنت، HX711، درایور)", tr: "İlk kontrol kartı prototipi (Ethernet, HX711, sürücü)" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/mfc-pcb-altium.jpg",
+        alt: "PCB design in Altium",
+        caption: { en: "PCB design (Altium): STM, AD7793, HX711, Ethernet, microSD", fa: "طراحی PCB در Altium", tr: "Altium’da PCB tasarımı" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/mfc-pcb-closeup.jpg",
+        alt: "Assembled PCB close-up",
+        caption: { en: "Assembled board close-up", fa: "نمای نزدیک برد مونتاژشده", tr: "Monte edilmiş kart yakın çekim" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/controller-display-ui.jpg",
+        alt: "Web display page",
+        caption: { en: "Built-in web software — live display", fa: "نرم‌افزار وب داخلی — صفحه نمایش زنده", tr: "Dahili web yazılımı — canlı ekran" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/controller-settings-ui.jpg",
+        alt: "Web settings page",
+        caption: { en: "Web software — settings (PID, relay, 4–20 mA, memory card)", fa: "نرم‌افزار وب — تنظیمات (PID، رله، ۴–۲۰ میلی‌آمپر، کارت حافظه)", tr: "Web yazılımı — ayarlar (PID, röle, 4–20 mA, hafıza kartı)" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/mfc-calibration-ui.jpg",
+        alt: "Calibration page",
+        caption: { en: "Web software — calibration tables", fa: "نرم‌افزار وب — جدول‌های کالیبراسیون", tr: "Web yazılımı — kalibrasyon tabloları" }
+      }
     ]
   },
   {
@@ -202,6 +288,79 @@ export const projects: Project[] = [
       { key: "firmware", progress: 100, status: "completed" },
       { key: "prototyping", progress: 100, status: "completed" },
       { key: "field_testing", progress: 20, status: "in_progress" }
+    ],
+    media: [
+      {
+        type: "image",
+        url: "/images/projects/mpc-render-specs.jpg",
+        alt: "PC13901 render and specs",
+        caption: { en: "PC13901 render and main specs", fa: "رندر و مشخصات اصلی PC13901", tr: "PC13901 render ve temel özellikler" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/mpc-drawing-front.jpg",
+        alt: "Assembly drawing front",
+        caption: { en: "Assembly drawing — front", fa: "نقشه مونتاژ — جلو", tr: "Montaj çizimi — ön" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/mpc-drawing-back.jpg",
+        alt: "Assembly drawing back",
+        caption: { en: "Assembly drawing — back", fa: "نقشه مونتاژ — پشت", tr: "Montaj çizimi — arka" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/controller-board-prototype.jpg",
+        alt: "First controller board prototype",
+        caption: { en: "First controller board prototype (Ethernet, HX711, driver)", fa: "نخستین نمونه برد کنترلر (اترنت، HX711، درایور)", tr: "İlk kontrol kartı prototipi (Ethernet, HX711, sürücü)" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/controller-sensor-block.jpg",
+        alt: "Machined sensor block",
+        caption: { en: "Machined flow/pressure sensor block", fa: "بلوک حسگر ماشین‌کاری‌شده", tr: "İşlenmiş sensör bloğu" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/controller-display-ui.jpg",
+        alt: "Web display page",
+        caption: { en: "Built-in web software — live display", fa: "نرم‌افزار وب داخلی — صفحه نمایش زنده", tr: "Dahili web yazılımı — canlı ekran" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/controller-settings-ui.jpg",
+        alt: "Web settings page",
+        caption: { en: "Web software — settings (PID, relay, 4–20 mA, memory card)", fa: "نرم‌افزار وب — تنظیمات (PID، رله، ۴–۲۰ میلی‌آمپر، کارت حافظه)", tr: "Web yazılımı — ayarlar (PID, röle, 4–20 mA, hafıza kartı)" }
+      }
+    ]
+  },
+  {
+    slug: "industrial-pressure-transmitter",
+    categories: ["mechatronics", "flow_control"],
+    title: {
+      en: "Industrial Pressure Transmitter — Mechanical Design",
+      fa: "ترانسمیتر فشار صنعتی — طراحی مکانیکی",
+      tr: "Endüstriyel Basınç Transmitteri — Mekanik Tasarım"
+    },
+    summary: {
+      en: "A field pressure transmitter designed at Enercrop (2016) as part of our own line of process instruments, next to the flow and pressure controllers. In SolidWorks I designed the full housing: a two-chamber body with threaded, gripped end caps for the electronics and wiring sides, a top window/display seat, a cable entry, and a long stem with a sensor cap that carries the pressure element into the process. The design reached the complete CAD assembly stage.",
+      fa: "یک ترانسمیتر فشار میدانی که در Enercrop (۲۰۱۶) به‌عنوان بخشی از خط ابزاردقیق فرآیندی خودمان، در کنار کنترلرهای فلو و فشار، طراحی شد. در SolidWorks بدنه کامل را طراحی کردم: بدنه دومحفظه‌ای با درپوش‌های رزوه‌ای آج‌دار برای سمت الکترونیک و سیم‌کشی، محل نمایشگر/پنجره در بالا، ورودی کابل و یک ساقه بلند با درپوش سنسور که المان فشار را وارد فرآیند می‌کند. طراحی تا مرحله مونتاژ کامل CAD پیش رفت.",
+      tr: "Enercrop’ta (2016) akış ve basınç kontrol cihazlarının yanında kendi proses enstrümanları hattımızın parçası olarak tasarlanan bir saha basınç transmitteri. SolidWorks’te tüm gövdeyi tasarladım: elektronik ve kablolama tarafları için dişli, tırtıklı kapaklı iki bölmeli gövde, üstte pencere/ekran yuvası, kablo girişi ve basınç elemanını prosese taşıyan sensör kapaklı uzun bir gövde çubuğu. Tasarım tam CAD montaj aşamasına ulaştı."
+    },
+    tags: ["SolidWorks", "Pressure Transmitter", "Instrumentation", "Product Design"],
+    phases: [
+      { key: "concept", progress: 100, status: "completed" },
+      { key: "cad_design", progress: 100, status: "completed" },
+      { key: "electronics", progress: 0, status: "pending" },
+      { key: "prototyping", progress: 0, status: "pending" }
+    ],
+    media: [
+      {
+        type: "image",
+        url: "/images/projects/pressure-transmitter-cad.jpg",
+        alt: "Pressure transmitter CAD assembly",
+        caption: { en: "SolidWorks assembly — body, caps, stem and sensor cap", fa: "مونتاژ SolidWorks — بدنه، درپوش‌ها، ساقه و درپوش سنسور", tr: "SolidWorks montajı — gövde, kapaklar, çubuk ve sensör kapağı" }
+      }
     ]
   },
   {
@@ -217,12 +376,189 @@ export const projects: Project[] = [
       fa: "یک توربین بادی کوچک محور افقی برای منازل و کسب‌وکارهای کوچک که در Enercrop با برند Windcrop توسعه یافت. اهداف طراحی: توان نامی ۲ تا ۵ کیلووات، ۳ تا ۶ پره پلی‌آمید/الیاف به طول ۳٫۲ تا ۶ متر، ژنراتور آهنربای دائم شار محوری با درایو مستقیم (۴۸ تا ۷۲ قطب، ۱۰۰ تا ۳۰۰ دور بر دقیقه، ۱۲۰ تا ۲۴۰ ولت)، سرعت باد شروع ۱ تا ۱٫۵، قطع ۲۵ و تحمل ۳۵ متر بر ثانیه، همراه با پایش از راه دور داده‌های باد، هوا و توربین. ناسل، هاب، روتور و دم به‌طور کامل در SolidWorks طی چهار نسخه (V1 ← ۲ کیلووات ← ۵ کیلووات V3 ← نسخه بهینه V4) طراحی و اصلاح شد و طرح ۵ کیلوواتی در مقیاس صنعتی به ستاد توسعه فناوری انرژی‌های تجدیدپذیر ارائه شد.",
       tr: "Enercrop’ta Windcrop markasıyla geliştirilen, evler ve küçük işletmeler için küçük bir yatay eksenli rüzgâr türbini. Tasarım hedefleri: 2–5 kW nominal güç, 3,2–6 m uzunluğunda 3–6 adet poliamid/elyaf kanat, doğrudan tahrikli eksenel akılı sabit mıknatıslı jeneratör (48–72 kutup, 100–300 d/dk, 120–240 V), 1–1,5 m/s devreye girme, 25 m/s durma ve 35 m/s dayanım rüzgâr hızı; ayrıca rüzgâr, hava ve türbin verilerinin uzaktan izlenmesi. Nasel, göbek, rotor ve kuyruk SolidWorks’te dört sürümde (V1 → 2 kW → 5 kW V3 → optimize V4) eksiksiz tasarlanıp iyileştirildi ve 5 kW endüstriyel ölçekli bir öneri ulusal bir yenilenebilir enerji teknoloji programına sunuldu."
     },
-    tags: ["HAWT", "SolidWorks", "Axial-Flux PMSG", "Wind Energy", "Telemonitoring"],
+    tags: ["HAWT", "BEM", "SolidWorks", "Axial-Flux PMSG", "MATLAB GA", "ANSYS Maxwell", "CNC"],
     phases: [
       { key: "concept", progress: 100, status: "completed" },
       { key: "simulation", progress: 100, status: "completed" },
       { key: "cad_design", progress: 100, status: "completed" },
+      { key: "prototyping", progress: 30, status: "in_progress" }
+    ],
+    details: [
+      {
+        title: { en: "1. Targets and specification", fa: "۱. اهداف و مشخصات", tr: "1. Hedefler ve teknik özellikler" },
+        body: {
+          en: "We started from what a small owner needs on a rooftop or a farm: a turbine that starts in very light wind and still survives storms. The Windcrop UWT13907 spec sheet fixed the targets: two sizes with 1 kW and 5 kW rated power, start-up at 1 m/s, rated wind 6.5 m/s (1 kW) and 8 m/s (5 kW), working up to 25 m/s, ambient −25 to +65 °C, tower height 9–18 m, 3-phase AC output at 120/240 V, steel / stainless / aluminium body and fiber-blend polymer blades.",
+          fa: "از نیاز یک مالک کوچک روی بام یا مزرعه شروع کردیم: توربینی که در باد خیلی ضعیف راه بیفتد و در طوفان هم سالم بماند. برگه مشخصات Windcrop UWT13907 اهداف را تعیین کرد: دو اندازه با توان نامی ۱ و ۵ کیلووات، شروع چرخش از ۱ متر بر ثانیه، باد نامی ۶٫۵ (۱ کیلووات) و ۸ متر بر ثانیه (۵ کیلووات)، کارکرد تا ۲۵ متر بر ثانیه، دمای محیط ۲۵− تا ۶۵+ درجه، ارتفاع دکل ۹ تا ۱۸ متر، خروجی سه‌فاز ۱۲۰/۲۴۰ ولت، بدنه فولادی/استیل/آلومینیومی و پره از پلیمر الیاف‌دار.",
+          tr: "Bir çatıda veya çiftlikte küçük bir kullanıcının ihtiyacından yola çıktık: çok hafif rüzgârda dönmeye başlayan ve fırtınaya dayanan bir türbin. Windcrop UWT13907 teknik föyü hedefleri belirledi: 1 kW ve 5 kW nominal güçte iki boy, 1 m/s’de kalkış, nominal rüzgâr 6,5 m/s (1 kW) ve 8 m/s (5 kW), 25 m/s’ye kadar çalışma, −25 / +65 °C ortam, 9–18 m kule yüksekliği, 120/240 V 3 fazlı AC çıkış, çelik / paslanmaz / alüminyum gövde ve elyaf takviyeli polimer kanatlar."
+        }
+      },
+      {
+        title: { en: "2. Rotor aerodynamics (BEM model)", fa: "۲. آیرودینامیک روتور (مدل BEM)", tr: "2. Rotor aerodinamiği (BEM modeli)" },
+        body: {
+          en: "The blades were sized with our own Blade Element Momentum (BEM) spreadsheet. The blade is split into 20 sections; for each section the local tip-speed ratio, relative wind angle, chord and twist are calculated, and the induction factors are iterated until thrust and torque balance. Lift/drag data of low-Reynolds airfoils (SG6043, SG6042, and the Bergey BW-3 for comparison) were curve-fitted against Reynolds number so every section uses the right polar. We plotted the power coefficient Cp against tip-speed ratio λ for several blade sets and picked the one with the widest high-Cp plateau. The 5 kW design point is 6 m/s with Cp ≈ 0.445.",
+          fa: "پره‌ها با جدول محاسباتی BEM (تئوری المان پره و مومنتوم) که خودمان ساختیم ابعاددهی شدند. پره به ۲۰ مقطع تقسیم می‌شود؛ برای هر مقطع نسبت سرعت نوک محلی، زاویه باد نسبی، طول وتر و زاویه پیچش محاسبه و ضرایب القایی تا تعادل نیروی رانش و گشتاور تکرار می‌شوند. داده‌های لیفت و درگ ایرفویل‌های رینولدز پایین (SG6043، SG6042 و برای مقایسه Bergey BW-3) بر حسب عدد رینولدز برازش شدند تا هر مقطع منحنی درست را استفاده کند. ضریب توان Cp را بر حسب نسبت سرعت نوک λ برای چند طرح پره رسم کردیم و طرحی را انتخاب کردیم که پهن‌ترین ناحیه Cp بالا را داشت. نقطه طراحی نسخه ۵ کیلووات، باد ۶ متر بر ثانیه با Cp حدود ۰٫۴۴۵ است.",
+          tr: "Kanatlar kendi geliştirdiğimiz Kanat Elemanı Momentum (BEM) tablosuyla boyutlandırıldı. Kanat 20 kesite bölünür; her kesit için yerel uç hız oranı, bağıl rüzgâr açısı, veter ve burulma hesaplanır, itki ve tork dengelenene kadar indüksiyon faktörleri yinelenir. Düşük Reynolds kanat profillerinin (SG6043, SG6042 ve karşılaştırma için Bergey BW-3) kaldırma/sürükleme verileri Reynolds sayısına göre eğri uydurularak her kesitin doğru polar eğriyi kullanması sağlandı. Birkaç kanat seti için güç katsayısı Cp’yi uç hız oranı λ’ya göre çizdik ve en geniş yüksek Cp bölgesine sahip olanı seçtik. 5 kW tasarım noktası 6 m/s ve Cp ≈ 0,445’tir."
+        }
+      },
+      {
+        title: { en: "3. Blade, hub and nacelle CAD", fa: "۳. طراحی CAD پره، هاب و ناسل", tr: "3. Kanat, göbek ve nasel CAD tasarımı" },
+        body: {
+          en: "The BEM chord and twist tables were turned into a 6 m blade in SolidWorks by lofting the airfoil sections along the span, with a smooth root transition to the hub flange. Around it we designed the hub, the streamlined ribbed nacelle (the ribs stiffen the shell and guide air for cooling), the yaw shaft and the tail. Over four versions (V1 → 2 kW → 5 kW V3 → optimized V4) the parts were simplified for machining and assembly, and a full assembly animation was made to check motion and clearances.",
+          fa: "جدول‌های طول وتر و پیچش حاصل از BEM در SolidWorks با لافت کردن مقاطع ایرفویل در طول پره به یک پره ۶ متری تبدیل شد، با انتقال نرم ریشه به فلنج هاب. پیرامون آن هاب، ناسل آیرودینامیک شیاردار (شیارها پوسته را مستحکم می‌کنند و هوا را برای خنک‌کاری هدایت می‌کنند)، محور چرخش (yaw) و دم طراحی شد. طی چهار نسخه (V1 ← ۲ کیلووات ← ۵ کیلووات V3 ← نسخه بهینه V4) قطعات برای ماشین‌کاری و مونتاژ ساده‌تر شدند و یک انیمیشن مونتاژ کامل برای بررسی حرکت و فاصله‌ها ساخته شد.",
+          tr: "BEM’den çıkan veter ve burulma tabloları, kanat profili kesitleri açıklık boyunca loft edilerek SolidWorks’te 6 m’lik bir kanada dönüştürüldü; kökte göbek flanşına yumuşak bir geçiş yapıldı. Çevresinde göbek, nervürlü aerodinamik nasel (nervürler kabuğu güçlendirir ve soğutma havasını yönlendirir), yön (yaw) mili ve kuyruk tasarlandı. Dört sürüm boyunca (V1 → 2 kW → 5 kW V3 → optimize V4) parçalar işleme ve montaj için sadeleştirildi; hareketi ve boşlukları kontrol etmek için tam montaj animasyonu hazırlandı."
+        }
+      },
+      {
+        title: { en: "4. Direct-drive axial-flux generator", fa: "۴. ژنراتور شار محوری با درایو مستقیم", tr: "4. Doğrudan tahrikli eksenel akılı jeneratör" },
+        body: {
+          en: "To avoid a gearbox, the rotor drives an axial-flux permanent-magnet generator directly at about 200 rpm. Its geometry was found with our MATLAB design app: an analytical model (magnet field, air gap, coil fill factor, back-EMF, losses, voltage regulation) wrapped in a genetic-algorithm search with constraints on power, voltage, efficiency and mass. A typical run for the 500 W module reached 93.5 % efficiency at 200 rpm with about 17 kg of active material (Ø300 mm outer diameter). The best candidates were then rebuilt in ANSYS Maxwell 3D and solved as transient FEM models to check flux, induced voltage and losses.",
+          fa: "برای حذف گیربکس، روتور مستقیماً یک ژنراتور آهنربای دائم شار محوری را با حدود ۲۰۰ دور بر دقیقه می‌چرخاند. هندسه آن با نرم‌افزار طراحی خودمان در MATLAB به دست آمد: یک مدل تحلیلی (میدان آهنربا، فاصله هوایی، ضریب پرشدگی کویل، ولتاژ القایی، تلفات، تنظیم ولتاژ) همراه با جست‌وجوی الگوریتم ژنتیک با قیود توان، ولتاژ، راندمان و جرم. یک اجرای نمونه برای ماژول ۵۰۰ واتی به راندمان ۹۳٫۵٪ در ۲۰۰ دور با حدود ۱۷ کیلوگرم مواد فعال رسید (قطر بیرونی ۳۰۰ میلی‌متر). بهترین گزینه‌ها سپس در ANSYS Maxwell 3D بازسازی و به‌صورت المان محدود گذرا حل شدند تا شار، ولتاژ القایی و تلفات بررسی شود.",
+          tr: "Dişli kutusundan kaçınmak için rotor, eksenel akılı sabit mıknatıslı bir jeneratörü yaklaşık 200 d/dk’da doğrudan döndürür. Geometrisi kendi MATLAB tasarım uygulamamızla bulundu: güç, gerilim, verim ve kütle kısıtlarıyla genetik algoritma aramasına sarılmış analitik bir model (mıknatıs alanı, hava aralığı, bobin doluluk faktörü, endüklenen gerilim, kayıplar, gerilim regülasyonu). 500 W modül için tipik bir çalıştırma, yaklaşık 17 kg aktif malzemeyle (Ø300 mm dış çap) 200 d/dk’da %93,5 verime ulaştı. En iyi adaylar ANSYS Maxwell 3D’de yeniden kurulup geçici rejim FEM ile çözülerek akı, endüklenen gerilim ve kayıplar kontrol edildi."
+        }
+      },
+      {
+        title: { en: "5. Choosing the generator layout", fa: "۵. انتخاب آرایش ژنراتور", tr: "5. Jeneratör yerleşiminin seçimi" },
+        body: {
+          en: "Two layouts were compared at 200 rpm. Type 1 (Ø200/340 mm, 96 magnets, 18 coils) gave 1.37 kW at 91 % efficiency and 40 Hz. Type 2 (Ø152/252 mm, 32 magnets, 96 coils) gave 1.64 kW at 90.5 % and 53 Hz, with far less magnet mass (0.71 kg vs 4.26 kg) and a smaller diameter, for almost the same total mass (≈19 kg). Both are modular, so stacking modules scales the machine from 1 kW to 5 kW. Type 2 was chosen for lower magnet cost and a more compact nacelle.",
+          fa: "دو آرایش در ۲۰۰ دور مقایسه شد. نوع اول (قطر ۲۰۰/۳۴۰ میلی‌متر، ۹۶ آهنربا، ۱۸ کویل) توان ۱٫۳۷ کیلووات با راندمان ۹۱٪ و فرکانس ۴۰ هرتز داد. نوع دوم (قطر ۱۵۲/۲۵۲ میلی‌متر، ۳۲ آهنربا، ۹۶ کویل) توان ۱٫۶۴ کیلووات با راندمان ۹۰٫۵٪ و ۵۳ هرتز داد، با جرم آهنربای بسیار کمتر (۰٫۷۱ در برابر ۴٫۲۶ کیلوگرم) و قطر کوچک‌تر، در حالی که جرم کل تقریباً برابر بود (حدود ۱۹ کیلوگرم). هر دو ماژولار هستند، پس با روی هم گذاشتن ماژول‌ها ماشین از ۱ تا ۵ کیلووات بزرگ می‌شود. نوع دوم به خاطر هزینه کمتر آهنربا و ناسل جمع‌وجورتر انتخاب شد.",
+          tr: "200 d/dk’da iki yerleşim karşılaştırıldı. Tip 1 (Ø200/340 mm, 96 mıknatıs, 18 bobin) %91 verim ve 40 Hz ile 1,37 kW verdi. Tip 2 (Ø152/252 mm, 32 mıknatıs, 96 bobin) %90,5 verim ve 53 Hz ile 1,64 kW verdi; çok daha az mıknatıs kütlesi (0,71 kg’a karşı 4,26 kg) ve daha küçük çapla, neredeyse aynı toplam kütlede (≈19 kg). İkisi de modülerdir; modüller üst üste eklenerek makine 1 kW’tan 5 kW’a büyütülür. Daha düşük mıknatıs maliyeti ve daha kompakt nasel için Tip 2 seçildi."
+        }
+      },
+      {
+        title: { en: "6. Manufacturing the first parts", fa: "۶. ساخت نخستین قطعات", tr: "6. İlk parçaların üretimi" },
+        body: {
+          en: "The 5 kW nacelle casing was CNC-machined from aluminium as two shells, the tail vane was cut from sheet with the Windcrop logo, and the stator coil frame was 3D-printed to test coil winding and fit. These parts proved that the CAD could be produced in local workshops. Full assembly and field testing of the turbine are the next step.",
+          fa: "پوسته ناسل ۵ کیلوواتی به صورت دو نیمه از آلومینیوم با CNC ماشین‌کاری شد، باله دم با لوگوی Windcrop از ورق برش خورد و قاب کویل استاتور برای آزمایش سیم‌پیچی و جاافتادن، با پرینت سه‌بعدی ساخته شد. این قطعات نشان داد که طرح CAD در کارگاه‌های داخلی قابل ساخت است. مونتاژ کامل و تست میدانی توربین گام بعدی است.",
+          tr: "5 kW nasel gövdesi alüminyumdan iki kabuk halinde CNC’de işlendi, kuyruk kanadı Windcrop logosuyla saçtan kesildi ve stator bobin çerçevesi sarım ve oturmayı denemek için 3D yazıcıda basıldı. Bu parçalar CAD tasarımının yerel atölyelerde üretilebildiğini gösterdi. Türbinin tam montajı ve saha testi bir sonraki adımdır."
+        }
+      }
+    ],
+    media: [
+      {
+        type: "image",
+        url: "/images/projects/windcrop-uwt13907-specs.jpg",
+        alt: "UWT13907 spec sheet (1 kW / 5 kW)",
+        caption: { en: "UWT13907 spec sheet (1 kW / 5 kW)", fa: "برگه مشخصات UWT13907 (۱ و ۵ کیلووات)", tr: "UWT13907 teknik föyü (1 kW / 5 kW)" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/windcrop-rotor-nacelle-cad.jpg",
+        alt: "Rotor and nacelle in SolidWorks",
+        caption: { en: "Rotor and nacelle in SolidWorks", fa: "روتور و ناسل در SolidWorks", tr: "SolidWorks’te rotor ve nasel" }
+      },
+      {
+        type: "video",
+        url: "/videos/windcrop-assembly-animation.mp4",
+        alt: "Full assembly animation",
+        caption: { en: "Full assembly animation", fa: "انیمیشن مونتاژ کامل", tr: "Tam montaj animasyonu" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/windcrop-bem-spreadsheet.jpg",
+        alt: "BEM blade design spreadsheet (Cp–λ curves)",
+        caption: { en: "BEM blade design spreadsheet (Cp–λ curves)", fa: "جدول طراحی پره به روش BEM (منحنی Cp–λ)", tr: "BEM kanat tasarım tablosu (Cp–λ eğrileri)" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/windcrop-airfoil-polars.jpg",
+        alt: "Airfoil lift/drag polars used in the study",
+        caption: { en: "Airfoil lift/drag polars used in the study", fa: "منحنی‌های لیفت و درگ ایرفویل‌های بررسی‌شده", tr: "Çalışmada kullanılan kanat profili polarları" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/windcrop-blade-cad.jpg",
+        alt: "6 m blade lofted in SolidWorks",
+        caption: { en: "6 m blade lofted in SolidWorks", fa: "پره ۶ متری لافت‌شده در SolidWorks", tr: "SolidWorks’te loft edilmiş 6 m kanat" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/windcrop-generator-ga-matlab.jpg",
+        alt: "MATLAB genetic-algorithm generator optimization",
+        caption: { en: "MATLAB genetic-algorithm generator optimization", fa: "بهینه‌سازی ژنراتور با الگوریتم ژنتیک در MATLAB", tr: "MATLAB’de genetik algoritma ile jeneratör optimizasyonu" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/windcrop-generator-maxwell.jpg",
+        alt: "Axial-flux generator model in ANSYS Maxwell 3D",
+        caption: { en: "Axial-flux generator model in ANSYS Maxwell 3D", fa: "مدل ژنراتور شار محوری در ANSYS Maxwell 3D", tr: "ANSYS Maxwell 3D’de eksenel akılı jeneratör modeli" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/windcrop-generator-transient.jpg",
+        alt: "Transient FEM solve of one pole segment",
+        caption: { en: "Transient FEM solve of one pole segment", fa: "حل المان محدود گذرای یک قطاع قطب", tr: "Bir kutup diliminin geçici rejim FEM çözümü" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/windcrop-generator-comparison.jpg",
+        alt: "Type 1 vs Type 2 generator comparison",
+        caption: { en: "Type 1 vs Type 2 generator comparison", fa: "مقایسه ژنراتور نوع اول و دوم", tr: "Tip 1 ve Tip 2 jeneratör karşılaştırması" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/windcrop-stator-frame-3dprint.jpg",
+        alt: "3D-printed stator coil frame",
+        caption: { en: "3D-printed stator coil frame", fa: "قاب کویل استاتور با پرینت سه‌بعدی", tr: "3D baskı stator bobin çerçevesi" }
+      },
+      {
+        type: "video",
+        url: "/videos/windcrop-nacelle-cnc.mp4",
+        alt: "5 kW nacelle casing on the CNC",
+        caption: { en: "5 kW nacelle casing on the CNC", fa: "ماشین‌کاری پوسته ناسل ۵ کیلووات با CNC", tr: "5 kW nasel gövdesi CNC’de" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/windcrop-nacelle-cnc.jpg",
+        alt: "Nacelle shell being machined",
+        caption: { en: "Nacelle shell being machined", fa: "پوسته ناسل در حال ماشین‌کاری", tr: "İşlenen nasel kabuğu" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/windcrop-nacelle-machined.jpg",
+        alt: "Machined aluminium nacelle",
+        caption: { en: "Machined aluminium nacelle", fa: "ناسل آلومینیومی ماشین‌کاری‌شده", tr: "İşlenmiş alüminyum nasel" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/windcrop-nacelle-half-shell.jpg",
+        alt: "Nacelle half shell with inner ribs",
+        caption: { en: "Nacelle half shell with inner ribs", fa: "نیم‌پوسته ناسل با تقویت‌های داخلی", tr: "İç nervürlü nasel yarım kabuğu" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/windcrop-tail-vane.jpg",
+        alt: "Tail vane cut from sheet with the Windcrop logo",
+        caption: { en: "Tail vane cut from sheet with the Windcrop logo", fa: "باله دم برش‌خورده از ورق با لوگوی Windcrop", tr: "Windcrop logolu saçtan kesilmiş kuyruk kanadı" }
+      }
+    ]
+  },
+  {
+    slug: "windcrop-remote-monitoring",
+    categories: ["wind_turbine", "microcontroller", "software"],
+    title: {
+      en: "Windcrop Remote Monitoring System & Android App",
+      fa: "سامانه پایش از راه دور Windcrop و اپلیکیشن اندروید",
+      tr: "Windcrop Uzaktan İzleme Sistemi ve Android Uygulaması"
+    },
+    summary: {
+      en: "An add-on designed for the Windcrop HAWT: an electronic telemetry board on the turbine plus an Android app. It reports ambient conditions (temperature, pressure, humidity, wind speed, solar irradiation), turbine condition (rotor speed, nacelle temperature, elevation, efficiency) and energy (online production, stored energy, daily capacity factor), with a downloadable daily report. It was aimed at two markets: villa owners who want to watch their turbine live on their phone, and year-long wind-measurement stations for planning future wind farms. The concept, sensor selection and first industrial board design were done and the app screens were designed; because its added cost is small, the plan was to build it in from the first turbine, later adding generator phase control for maximum power.",
+      fa: "افزونه‌ای که برای توربین Windcrop طراحی شد: یک برد الکترونیکی تله‌متری روی توربین به همراه اپلیکیشن اندروید. شرایط محیطی (دما، فشار، رطوبت، سرعت باد، تابش خورشید)، وضعیت توربین (دور روتور، دمای ناسل، ارتفاع، راندمان) و انرژی (تولید آنلاین، انرژی ذخیره‌شده، ضریب ظرفیت روزانه) را گزارش می‌کند و گزارش روزانه قابل دانلود دارد. دو بازار هدف داشت: صاحبان ویلا که می‌خواهند کارکرد توربین را زنده روی موبایل ببینند، و ایستگاه‌های پایش یک‌ساله باد برای برنامه‌ریزی مزارع بادی آینده. طراحی مفهومی، انتخاب حسگرها و طراحی اولیه برد صنعتی انجام و صفحات اپلیکیشن طراحی شد؛ چون هزینه افزوده آن کم است، قرار بود از اولین توربین روی آن نصب شود و بعدها کنترل فازهای ژنراتور برای استحصال حداکثر توان هم اضافه شود.",
+      tr: "Windcrop yatay eksenli türbin için tasarlanan bir eklenti: türbin üzerinde elektronik bir telemetri kartı ve bir Android uygulaması. Ortam koşullarını (sıcaklık, basınç, nem, rüzgâr hızı, güneş ışınımı), türbin durumunu (rotor devri, nasel sıcaklığı, rakım, verim) ve enerjiyi (anlık üretim, depolanan enerji, günlük kapasite faktörü) raporlar; günlük rapor indirilebilir. İki pazar hedeflendi: türbinini telefonundan canlı izlemek isteyen villa sahipleri ve gelecekteki rüzgâr çiftliklerini planlamak için yıl boyu ölçüm yapan rüzgâr istasyonları. Konsept, sensör seçimi ve ilk endüstriyel kart tasarımı tamamlandı, uygulama ekranları tasarlandı; ek maliyeti düşük olduğundan ilk türbinden itibaren takılması, ileride maksimum güç için jeneratör faz kontrolünün eklenmesi planlandı."
+    },
+    tags: ["Telemetry", "Android", "IoT", "Wind Measurement", "Embedded"],
+    phases: [
+      { key: "concept", progress: 100, status: "completed" },
+      { key: "electronics", progress: 40, status: "in_progress" },
+      { key: "ui_integration", progress: 50, status: "in_progress" },
       { key: "prototyping", progress: 0, status: "pending" }
+    ],
+    media: [
+      {
+        type: "image",
+        url: "/images/projects/windcrop-monitoring-app.jpg",
+        alt: "Windcrop online monitoring app screen",
+        caption: { en: "App screen design — ambient, turbine and energy data", fa: "طراحی صفحه اپلیکیشن — داده‌های محیط، توربین و انرژی", tr: "Uygulama ekran tasarımı — ortam, türbin ve enerji verileri" }
+      }
     ]
   },
   {
@@ -313,6 +649,18 @@ export const projects: Project[] = [
         url: "/images/projects/mini-stirling.jpg",
         alt: "Machined brass mini Stirling engine",
         caption: { en: "The finished mini Stirling engine (2016)", fa: "موتور استرلینگ کوچک ساخته‌شده (۲۰۱۶)", tr: "Tamamlanmış mini Stirling motoru (2016)" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/stirling-drawing-cylinder.jpg",
+        alt: "Hot cylinder head drawing",
+        caption: { en: "Workshop drawing — finned hot cylinder head", fa: "نقشه ساخت — سرسیلندر داغ پره‌دار", tr: "İmalat çizimi — kanatçıklı sıcak silindir kafası" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/stirling-drawing-rocker.jpg",
+        alt: "Rocker arm drawing",
+        caption: { en: "Workshop drawing — rocker arm", fa: "نقشه ساخت — اهرم رابط (راکر)", tr: "İmalat çizimi — külbütör kolu" }
       }
     ]
   },
@@ -338,6 +686,225 @@ export const projects: Project[] = [
     bottlenecks: [
       { task: { en: "Industrial-scale MOF supply and cost", fa: "تأمین و هزینه MOF در مقیاس صنعتی", tr: "Endüstriyel ölçekte MOF tedariki ve maliyeti" }, isSolved: false },
       { task: { en: "Heat management during adsorption / desorption", fa: "مدیریت حرارت در جذب و واجذب", tr: "Adsorpsiyon / desorpsiyon sırasında ısı yönetimi" }, isSolved: false }
+    ]
+  },
+  {
+    slug: "edc-reactor-vent-oxygen-control",
+    categories: ["process_engineering", "flow_control"],
+    title: {
+      en: "Feed-Forward + Feedback Oxygen Control on EDC Reactor Vents",
+      fa: "تلفیق کنترل Feed-Forward و Feedback برای اکسیژن ونت راکتورهای EDC",
+      tr: "EDC Reaktör Vent’lerinde İleri Beslemeli + Geri Beslemeli Oksijen Kontrolü"
+    },
+    summary: {
+      en: "A control improvement I implemented at Arvand Petrochemical on the direct-chlorination reactors that make EDC (ethylene dichloride, the raw material of vinyl chloride and PVC). Oxygen in the reactor vent has to stay inside a narrow band: too little hurts reaction selectivity, too much takes the vent gas toward its flammable range. A feedback loop on the vent O2 analyzer alone reacts late, because the analyzer is slow and feed changes reach the vent with a delay. I combined it with a feed-forward path from the reactor feed flows, so the oxygen addition moves as soon as the load changes and the analyzer feedback only trims the remaining error.",
+      fa: "بهبودی در سیستم کنترل که در پتروشیمی اروند روی راکتورهای کلریناسیون مستقیم تولید EDC (اتیلن دی‌کلراید، ماده اولیه وینیل کلراید و PVC) اجرا کردم. اکسیژن در ونت راکتور باید در محدوده باریکی بماند: کم بودن آن به گزینش‌پذیری واکنش آسیب می‌زند و زیاد بودن آن گاز ونت را به سمت محدوده اشتعال می‌برد. حلقه فیدبک فقط بر اساس آنالایزر اکسیژن ونت دیر واکنش نشان می‌دهد، چون آنالایزر کند است و تغییرات خوراک با تأخیر به ونت می‌رسد. من آن را با یک مسیر Feed-Forward از دبی خوراک راکتور ترکیب کردم تا تزریق اکسیژن به محض تغییر بار جابه‌جا شود و فیدبک آنالایزر فقط خطای باقی‌مانده را اصلاح کند.",
+      tr: "Arvand Petrokimya’da EDC (etilen diklorür; vinil klorür ve PVC’nin hammaddesi) üreten doğrudan klorlama reaktörlerinde uyguladığım bir kontrol iyileştirmesi. Reaktör vent’indeki oksijen dar bir aralıkta kalmalıdır: az olursa reaksiyon seçiciliği bozulur, fazla olursa vent gazı yanıcı bölgeye yaklaşır. Yalnızca vent O2 analizörüne dayalı geri besleme geç tepki verir, çünkü analizör yavaştır ve besleme değişiklikleri vent’e gecikmeyle ulaşır. Bunu reaktör besleme debilerinden gelen ileri beslemeli bir yolla birleştirdim; böylece yük değişir değişmez oksijen beslemesi ayarlanır, analizör geri beslemesi ise yalnızca kalan hatayı düzeltir."
+    },
+    tags: ["Process Control", "Feed-Forward", "Feedback", "EDC / PVC Chain", "Direct Chlorination", "Safety"],
+    phases: [
+      { key: "concept", progress: 100, status: "completed" },
+      { key: "industrial_scale", progress: 100, status: "completed" }
+    ]
+  },
+  {
+    slug: "hcl-to-chlorine-recovery",
+    categories: ["process_engineering", "energy_generation"],
+    title: {
+      en: "HCl → Chlorine Recovery: Technology Review & RuO₂ Catalyst Test Setup",
+      fa: "بازیافت کلر از HCl: بررسی فناوری‌ها و ست‌آپ تست کاتالیست RuO₂",
+      tr: "HCl → Klor Geri Kazanımı: Teknoloji İncelemesi ve RuO₂ Katalizör Test Düzeneği"
+    },
+    summary: {
+      en: "In the vinyl chloride / PVC chain about half of the chlorine leaves as by-product hydrogen chloride (HCl), which is cheap or even a waste to neutralize. At Enercrop I led a technology review (2016) of every non-electrolysis route that turns HCl back into chlorine, drew our own process flow diagram for each one, and compared them for conversion, purity, corrosion, local supply and fit to Iranian plants. The review pointed to the Sumitomo-type RuO₂/TiO₂ catalyst in a fixed-bed reactor. We then made a first RuO₂ catalyst sample whose XRD pattern matched the commercial reference, and proposed to Karoon Petrochemical a lab fixed-bed setup to characterize it, test its life and conversion, and give the basis for an industrial design.",
+      fa: "در زنجیره وینیل کلراید و PVC حدود نیمی از کلر به صورت محصول جانبی کلرید هیدروژن (HCl) خارج می‌شود که ارزان یا حتی زائدی است که باید خنثی شود. در Enercrop یک بررسی فناوری (۲۰۱۶) روی همه روش‌های غیرالکترولیزی تبدیل HCl به کلر انجام دادم، برای هر کدام PFD اختصاصی خودمان را کشیدیم و آن‌ها را از نظر درصد تبدیل، خلوص، خوردگی، امکان تأمین داخلی و تناسب با پتروشیمی‌های ایران مقایسه کردیم. نتیجه، کاتالیست RuO₂/TiO₂ از نوع Sumitomo در راکتور بستر ثابت بود. سپس نخستین نمونه کاتالیست RuO₂ ساخته شد که الگوی XRD آن با نمونه تجاری مطابقت داشت و به پتروشیمی کارون پیشنهاد ساخت ست‌آپ آزمایشگاهی بستر ثابت دادیم تا مشخصات، عمر و درصد تبدیل کاتالیست تعیین و پایه طراحی صنعتی فراهم شود.",
+      tr: "Vinil klorür / PVC zincirinde klorun yaklaşık yarısı yan ürün hidrojen klorür (HCl) olarak çıkar; bu ucuzdur, hatta nötralize edilmesi gereken bir atıktır. Enercrop’ta HCl’yi yeniden klora dönüştüren tüm elektroliz dışı yolları inceleyen bir teknoloji araştırmasını (2016) yönettim, her biri için kendi proses akış şemamızı çizdik ve dönüşüm, saflık, korozyon, yerli tedarik ve İran tesislerine uygunluk açısından karşılaştırdık. Sonuç, sabit yataklı reaktörde Sumitomo tipi RuO₂/TiO₂ katalizörüydü. Ardından XRD deseni ticari referansla örtüşen ilk RuO₂ katalizör numunesini ürettik ve Karoon Petrokimya’ya katalizörü karakterize etmek, ömrünü ve dönüşümünü test etmek ve endüstriyel tasarıma temel oluşturmak için laboratuvar ölçekli sabit yataklı bir düzenek önerdik."
+    },
+    tags: ["Chlorine", "HCl Oxidation", "Deacon / Sumitomo", "RuO₂ Catalyst", "PFD", "Technology Review", "Catalyst Testing"],
+    phases: [
+      { key: "concept", progress: 100, status: "completed" },
+      { key: "simulation", progress: 100, status: "completed" },
+      { key: "prototyping", progress: 20, status: "in_progress" }
+    ],
+    details: [
+      {
+        title: { en: "1. Why recover chlorine from HCl", fa: "۱. چرا بازیافت کلر از HCl", tr: "1. Neden HCl’den klor geri kazanılır" },
+        body: {
+          en: "Chlor-alkali electrolysis is very energy-hungry — electricity is about half of the production cost — and it always makes caustic soda in a fixed ratio. Meanwhile processes like EDC cracking (VCM), isocyanates and fluorocarbons turn a large share of their chlorine into HCl. A process that converts this by-product back into chlorine saves energy, removes a disposal problem and decouples chlorine from caustic. For Karoon Petrochemical, HCl handling had become a bottleneck for raising and stabilizing production.",
+          fa: "الکترولیز کلرآلکالی بسیار انرژی‌بر است — حدود نیمی از هزینه تولید برق مصرفی است — و همیشه سود سوزآور را با نسبت ثابت تولید می‌کند. از سوی دیگر فرآیندهایی مثل کراکینگ EDC (تولید VCM)، ایزوسیانات‌ها و فلوئوروکربن‌ها بخش بزرگی از کلر خود را به HCl تبدیل می‌کنند. فرآیندی که این محصول جانبی را دوباره به کلر تبدیل کند انرژی صرفه‌جویی می‌کند، مشکل دفع را حذف می‌کند و تولید کلر را از سود جدا می‌کند. در پتروشیمی کارون، مدیریت HCl به گلوگاه افزایش و تثبیت تولید تبدیل شده بود.",
+          tr: "Klor-alkali elektrolizi çok enerji yoğundur — elektrik üretim maliyetinin yaklaşık yarısıdır — ve her zaman sabit oranda kostik soda üretir. Öte yandan EDC kraking (VCM), izosiyanatlar ve florokarbonlar gibi prosesler klorlarının büyük kısmını HCl’ye dönüştürür. Bu yan ürünü yeniden klora çeviren bir proses enerji tasarrufu sağlar, bertaraf sorununu ortadan kaldırır ve kloru kostikten bağımsız kılar. Karoon Petrokimya’da HCl yönetimi, üretimi artırmanın ve dengelemenin darboğazı hâline gelmişti."
+        }
+      },
+      {
+        title: { en: "2. Six routes, six PFDs", fa: "۲. شش روش، شش PFD", tr: "2. Altı yol, altı PFD" },
+        body: {
+          en: "Each route was studied from its chemistry to a full process concept: salt oxidation with sulphuric and nitric acid (Mannheim-type), the Weldon–Scheele MnO₂ process, the optimized Deacon–Minet process with two copper-chloride fluidized beds, Kel-Chlor (nitrosyl-sulphuric acid in absorber/stripper towers), Mitsui’s Cr₂O₃/SiO₂ fluidized bed, and Sumitomo’s RuO₂/TiO₂ fixed bed — plus a gaseous-HCl recovery unit. For each one we drew a PFD in a common Enercrop style and listed materials of construction, operating windows, by-products and what our team could build locally (mostly turnkey for the older routes).",
+          fa: "هر روش از شیمی تا مفهوم کامل فرآیند بررسی شد: اکسیداسیون نمک با اسید سولفوریک و نیتریک (نوع Mannheim)، فرآیند MnO₂ وِلدون–شیله، فرآیند بهینه Deacon–Minet با دو بستر سیال کلرید مس، Kel-Chlor (اسید نیتروزیل‌سولفوریک در برج‌های جذب/دفع)، بستر سیال Cr₂O₃/SiO₂ شرکت Mitsui و بستر ثابت RuO₂/TiO₂ شرکت Sumitomo — به اضافه واحد بازیافت HCl گازی. برای هر کدام یک PFD به سبک یکسان Enercrop کشیدیم و جنس تجهیزات، محدوده عملیاتی، محصولات جانبی و آنچه تیم ما می‌توانست در داخل بسازد (برای روش‌های قدیمی‌تر عمدتاً به صورت Turnkey) را مشخص کردیم.",
+          tr: "Her yol kimyasından tam bir proses konseptine kadar incelendi: sülfürik ve nitrik asitle tuz oksidasyonu (Mannheim tipi), Weldon–Scheele MnO₂ prosesi, iki bakır klorür akışkan yataklı optimize Deacon–Minet prosesi, Kel-Chlor (absorber/sıyırıcı kulelerde nitrozil-sülfürik asit), Mitsui’nin Cr₂O₃/SiO₂ akışkan yatağı ve Sumitomo’nun RuO₂/TiO₂ sabit yatağı — ayrıca bir gaz HCl geri kazanım ünitesi. Her biri için ortak Enercrop stilinde bir PFD çizdik; yapı malzemelerini, işletme aralıklarını, yan ürünleri ve ekibimizin yerli olarak neyi kurabileceğini (eski yollar için çoğunlukla anahtar teslim) listeledik."
+        }
+      },
+      {
+        title: { en: "3. The choice: RuO₂/TiO₂ fixed bed", fa: "۳. انتخاب: بستر ثابت RuO₂/TiO₂", tr: "3. Seçim: RuO₂/TiO₂ sabit yatak" },
+        body: {
+          en: "The old routes are cheap to build but suffer from heavy corrosion, low conversion or lots of waste. The fluidized-bed catalytic routes need costly reactors and short-lived catalysts. Sumitomo’s ruthenium oxide on rutile TiO₂ works about 60 °C cooler (≈330–390 °C), reaches over 85% conversion in a single pass in a multi-zone cooled shell-and-tube fixed-bed reactor, lasts far longer and gives very pure chlorine. Its weak points — expensive ruthenium, a sensitive chlorine compressor and sulphuric-acid drying — were judged manageable, so it became the target technology.",
+          fa: "روش‌های قدیمی ارزان ساخته می‌شوند اما از خوردگی شدید، درصد تبدیل پایین یا زائدات زیاد رنج می‌برند. روش‌های کاتالیستی بستر سیال به راکتورهای گران و کاتالیست‌های کم‌عمر نیاز دارند. اکسید روتنیوم Sumitomo روی TiO₂ روتایل حدود ۶۰ درجه سردتر کار می‌کند (حدود ۳۳۰ تا ۳۹۰ درجه)، در یک بار عبور از راکتور بستر ثابت پوسته‌-لوله با خنک‌کاری چندمنطقه‌ای به تبدیل بالای ۸۵٪ می‌رسد، عمر بسیار بیشتری دارد و کلر بسیار خالص می‌دهد. نقاط ضعف آن — روتنیوم گران، کمپرسور حساس کلر و خشک‌کردن با اسید سولفوریک — قابل مدیریت ارزیابی شد و به فناوری هدف تبدیل شد.",
+          tr: "Eski yollar ucuza kurulur ama ağır korozyon, düşük dönüşüm veya çok atık sorunu yaşar. Akışkan yataklı katalitik yollar pahalı reaktörler ve kısa ömürlü katalizörler gerektirir. Sumitomo’nun rutil TiO₂ üzerindeki rutenyum oksiti yaklaşık 60 °C daha düşükte (≈330–390 °C) çalışır, çok bölgeli soğutmalı gövde-boru sabit yataklı reaktörde tek geçişte %85’in üzerinde dönüşüme ulaşır, çok daha uzun ömürlüdür ve çok saf klor verir. Zayıf yönleri — pahalı rutenyum, hassas klor kompresörü ve sülfürik asitle kurutma — yönetilebilir bulundu ve hedef teknoloji oldu."
+        }
+      },
+      {
+        title: { en: "4. Catalyst sample and test-setup proposal", fa: "۴. نمونه کاتالیست و پیشنهاد ست‌آپ تست", tr: "4. Katalizör numunesi ve test düzeneği önerisi" },
+        body: {
+          en: "With our catalyst researchers we synthesized a first RuO₂/TiO₂ sample; its XRD showed the rutile phases and closely matched the Sumitomo reference. The next step, proposed to Karoon Petrochemical, was a lab fixed-bed setup (quartz reactor, stainless piping, heating and cooling before and after the reactor, pressure/temperature/flow instruments) plus molecular-probe tests, to measure active sites, poisoning over time, conversion and a one-week life test, scale the catalyst batch up, and find the best operating conditions as the basis for the industrial reactor design.",
+          fa: "با پژوهشگران کاتالیست تیم، نخستین نمونه RuO₂/TiO₂ سنتز شد؛ XRD آن فازهای روتایل را نشان داد و انطباق زیادی با نمونه Sumitomo داشت. گام بعدی که به پتروشیمی کارون پیشنهاد شد، ست‌آپ آزمایشگاهی بستر ثابت (راکتور کوارتز، لوله‌کشی استیل، گرمایش و سرمایش قبل و بعد از راکتور، ابزاردقیق فشار/دما/فلو) همراه با تست پروب مولکولی بود تا سایت‌های فعال، مسمومیت در طول زمان، درصد تبدیل و تست عمر یک‌هفته‌ای اندازه‌گیری شود، مقدار کاتالیست افزایش یابد و شرایط بهینه عملیاتی به‌عنوان پایه طراحی راکتور صنعتی به دست آید.",
+          tr: "Katalizör araştırmacılarımızla ilk RuO₂/TiO₂ numunesini sentezledik; XRD rutil fazlarını gösterdi ve Sumitomo referansıyla büyük ölçüde örtüştü. Karoon Petrokimya’ya önerilen sonraki adım, aktif bölgeleri, zamanla zehirlenmeyi, dönüşümü ve bir haftalık ömür testini ölçmek, katalizör partisini büyütmek ve endüstriyel reaktör tasarımına temel olacak en iyi işletme koşullarını bulmak için moleküler prob testleriyle birlikte laboratuvar ölçekli sabit yataklı bir düzenekti (kuvars reaktör, paslanmaz borulama, reaktör öncesi ve sonrası ısıtma-soğutma, basınç/sıcaklık/debi enstrümanları)."
+        }
+      }
+    ],
+    media: [
+      {
+        type: "image",
+        url: "/images/projects/hcl-review-cover.jpg",
+        alt: "Technology review cover (Enercrop R&D, 2016)",
+        caption: { en: "Technology review cover (Enercrop R&D, 2016)", fa: "جلد گزارش بررسی فناوری (واحد تحقیق و توسعه Enercrop، ۲۰۱۶)", tr: "Teknoloji incelemesi kapağı (Enercrop Ar-Ge, 2016)" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/hcl-pfd-sumitomo.jpg",
+        alt: "PFD — Sumitomo RuO₂/TiO₂ fixed-bed process",
+        caption: { en: "PFD — Sumitomo RuO₂/TiO₂ fixed-bed process", fa: "PFD — فرآیند بستر ثابت RuO₂/TiO₂ شرکت Sumitomo", tr: "PFD — Sumitomo RuO₂/TiO₂ sabit yatak prosesi" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/hcl-pfd-deacon-minet.jpg",
+        alt: "PFD — Deacon–Minet twin fluidized beds",
+        caption: { en: "PFD — Deacon–Minet twin fluidized beds", fa: "PFD — فرآیند Deacon–Minet با دو بستر سیال", tr: "PFD — Deacon–Minet çift akışkan yatak" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/hcl-pfd-mitsui-mt.jpg",
+        alt: "PFD — Mitsui Cr₂O₃ fluidized-bed process",
+        caption: { en: "PFD — Mitsui Cr₂O₃ fluidized-bed process", fa: "PFD — فرآیند بستر سیال Cr₂O₃ شرکت Mitsui", tr: "PFD — Mitsui Cr₂O₃ akışkan yatak prosesi" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/hcl-pfd-kel-chlor.jpg",
+        alt: "PFD — Kel-Chlor process",
+        caption: { en: "PFD — Kel-Chlor process", fa: "PFD — فرآیند Kel-Chlor", tr: "PFD — Kel-Chlor prosesi" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/hcl-pfd-weldon.jpg",
+        alt: "PFD — Weldon–Scheele MnO₂ process",
+        caption: { en: "PFD — Weldon–Scheele MnO₂ process", fa: "PFD — فرآیند MnO₂ وِلدون–شیله", tr: "PFD — Weldon–Scheele MnO₂ prosesi" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/hcl-pfd-chlorine-from-salt.jpg",
+        alt: "PFD — chlorine from salt (acid route)",
+        caption: { en: "PFD — chlorine from salt (acid route)", fa: "PFD — تولید کلر از نمک (مسیر اسیدی)", tr: "PFD — tuzdan klor (asit yolu)" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/hcl-pfd-gaseous-hcl.jpg",
+        alt: "PFD — gaseous HCl recovery unit",
+        caption: { en: "PFD — gaseous HCl recovery unit", fa: "PFD — واحد بازیافت HCl گازی", tr: "PFD — gaz HCl geri kazanım ünitesi" }
+      }
+    ]
+  },
+  {
+    slug: "lego-modular-test-setup",
+    categories: ["process_engineering", "mechatronics", "flow_control"],
+    title: {
+      en: "LEGO Setup — Modular Test Rig for Catalysts, Absorbents & Chemicals",
+      fa: "LEGO Setup — ست‌آپ ماژولار تست کاتالیست، جاذب و مواد شیمیایی",
+      tr: "LEGO Setup — Katalizör, Adsorban ve Kimyasallar için Modüler Test Düzeneği"
+    },
+    summary: {
+      en: "A research proposal I wrote at Arvand Petrochemical (2012) for a small, flexible test rig built like LEGO: one set of standard shells, heads, packing sections, jackets, distributors and nozzles that can be reassembled into seven different scaled-down process units. The plant had no way to test new or locally made catalysts, absorbents and chemicals without risking production; this rig would test them at under 1% of the cost of a plant trial. The full plan was ready to execute (scale-down calculations, WBS, team, equipment list and budget) but it was not funded.",
+      fa: "پروپوزال پژوهشی که در پتروشیمی اروند (۱۳۹۱) نوشتم برای یک ست‌آپ تست کوچک و انعطاف‌پذیر به سبک «لگو»: مجموعه‌ای از بدنه‌ها، کلگی‌ها، بخش‌های پکینگ، ژاکت‌ها، توزیع‌کننده‌ها و نازل‌های استاندارد که با جابه‌جا کردن آن‌ها هفت واحد فرآیندی کوچک‌مقیاس مختلف ساخته می‌شود. مجتمع امکانی برای تست کاتالیست، جاذب و مواد شیمیایی جدید یا ساخت داخل بدون ریسک توقف تولید نداشت؛ این ست‌آپ هزینه تست را به کمتر از ۱٪ تست در واحد صنعتی می‌رساند. طرح کامل آماده اجرا بود (محاسبات کوچک‌سازی، WBS، تیم، لیست تجهیزات و بودجه) اما بودجه نگرفت.",
+      tr: "Arvand Petrokimya’da (2012) yazdığım, LEGO gibi kurulan küçük ve esnek bir test düzeneği için araştırma önerisi: standart gövde, kapak, dolgu bölümü, ceket, dağıtıcı ve nozullardan oluşan tek bir set, yeniden birleştirilerek yedi farklı küçültülmüş proses ünitesine dönüşür. Tesisin yeni veya yerli üretim katalizör, adsorban ve kimyasalları üretimi riske atmadan test etme imkânı yoktu; bu düzenek bunları tesis denemesinin %1’inden daha az maliyetle test edecekti. Tam plan uygulamaya hazırdı (küçültme hesapları, iş kırılım yapısı, ekip, ekipman listesi ve bütçe) ancak finanse edilmedi."
+    },
+    tags: ["Process Design", "Scale-Down", "Modular Pilot", "Catalyst Testing", "PFD / P&ID", "Project Planning"],
+    phases: [
+      { key: "concept", progress: 100, status: "completed" },
+      { key: "simulation", progress: 100, status: "completed" },
+      { key: "cad_design", progress: 20, status: "pending" },
+      { key: "prototyping", progress: 0, status: "pending" }
+    ],
+    bottlenecks: [
+      { task: { en: "Funding was not approved by the R&D council", fa: "بودجه در شورای پژوهش تصویب نشد", tr: "Bütçe Ar-Ge kurulunca onaylanmadı" }, isSolved: false }
+    ],
+    details: [
+      {
+        title: { en: "1. The problem", fa: "۱. مسئله", tr: "1. Sorun" },
+        body: {
+          en: "Petrochemical plants want to replace imported catalysts, absorbents and chemicals with local ones, but every change on a running unit is trial and error: it can stop production and costs a lot. Arvand had no small-scale rig to test a material before putting it into the plant, and similar rigs with this flexibility were not found at other Iranian petrochemical companies.",
+          fa: "مجتمع‌های پتروشیمی می‌خواهند کاتالیست‌ها، جاذب‌ها و مواد شیمیایی وارداتی را با نمونه داخلی جایگزین کنند، اما هر تغییر در واحد در حال کار، آزمون و خطاست: ممکن است تولید را متوقف کند و هزینه زیادی دارد. اروند هیچ ست‌آپ کوچکی برای تست ماده پیش از ورود به واحد نداشت و ست‌آپی با این انعطاف در پتروشیمی‌های مشابه داخل هم دیده نشده بود.",
+          tr: "Petrokimya tesisleri ithal katalizör, adsorban ve kimyasalları yerli olanlarla değiştirmek istiyor; ancak çalışan bir ünitedeki her değişiklik deneme-yanılmadır: üretimi durdurabilir ve pahalıdır. Arvand’da bir malzemeyi tesise koymadan önce test edecek küçük ölçekli bir düzenek yoktu ve bu esneklikte bir düzenek İran’daki benzer tesislerde de görülmemişti."
+        }
+      },
+      {
+        title: { en: "2. The LEGO idea", fa: "۲. ایده لگو", tr: "2. LEGO fikri" },
+        body: {
+          en: "Instead of building one rig per equipment type, the plant equipment was broken into about 16 standard modules (shell sections, heads, packed and catalyst beds, jackets, sprayers, distributors, cyclone/riser, stands). Bolted together in different ways, the same kit becomes a packed column, spray column, bubble tank, CSTR reactor, fluidized-bed reactor, scrubber tower or flash tank — and later dryers or tray columns. A small 'starter' set was defined to build the first units quickly.",
+          fa: "به جای ساخت یک ست‌آپ برای هر نوع تجهیز، تجهیزات واحد به حدود ۱۶ ماژول استاندارد تقسیم شد (بخش‌های بدنه، کلگی، بستر پکینگ و کاتالیست، ژاکت، اسپری، توزیع‌کننده، سیکلون/رایزر، پایه). همین کیت با پیچ کردن به شکل‌های مختلف تبدیل به برج پرشده، برج پاششی، مخزن مولد حباب، راکتور CSTR، راکتور بستر سیال، برج اسکرابر یا فلش تانک می‌شود — و بعدها خشک‌کن یا برج سینی‌دار. یک مجموعه «استارتر» کوچک هم برای ساخت سریع اولین واحدها تعریف شد.",
+          tr: "Her ekipman tipi için ayrı düzenek kurmak yerine tesis ekipmanı yaklaşık 16 standart modüle ayrıldı (gövde bölümleri, kapaklar, dolgu ve katalizör yatakları, ceketler, püskürtücüler, dağıtıcılar, siklon/yükseltici, ayaklar). Aynı kit farklı şekillerde cıvatalanarak dolgulu kolon, püskürtme kolonu, kabarcık tankı, CSTR reaktör, akışkan yataklı reaktör, yıkayıcı kule veya flaş tank olur — ileride kurutucu veya tepsili kolon da. İlk üniteleri hızla kurmak için küçük bir 'başlangıç' seti tanımlandı."
+        }
+      },
+      {
+        title: { en: "3. Scale-down from real plant data", fa: "۳. کوچک‌سازی بر اساس داده واقعی واحد", tr: "3. Gerçek tesis verisinden küçültme" },
+        body: {
+          en: "Each module was sized from the plant’s own equipment and PFD data (for example the reactors 42R-15001 and 42R-12002): feed and product flows, bed volumes, L/D ratios, free cross-section, superficial velocity and catalyst density were calculated by hand, then scaled down so the small rig keeps the same velocities and residence times as the industrial unit.",
+          fa: "هر ماژول بر اساس تجهیزات و داده‌های PFD خود واحد ابعاددهی شد (برای نمونه راکتورهای 42R-15001 و 42R-12002): دبی خوراک و محصول، حجم بستر، نسبت L/D، سطح مقطع آزاد، سرعت ظاهری و چگالی کاتالیست به‌صورت دستی محاسبه و سپس کوچک‌سازی شد تا ست‌آپ کوچک همان سرعت‌ها و زمان ماند واحد صنعتی را داشته باشد.",
+          tr: "Her modül tesisin kendi ekipman ve PFD verilerinden boyutlandırıldı (örneğin 42R-15001 ve 42R-12002 reaktörleri): besleme ve ürün debileri, yatak hacimleri, L/D oranları, serbest kesit, yüzeysel hız ve katalizör yoğunluğu elle hesaplandı, ardından küçük düzeneğin endüstriyel üniteyle aynı hızları ve kalış sürelerini koruması için küçültüldü."
+        }
+      },
+      {
+        title: { en: "4. Ready-to-execute plan", fa: "۴. برنامه آماده اجرا", tr: "4. Uygulamaya hazır plan" },
+        body: {
+          en: "The proposal had a full 280-day WBS: studies (process, mechanical, instrumentation, software, site visits) → engineering (design basis, PFD/P&ID, mechanical, control and civil drawings, piping modules) → procurement → building (mechanical parts, electronics and control loops, Teflon-lined parts, structure, piping) → final documents and operating manual. It listed an 8-person team, a detailed equipment and materials list, test and travel costs — about 1.49 billion rials in total — and a field report from visiting the research center’s test rigs in Tehran. Beyond Arvand, the rig could offer testing services to other plants and be built again for universities.",
+          fa: "پروپوزال یک WBS کامل ۲۸۰ روزه داشت: مطالعات (فرآیندی، مکانیکال، ابزاردقیق، نرم‌افزاری، بازدید) ← مهندسی (Design Basis، PFD/P&ID، نقشه‌های مکانیکال، کنترلی و سیویل، مادول‌های پایپینگ) ← خرید ← ساخت (قطعات مکانیکال، الکترونیک و لوپ‌های کنترلی، قطعات تفلون‌کاری، استراکچر، پایپینگ) ← اسناد نهایی و دستورالعمل بهره‌برداری. شامل تیم ۸ نفره، لیست دقیق تجهیزات و مواد، هزینه آزمایش و سفر — در مجموع حدود ۱٫۴۹ میلیارد ریال — و گزارش بازدید از ست‌آپ‌های پژوهشگاه در تهران بود. فراتر از اروند، این ست‌آپ می‌توانست خدمات تست به پتروشیمی‌های دیگر بدهد و برای دانشگاه‌ها هم ساخته شود.",
+          tr: "Öneride 280 günlük tam bir iş kırılım yapısı vardı: çalışmalar (proses, mekanik, enstrümantasyon, yazılım, saha ziyaretleri) → mühendislik (tasarım esasları, PFD/P&ID, mekanik, kontrol ve inşaat çizimleri, boru modülleri) → satın alma → imalat (mekanik parçalar, elektronik ve kontrol döngüleri, Teflon kaplı parçalar, çelik yapı, borulama) → son dokümanlar ve işletme kılavuzu. 8 kişilik ekip, ayrıntılı ekipman ve malzeme listesi, test ve seyahat maliyetleri — toplam yaklaşık 1,49 milyar riyal — ve Tahran’daki araştırma merkezinin test düzeneklerine yapılan ziyaretin raporu yer alıyordu. Arvand dışında düzenek diğer tesislere test hizmeti verebilir ve üniversiteler için yeniden üretilebilirdi."
+        }
+      }
+    ],
+    media: [
+      {
+        type: "image",
+        url: "/images/projects/lego-setup-assemblies.jpg",
+        alt: "Seven process units built from the same modules",
+        caption: { en: "Seven units from one kit: packed, spray, bubble, CSTR, fluidized bed, flash, scrubber", fa: "هفت واحد از یک کیت: برج پرشده، پاششی، حباب، CSTR، بستر سیال، فلش، اسکرابر", tr: "Tek kitten yedi ünite: dolgulu, püskürtme, kabarcık, CSTR, akışkan yatak, flaş, yıkayıcı" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/lego-setup-modules.jpg",
+        alt: "Standard module kit A–P",
+        caption: { en: "The standard module kit (A–P)", fa: "کیت ماژول‌های استاندارد (A تا P)", tr: "Standart modül kiti (A–P)" }
+      },
+      {
+        type: "image",
+        url: "/images/projects/lego-setup-scale-down-calc.jpg",
+        alt: "Hand scale-down calculation",
+        caption: { en: "Hand scale-down calculation for reactor 42R-12002", fa: "محاسبه دستی کوچک‌سازی راکتور 42R-12002", tr: "42R-12002 reaktörü için elle küçültme hesabı" }
+      }
+    ]
+  },
+  {
+    slug: "lake-urmia-water-loss-study",
+    categories: ["environment"],
+    title: {
+      en: "Saving Lake Urmia — Water-Loss Study",
+      fa: "نجات دریاچه ارومیه — مطالعه علل کاهش آب",
+      tr: "Urmiye Gölü’nü Kurtarmak — Su Kaybı Araştırması"
+    },
+    summary: {
+      en: "A research study on why Lake Urmia, the world’s second most saline lake (about 5,800 km² and 31 billion m³ at full level), was drying out. Using basin records from about 1998 to 2008, it looks at four drivers one by one: rainfall (down to 40% of the 25-year average near the lake, ≈250 → 100 mm), river inflow (main rivers down 64% over the first drought years and 84% below average in 2007–08), evaporation (Class-A pan values rising from about 1,156 to 1,586 mm/yr) and steadily rising mean temperature. The goal was to find where practical engineering action could cut water loss.",
+      fa: "پژوهشی درباره علت خشک شدن دریاچه ارومیه، دومین دریاچه شور جهان (حدود ۵۸۰۰ کیلومتر مربع و ۳۱ میلیارد متر مکعب در تراز کامل). با آمار حوضه آبریز از حدود سال آبی ۷۸-۱۳۷۷ تا ۸۷-۱۳۸۶، چهار عامل یک‌به‌یک بررسی شد: بارش (کاهش تا ۴۰٪ میانگین ۲۵ ساله در حاشیه دریاچه، از حدود ۲۵۰ به ۱۰۰ میلی‌متر)، جریان رودخانه‌ها (کاهش ۶۴٪ در سه سال اول خشکسالی و ۸۴٪ کمتر از میانگین در سال آبی ۸۷-۸۶)، تبخیر (افزایش تشت تبخیر کلاس A از حدود ۱۱۵۶ به ۱۵۸۶ میلی‌متر در سال) و افزایش مداوم دمای میانگین. هدف، یافتن نقاطی بود که اقدام مهندسی عملی بتواند اتلاف آب را کم کند.",
+      tr: "Dünyanın en tuzlu ikinci gölü olan Urmiye Gölü’nün (tam seviyede yaklaşık 5.800 km² ve 31 milyar m³) neden kuruduğu üzerine bir araştırma. Yaklaşık 1998–2008 havza kayıtlarıyla dört etken tek tek incelendi: yağış (göl kıyısında 25 yıllık ortalamanın %40’ına kadar düşüş, ≈250 → 100 mm), nehir akışı (ilk kurak yıllarda ana nehirlerde %64 ve 2007–08’de ortalamanın %84 altında), buharlaşma (A sınıfı tava değerleri yılda yaklaşık 1.156’dan 1.586 mm’ye) ve sürekli artan ortalama sıcaklık. Amaç, su kaybını azaltmak için pratik mühendislik müdahalesinin nerede yapılabileceğini bulmaktı."
+    },
+    tags: ["Research", "Hydrology", "Climate Data", "Water Resources", "Lake Urmia"],
+    phases: [
+      { key: "concept", progress: 100, status: "completed" }
     ]
   },
   {
