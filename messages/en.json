@@ -100,6 +100,63 @@
         "areaUnit": "m²",
         "areaEmpty": "Enter width and length to calculate area."
       },
+      "step2": {
+        "heading": "Crop Selection",
+        "searchPlaceholder": "Search by Turkish or scientific name…",
+        "categoryLabel": "Category",
+        "categoryAll": "All",
+        "loading": "Loading crop database…",
+        "loadError": "Could not load the crop database. Please try again.",
+        "emptyFiltered": "No crops match your search or category filter.",
+        "addButton": "Add Farm Crop List",
+        "selectedHeading": "Selected Farm Crop List",
+        "selectedEmpty": "No crops added yet. Select crops above and click Add Farm Crop List.",
+        "removeAria": "Remove {name} from farm crop list",
+        "imagePreviewAria": "Preview image for {name}",
+        "closePreview": "Close image preview",
+        "selectAllAria": "Select all visible crops",
+        "climate": {
+          "summary": "Suitability is estimated for your farm at {lat}, {lng} ({elevation} m): mean {temp} °C, {rain} mm rain/year, typical winter low {minTemp} °C (ERA5 climate {period}). A rain shortfall lowers the score by at most half, since it can be irrigated.",
+          "noLocation": "Draw your land on the map or look up a Tapu parcel in Step 1 to see how suitable each plant is for your location.",
+          "loading": "Fetching your farm's climate…",
+          "unavailable": "Climate data for your farm could not be loaded, so suitability is not shown.",
+          "yieldNational": "Est. Yield is the Türkiye average for 2020–2024 (FAOSTAT); plants without official statistics show —.",
+          "yieldScaled": "Est. Yield is the Türkiye average for 2020–2024 (FAOSTAT) multiplied by Suitability Match — a rough estimate, not a field forecast."
+        },
+        "columns": {
+          "image": "Image",
+          "turkishName": "Turkish Name",
+          "scientificName": "Scientific Name",
+          "category": "Category",
+          "suitability": { "title": "Suitability Match", "unit": "(%)" },
+          "water": { "title": "Water Requirement", "unit": "(mm/year)" },
+          "cycle": "Cycle Type",
+          "yield": { "title": "Est. Yield", "unit": "(kg/decare)" },
+          "actions": "Remove"
+        },
+        "categories": {
+          "cereal": "Cereal",
+          "annualOilseed": "Annual Oilseed",
+          "oilseeds": "Oilseeds",
+          "perennialFruit": "Perennial Fruit",
+          "fruits": "Fruits",
+          "perennialFruitOil": "Perennial Fruit / Oil Crop",
+          "perennialNut": "Perennial Nut",
+          "vegetables": "Vegetables",
+          "cereals": "Cereals & Pseudocereals",
+          "pulses": "Pulses (Grain Legumes)",
+          "rootsTubers": "Roots & Tubers",
+          "fruitsNuts": "Fruits & Nuts",
+          "foragePasture": "Forage / Pasture",
+          "forestWood": "Forest / Wood",
+          "materials": "Materials",
+          "medicinalAromatic": "Medicinal & Aromatic",
+          "ornamentalsTurf": "Ornamentals / Turf",
+          "environmental": "Environmental",
+          "coverCrop": "Cover Crop",
+          "other": "Other"
+        }
+      },
       "placeholder": {
         "description": "This step is a placeholder and will be implemented next."
       },

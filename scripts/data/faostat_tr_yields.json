@@ -1,0 +1,689 @@
+{
+  "source": "FAOSTAT QCL (Crops and livestock products), element 5412 Yield",
+  "url": "https://www.fao.org/faostat/en/#data/QCL",
+  "area": "Türkiye",
+  "period": "2020–2024",
+  "unit": "kg/decare",
+  "species": {
+    "abelmoschus esculentus": {
+      "kgPerDecare": 685,
+      "faoItemCode": 430,
+      "faoItem": "Okra"
+    },
+    "actinidia chinensis": {
+      "kgPerDecare": 2232,
+      "faoItemCode": 592,
+      "faoItem": "Kiwi fruit"
+    },
+    "allium ampeloprasum": {
+      "kgPerDecare": 3114,
+      "faoItemCode": 407,
+      "faoItem": "Leeks and other alliaceous vegetables"
+    },
+    "allium cepa": {
+      "kgPerDecare": 3858,
+      "faoItemCode": 403,
+      "faoItem": "Onions and shallots, dry (excluding dehydrated)"
+    },
+    "allium cepa var. aggregatum": {
+      "kgPerDecare": 3858,
+      "faoItemCode": 403,
+      "faoItem": "Onions and shallots, dry (excluding dehydrated)"
+    },
+    "allium cepa var. cepa": {
+      "kgPerDecare": 3858,
+      "faoItemCode": 403,
+      "faoItem": "Onions and shallots, dry (excluding dehydrated)"
+    },
+    "allium fistulosum": {
+      "kgPerDecare": 1787,
+      "faoItemCode": 402,
+      "faoItem": "Onions and shallots, green"
+    },
+    "allium sativum": {
+      "kgPerDecare": 1963,
+      "faoItemCode": 406,
+      "faoItem": "Green garlic"
+    },
+    "allium schoenoprasum": {
+      "kgPerDecare": 1787,
+      "faoItemCode": 402,
+      "faoItem": "Onions and shallots, green"
+    },
+    "arachis hypogaea": {
+      "kgPerDecare": 407,
+      "faoItemCode": 242,
+      "faoItem": "Groundnuts, excluding shelled"
+    },
+    "asparagus officinalis": {
+      "kgPerDecare": 819,
+      "faoItemCode": 367,
+      "faoItem": "Asparagus"
+    },
+    "avena byzantina": {
+      "kgPerDecare": 264,
+      "faoItemCode": 75,
+      "faoItem": "Oats"
+    },
+    "avena sativa": {
+      "kgPerDecare": 264,
+      "faoItemCode": 75,
+      "faoItem": "Oats"
+    },
+    "beta vulgaris": {
+      "kgPerDecare": 6654,
+      "faoItemCode": 157,
+      "faoItem": "Sugar beet"
+    },
+    "brassica napus": {
+      "kgPerDecare": 355,
+      "faoItemCode": 270,
+      "faoItem": "Rape or colza seed"
+    },
+    "brassica napus var. napobrassica": {
+      "kgPerDecare": 5731,
+      "faoItemCode": 426,
+      "faoItem": "Carrots and turnips"
+    },
+    "brassica oleracea var. acephala": {
+      "kgPerDecare": 4081,
+      "faoItemCode": 358,
+      "faoItem": "Cabbages"
+    },
+    "brassica oleracea var. botrytis": {
+      "kgPerDecare": 2465,
+      "faoItemCode": 393,
+      "faoItem": "Cauliflowers and broccoli"
+    },
+    "brassica oleracea var. capitata": {
+      "kgPerDecare": 4081,
+      "faoItemCode": 358,
+      "faoItem": "Cabbages"
+    },
+    "brassica oleracea var. gemmifera": {
+      "kgPerDecare": 4081,
+      "faoItemCode": 358,
+      "faoItem": "Cabbages"
+    },
+    "brassica oleracea var. gongyloides": {
+      "kgPerDecare": 4081,
+      "faoItemCode": 358,
+      "faoItem": "Cabbages"
+    },
+    "brassica oleracea var. italica": {
+      "kgPerDecare": 2465,
+      "faoItemCode": 393,
+      "faoItem": "Cauliflowers and broccoli"
+    },
+    "brassica rapa var. rapifera": {
+      "kgPerDecare": 5731,
+      "faoItemCode": 426,
+      "faoItem": "Carrots and turnips"
+    },
+    "camellia sinensis": {
+      "kgPerDecare": 1750,
+      "faoItemCode": 667,
+      "faoItem": "Tea leaves"
+    },
+    "capsicum annuum": {
+      "kgPerDecare": 3849,
+      "faoItemCode": 401,
+      "faoItem": "Chillies and peppers, green (Capsicum spp. and Pimenta spp.)"
+    },
+    "capsicum chinense": {
+      "kgPerDecare": 3849,
+      "faoItemCode": 401,
+      "faoItem": "Chillies and peppers, green (Capsicum spp. and Pimenta spp.)"
+    },
+    "capsicum frutescens": {
+      "kgPerDecare": 3849,
+      "faoItemCode": 401,
+      "faoItem": "Chillies and peppers, green (Capsicum spp. and Pimenta spp.)"
+    },
+    "carthamus tinctorius": {
+      "kgPerDecare": 121,
+      "faoItemCode": 280,
+      "faoItem": "Safflower seed"
+    },
+    "carum carvi": {
+      "kgPerDecare": 74,
+      "faoItemCode": 711,
+      "faoItem": "Anise, badian, coriander, cumin, caraway, fennel and juniper berries, raw"
+    },
+    "castanea sativa": {
+      "kgPerDecare": 549,
+      "faoItemCode": 220,
+      "faoItem": "Chestnuts, in shell"
+    },
+    "ceratonia siliqua": {
+      "kgPerDecare": 1559,
+      "faoItemCode": 461,
+      "faoItem": "Locust beans (carobs)"
+    },
+    "cicer arietinum": {
+      "kgPerDecare": 120,
+      "faoItemCode": 191,
+      "faoItem": "Chick peas, dry"
+    },
+    "cichorium endivia": {
+      "kgPerDecare": 2595,
+      "faoItemCode": 372,
+      "faoItem": "Lettuce and chicory"
+    },
+    "cichorium intybus": {
+      "kgPerDecare": 2595,
+      "faoItemCode": 372,
+      "faoItem": "Lettuce and chicory"
+    },
+    "citrullus lanatus": {
+      "kgPerDecare": 4872,
+      "faoItemCode": 567,
+      "faoItem": "Watermelons"
+    },
+    "citrus aurantifolia": {
+      "kgPerDecare": 3039,
+      "faoItemCode": 497,
+      "faoItem": "Lemons and limes"
+    },
+    "citrus aurantium": {
+      "kgPerDecare": 1120,
+      "faoItemCode": 512,
+      "faoItem": "Other citrus fruit, n.e.c."
+    },
+    "citrus aurantium ssp. bergamia": {
+      "kgPerDecare": 1120,
+      "faoItemCode": 512,
+      "faoItem": "Other citrus fruit, n.e.c."
+    },
+    "citrus deliciosa": {
+      "kgPerDecare": 3066,
+      "faoItemCode": 495,
+      "faoItem": "Tangerines, mandarins, clementines"
+    },
+    "citrus grandis": {
+      "kgPerDecare": 4452,
+      "faoItemCode": 507,
+      "faoItem": "Pomelos and grapefruits"
+    },
+    "citrus latifolia": {
+      "kgPerDecare": 3039,
+      "faoItemCode": 497,
+      "faoItem": "Lemons and limes"
+    },
+    "citrus limon": {
+      "kgPerDecare": 3039,
+      "faoItemCode": 497,
+      "faoItem": "Lemons and limes"
+    },
+    "citrus medica": {
+      "kgPerDecare": 1120,
+      "faoItemCode": 512,
+      "faoItem": "Other citrus fruit, n.e.c."
+    },
+    "citrus paradisi": {
+      "kgPerDecare": 4452,
+      "faoItemCode": 507,
+      "faoItem": "Pomelos and grapefruits"
+    },
+    "citrus reticulata": {
+      "kgPerDecare": 3066,
+      "faoItemCode": 495,
+      "faoItem": "Tangerines, mandarins, clementines"
+    },
+    "citrus sinensis": {
+      "kgPerDecare": 3392,
+      "faoItemCode": 490,
+      "faoItem": "Oranges"
+    },
+    "citrus unshiu": {
+      "kgPerDecare": 3066,
+      "faoItemCode": 495,
+      "faoItem": "Tangerines, mandarins, clementines"
+    },
+    "coriandrum sativum": {
+      "kgPerDecare": 74,
+      "faoItemCode": 711,
+      "faoItem": "Anise, badian, coriander, cumin, caraway, fennel and juniper berries, raw"
+    },
+    "corylus avellana": {
+      "kgPerDecare": 94,
+      "faoItemCode": 225,
+      "faoItem": "Hazelnuts, in shell"
+    },
+    "cucumis melo": {
+      "kgPerDecare": 2531,
+      "faoItemCode": 568,
+      "faoItem": "Cantaloupes and other melons"
+    },
+    "cucumis sativus": {
+      "kgPerDecare": 5464,
+      "faoItemCode": 397,
+      "faoItem": "Cucumbers and gherkins"
+    },
+    "cucurbita maxima": {
+      "kgPerDecare": 802,
+      "faoItemCode": 394,
+      "faoItem": "Pumpkins, squash and gourds"
+    },
+    "cucurbita mixta": {
+      "kgPerDecare": 802,
+      "faoItemCode": 394,
+      "faoItem": "Pumpkins, squash and gourds"
+    },
+    "cucurbita moschata": {
+      "kgPerDecare": 802,
+      "faoItemCode": 394,
+      "faoItem": "Pumpkins, squash and gourds"
+    },
+    "cucurbita pepo": {
+      "kgPerDecare": 802,
+      "faoItemCode": 394,
+      "faoItem": "Pumpkins, squash and gourds"
+    },
+    "cuminum cyminum": {
+      "kgPerDecare": 74,
+      "faoItemCode": 711,
+      "faoItem": "Anise, badian, coriander, cumin, caraway, fennel and juniper berries, raw"
+    },
+    "cydonia oblonga": {
+      "kgPerDecare": 2442,
+      "faoItemCode": 523,
+      "faoItem": "Quinces"
+    },
+    "cynara cardunculus": {
+      "kgPerDecare": 1430,
+      "faoItemCode": 366,
+      "faoItem": "Artichokes"
+    },
+    "cynara scolymus": {
+      "kgPerDecare": 1430,
+      "faoItemCode": 366,
+      "faoItem": "Artichokes"
+    },
+    "daucus carota": {
+      "kgPerDecare": 5731,
+      "faoItemCode": 426,
+      "faoItem": "Carrots and turnips"
+    },
+    "diospyros kaki": {
+      "kgPerDecare": 1740,
+      "faoItemCode": 587,
+      "faoItem": "Persimmons"
+    },
+    "eleusine coracana ssp. coracana": {
+      "kgPerDecare": 335,
+      "faoItemCode": 79,
+      "faoItem": "Millet"
+    },
+    "ficus carica": {
+      "kgPerDecare": 610,
+      "faoItemCode": 569,
+      "faoItem": "Figs"
+    },
+    "foeniculum vulgare": {
+      "kgPerDecare": 74,
+      "faoItemCode": 711,
+      "faoItem": "Anise, badian, coriander, cumin, caraway, fennel and juniper berries, raw"
+    },
+    "fragaria chiloensis": {
+      "kgPerDecare": 3211,
+      "faoItemCode": 544,
+      "faoItem": "Strawberries"
+    },
+    "fragaria vesca": {
+      "kgPerDecare": 3211,
+      "faoItemCode": 544,
+      "faoItem": "Strawberries"
+    },
+    "fragaria x ananassa": {
+      "kgPerDecare": 3211,
+      "faoItemCode": 544,
+      "faoItem": "Strawberries"
+    },
+    "glycine max": {
+      "kgPerDecare": 419,
+      "faoItemCode": 236,
+      "faoItem": "Soya beans"
+    },
+    "gossypium barbadense": {
+      "kgPerDecare": 483,
+      "faoItemCode": 328,
+      "faoItem": "Seed cotton, unginned"
+    },
+    "gossypium herbaceum": {
+      "kgPerDecare": 483,
+      "faoItemCode": 328,
+      "faoItem": "Seed cotton, unginned"
+    },
+    "gossypium hirsutum": {
+      "kgPerDecare": 483,
+      "faoItemCode": 328,
+      "faoItem": "Seed cotton, unginned"
+    },
+    "helianthus annuus": {
+      "kgPerDecare": 254,
+      "faoItemCode": 267,
+      "faoItem": "Sunflower seed"
+    },
+    "hordeum vulgare": {
+      "kgPerDecare": 251,
+      "faoItemCode": 44,
+      "faoItem": "Barley"
+    },
+    "juglans regia": {
+      "kgPerDecare": 212,
+      "faoItemCode": 222,
+      "faoItem": "Walnuts, in shell"
+    },
+    "juniperus communis": {
+      "kgPerDecare": 74,
+      "faoItemCode": 711,
+      "faoItem": "Anise, badian, coriander, cumin, caraway, fennel and juniper berries, raw"
+    },
+    "lactuca sativa var. capitata": {
+      "kgPerDecare": 2595,
+      "faoItemCode": 372,
+      "faoItem": "Lettuce and chicory"
+    },
+    "lagenaria siceraria": {
+      "kgPerDecare": 802,
+      "faoItemCode": 394,
+      "faoItem": "Pumpkins, squash and gourds"
+    },
+    "lens culinaris": {
+      "kgPerDecare": 136,
+      "faoItemCode": 201,
+      "faoItem": "Lentils, dry"
+    },
+    "linum usitatissimum": {
+      "kgPerDecare": 114,
+      "faoItemCode": 333,
+      "faoItem": "Linseed"
+    },
+    "lycopersicon esculentum": {
+      "kgPerDecare": 7940,
+      "faoItemCode": 388,
+      "faoItem": "Tomatoes"
+    },
+    "malus domestica": {
+      "kgPerDecare": 2684,
+      "faoItemCode": 515,
+      "faoItem": "Apples"
+    },
+    "malus sylvestris": {
+      "kgPerDecare": 2684,
+      "faoItemCode": 515,
+      "faoItem": "Apples"
+    },
+    "musa acuminata": {
+      "kgPerDecare": 6870,
+      "faoItemCode": 486,
+      "faoItem": "Bananas"
+    },
+    "musa acuminata x balbisiana": {
+      "kgPerDecare": 6870,
+      "faoItemCode": 486,
+      "faoItem": "Bananas"
+    },
+    "musa sapientum": {
+      "kgPerDecare": 6870,
+      "faoItemCode": 486,
+      "faoItem": "Bananas"
+    },
+    "nicotiana tabacum": {
+      "kgPerDecare": 104,
+      "faoItemCode": 826,
+      "faoItem": "Unmanufactured tobacco"
+    },
+    "olea europaea": {
+      "kgPerDecare": 251,
+      "faoItemCode": 260,
+      "faoItem": "Olives"
+    },
+    "oryza sativa": {
+      "kgPerDecare": 787,
+      "faoItemCode": 27,
+      "faoItem": "Rice"
+    },
+    "panicum miliaceum": {
+      "kgPerDecare": 335,
+      "faoItemCode": 79,
+      "faoItem": "Millet"
+    },
+    "papaver somniferum": {
+      "kgPerDecare": 48,
+      "faoItemCode": 296,
+      "faoItem": "Poppy seed"
+    },
+    "pennisetum glaucum": {
+      "kgPerDecare": 335,
+      "faoItemCode": 79,
+      "faoItem": "Millet"
+    },
+    "persea americana": {
+      "kgPerDecare": 766,
+      "faoItemCode": 572,
+      "faoItem": "Avocados"
+    },
+    "phalaris canariensis": {
+      "kgPerDecare": 271,
+      "faoItemCode": 101,
+      "faoItem": "Canary seed"
+    },
+    "phaseolus coccineus": {
+      "kgPerDecare": 282,
+      "faoItemCode": 176,
+      "faoItem": "Beans, dry"
+    },
+    "phaseolus lunatus": {
+      "kgPerDecare": 282,
+      "faoItemCode": 176,
+      "faoItem": "Beans, dry"
+    },
+    "phaseolus vulgaris": {
+      "kgPerDecare": 282,
+      "faoItemCode": 176,
+      "faoItem": "Beans, dry"
+    },
+    "pimpinella anisum": {
+      "kgPerDecare": 74,
+      "faoItemCode": 711,
+      "faoItem": "Anise, badian, coriander, cumin, caraway, fennel and juniper berries, raw"
+    },
+    "pistacia vera": {
+      "kgPerDecare": 58,
+      "faoItemCode": 223,
+      "faoItem": "Pistachios, in shell"
+    },
+    "pisum sativum": {
+      "kgPerDecare": 291,
+      "faoItemCode": 187,
+      "faoItem": "Peas, dry"
+    },
+    "prunus amygdalus": {
+      "kgPerDecare": 284,
+      "faoItemCode": 221,
+      "faoItem": "Almonds, in shell"
+    },
+    "prunus armeniaca": {
+      "kgPerDecare": 627,
+      "faoItemCode": 526,
+      "faoItem": "Apricots"
+    },
+    "prunus avium": {
+      "kgPerDecare": 879,
+      "faoItemCode": 531,
+      "faoItem": "Cherries"
+    },
+    "prunus cerasus": {
+      "kgPerDecare": 982,
+      "faoItemCode": 530,
+      "faoItem": "Sour cherries"
+    },
+    "prunus domestica": {
+      "kgPerDecare": 1615,
+      "faoItemCode": 536,
+      "faoItem": "Plums and sloes"
+    },
+    "prunus persica": {
+      "kgPerDecare": 1904,
+      "faoItemCode": 534,
+      "faoItem": "Peaches and nectarines"
+    },
+    "prunus salicina": {
+      "kgPerDecare": 1615,
+      "faoItemCode": 536,
+      "faoItem": "Plums and sloes"
+    },
+    "prunus spinosa": {
+      "kgPerDecare": 1615,
+      "faoItemCode": 536,
+      "faoItem": "Plums and sloes"
+    },
+    "pyrus communis": {
+      "kgPerDecare": 2342,
+      "faoItemCode": 521,
+      "faoItem": "Pears"
+    },
+    "secale cereale": {
+      "kgPerDecare": 273,
+      "faoItemCode": 71,
+      "faoItem": "Rye"
+    },
+    "sesamum indicum": {
+      "kgPerDecare": 72,
+      "faoItemCode": 289,
+      "faoItem": "Sesame seed"
+    },
+    "setaria italica": {
+      "kgPerDecare": 335,
+      "faoItemCode": 79,
+      "faoItem": "Millet"
+    },
+    "solanum melongena": {
+      "kgPerDecare": 4826,
+      "faoItemCode": 399,
+      "faoItem": "Eggplants (aubergines)"
+    },
+    "solanum tuberosum": {
+      "kgPerDecare": 3647,
+      "faoItemCode": 116,
+      "faoItem": "Potatoes"
+    },
+    "sorghum bicolor": {
+      "kgPerDecare": 448,
+      "faoItemCode": 83,
+      "faoItem": "Sorghum"
+    },
+    "spinacia oleracea": {
+      "kgPerDecare": 1481,
+      "faoItemCode": 373,
+      "faoItem": "Spinach"
+    },
+    "triticum aestivum": {
+      "kgPerDecare": 297,
+      "faoItemCode": 15,
+      "faoItem": "Wheat"
+    },
+    "triticum compactum": {
+      "kgPerDecare": 297,
+      "faoItemCode": 15,
+      "faoItem": "Wheat"
+    },
+    "triticum dicoccon": {
+      "kgPerDecare": 297,
+      "faoItemCode": 15,
+      "faoItem": "Wheat"
+    },
+    "triticum durum": {
+      "kgPerDecare": 297,
+      "faoItemCode": 15,
+      "faoItem": "Wheat"
+    },
+    "triticum spelta": {
+      "kgPerDecare": 297,
+      "faoItemCode": 15,
+      "faoItem": "Wheat"
+    },
+    "vaccinium angustifolium": {
+      "kgPerDecare": 2349,
+      "faoItemCode": 558,
+      "faoItem": "Other berries and fruits of the genus vaccinium n.e.c."
+    },
+    "vaccinium corymbosum": {
+      "kgPerDecare": 2349,
+      "faoItemCode": 558,
+      "faoItem": "Other berries and fruits of the genus vaccinium n.e.c."
+    },
+    "vaccinium macrocarpon": {
+      "kgPerDecare": 2349,
+      "faoItemCode": 558,
+      "faoItem": "Other berries and fruits of the genus vaccinium n.e.c."
+    },
+    "vaccinium myrtillus": {
+      "kgPerDecare": 2349,
+      "faoItemCode": 558,
+      "faoItem": "Other berries and fruits of the genus vaccinium n.e.c."
+    },
+    "vicia dasycarpa": {
+      "kgPerDecare": 142,
+      "faoItemCode": 205,
+      "faoItem": "Vetches"
+    },
+    "vicia ervilia": {
+      "kgPerDecare": 142,
+      "faoItemCode": 205,
+      "faoItem": "Vetches"
+    },
+    "vicia faba": {
+      "kgPerDecare": 262,
+      "faoItemCode": 181,
+      "faoItem": "Broad beans and horse beans, dry"
+    },
+    "vicia narbonensis": {
+      "kgPerDecare": 142,
+      "faoItemCode": 205,
+      "faoItem": "Vetches"
+    },
+    "vicia pannonica": {
+      "kgPerDecare": 142,
+      "faoItemCode": 205,
+      "faoItem": "Vetches"
+    },
+    "vicia sativa ssp. nigra": {
+      "kgPerDecare": 142,
+      "faoItemCode": 205,
+      "faoItem": "Vetches"
+    },
+    "vicia sativa ssp. sativa": {
+      "kgPerDecare": 142,
+      "faoItemCode": 205,
+      "faoItem": "Vetches"
+    },
+    "vicia villosa sp. varia": {
+      "kgPerDecare": 142,
+      "faoItemCode": 205,
+      "faoItem": "Vetches"
+    },
+    "vicia villosa ssp. dasycarpa": {
+      "kgPerDecare": 142,
+      "faoItemCode": 205,
+      "faoItem": "Vetches"
+    },
+    "vicia villosa ssp. villosa": {
+      "kgPerDecare": 142,
+      "faoItemCode": 205,
+      "faoItem": "Vetches"
+    },
+    "vitis vinifera": {
+      "kgPerDecare": 981,
+      "faoItemCode": 560,
+      "faoItem": "Grapes"
+    },
+    "zea mays": {
+      "kgPerDecare": 946,
+      "faoItemCode": 56,
+      "faoItem": "Maize (corn)"
+    }
+  }
+}

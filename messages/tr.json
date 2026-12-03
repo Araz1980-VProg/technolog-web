@@ -100,6 +100,63 @@
         "areaUnit": "m²",
         "areaEmpty": "Alanı hesaplamak için genişlik ve uzunluk girin."
       },
+      "step2": {
+        "heading": "Ürün Seçimi",
+        "searchPlaceholder": "Türkçe veya bilimsel ada göre ara…",
+        "categoryLabel": "Kategori",
+        "categoryAll": "Tümü",
+        "loading": "Ürün veritabanı yükleniyor…",
+        "loadError": "Ürün veritabanı yüklenemedi. Lütfen tekrar deneyin.",
+        "emptyFiltered": "Arama veya kategori filtresine uyan ürün yok.",
+        "addButton": "Çiftlik Ürün Listesine Ekle",
+        "selectedHeading": "Seçili Çiftlik Ürün Listesi",
+        "selectedEmpty": "Henüz ürün eklenmedi. Yukarıdan ürün seçip Çiftlik Ürün Listesine Ekle’ye tıklayın.",
+        "removeAria": "{name} ürününü listeden kaldır",
+        "imagePreviewAria": "{name} için görsel önizleme",
+        "closePreview": "Görsel önizlemeyi kapat",
+        "selectAllAria": "Görünen tüm ürünleri seç",
+        "climate": {
+          "summary": "Uygunluk, {lat}, {lng} ({elevation} m) konumundaki araziniz için tahmin edilmiştir: ortalama {temp} °C, yılda {rain} mm yağış, tipik kış en düşüğü {minTemp} °C (ERA5 iklimi {period}). Yağış eksikliği sulamayla giderilebildiği için puanı en fazla yarıya düşürür.",
+          "noLocation": "Her bitkinin konumunuza uygunluğunu görmek için 1. adımda arazinizi haritada çizin veya bir Tapu parselini sorgulayın.",
+          "loading": "Arazinizin iklim verileri alınıyor…",
+          "unavailable": "Araziniz için iklim verileri yüklenemedi, bu yüzden uygunluk gösterilmiyor.",
+          "yieldNational": "Tahmini Verim, 2020–2024 Türkiye ortalamasıdır (FAOSTAT); resmi istatistiği olmayan bitkilerde — gösterilir.",
+          "yieldScaled": "Tahmini Verim, 2020–2024 Türkiye ortalamasının (FAOSTAT) Uygunluk Eşleşmesi ile çarpımıdır — kaba bir tahmindir, tarla öngörüsü değildir."
+        },
+        "columns": {
+          "image": "Görsel",
+          "turkishName": "Türkçe Ad",
+          "scientificName": "Bilimsel Ad",
+          "category": "Kategori",
+          "suitability": { "title": "Uygunluk Eşleşmesi", "unit": "(%)" },
+          "water": { "title": "Su İhtiyacı", "unit": "(mm/yıl)" },
+          "cycle": "Döngü Tipi",
+          "yield": { "title": "Tahmini Verim", "unit": "(kg/dekar)" },
+          "actions": "Kaldır"
+        },
+        "categories": {
+          "cereal": "Tahıl",
+          "annualOilseed": "Yıllık Yağlı Tohum",
+          "oilseeds": "Yağlı Tohumlar",
+          "perennialFruit": "Çok Yıllık Meyve",
+          "fruits": "Meyveler",
+          "perennialFruitOil": "Çok Yıllık Meyve / Yağ Bitkisi",
+          "perennialNut": "Çok Yıllık Kuruyemiş",
+          "vegetables": "Sebzeler",
+          "cereals": "Tahıllar ve Yalancı Tahıllar",
+          "pulses": "Baklagiller",
+          "rootsTubers": "Kök ve Yumru Bitkileri",
+          "fruitsNuts": "Meyve ve Sert Kabuklular",
+          "foragePasture": "Yem / Mera",
+          "forestWood": "Orman / Odun",
+          "materials": "Endüstriyel Hammaddeler",
+          "medicinalAromatic": "Tıbbi ve Aromatik",
+          "ornamentalsTurf": "Süs Bitkileri / Çim",
+          "environmental": "Çevresel",
+          "coverCrop": "Örtü Bitkisi",
+          "other": "Diğer"
+        }
+      },
       "placeholder": {
         "description": "Bu adım henüz bir yer tutucudur ve bir sonraki aşamada uygulanacaktır."
       },
