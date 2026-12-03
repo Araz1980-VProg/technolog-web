@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { projects, PROJECT_CATEGORIES } from '@/data/projects';
-import Image from 'next/image';
+import MediaCarousel from './MediaCarousel';
 import { ArrowLeft, ArrowRight, Tag, Layers, Cpu, Activity } from 'lucide-react';
 import { PHASE_CONFIG } from '@/components/phase-config';
 import { BottlenecksSection } from '../BottlenecksSection'; // مسیر اصلاح شده
@@ -108,30 +108,29 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           </section>
         )}
 
-        {/* Progress by phase */}
+        {/* Progress by phase — compact segments with labels */}
         {project.phases && project.phases.length > 0 && (
-          <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 space-y-4">
+          <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-5 space-y-3">
             <div className="flex items-center gap-2 text-sm font-semibold text-zinc-300">
               <Activity className="w-4 h-4 text-cyan-400" />
               <span>{locale === 'fa' ? 'وضعیت پروژه' : locale === 'tr' ? 'Proje durumu' : 'Project status'}</span>
             </div>
-            <ul className="space-y-3">
+            <div className="flex gap-1.5">
               {project.phases.map((phase) => {
                 const cfg = PHASE_CONFIG[phase.key];
                 if (!cfg) return null;
                 return (
-                  <li key={phase.key} className="space-y-1">
-                    <div className="flex justify-between text-xs text-zinc-400">
-                      <span>{cfg.label[locale]}</span>
-                      <span className="font-mono" dir="ltr">{Math.round(phase.progress)}%</span>
-                    </div>
-                    <div className="h-1.5 rounded-full bg-zinc-800 overflow-hidden" dir="ltr">
+                  <div key={phase.key} className="min-w-0 flex-1 space-y-1">
+                    <div className="h-1.5 overflow-hidden rounded-full bg-zinc-800">
                       <div className={`h-full ${cfg.color}`} style={{ width: `${phase.progress}%` }} />
                     </div>
-                  </li>
+                    <div className="text-[10px] leading-tight text-zinc-400">
+                      {cfg.label[locale]} <span className="font-mono text-zinc-500" dir="ltr">{Math.round(phase.progress)}%</span>
+                    </div>
+                  </div>
                 );
               })}
-            </ul>
+            </div>
           </div>
         )}
 
@@ -141,20 +140,11 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
 
         {/* Media (images) or placeholder */}
         {project.media?.some((m) => m.type === 'image' || m.type === 'video') ? (
-          <div className="grid gap-4 sm:grid-cols-2">
-            {project.media
+          <MediaCarousel
+            items={project.media
               .filter((m): m is Extract<typeof m, { type: 'image' | 'video' }> => m.type === 'image' || m.type === 'video')
-              .map((m) => (
-                <figure key={m.url} className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
-                  {m.type === 'video' ? (
-                    <video src={m.url} controls playsInline preload="metadata" className="max-h-[640px] w-full bg-black object-contain" aria-label={m.alt ?? ''} />
-                  ) : (
-                    <Image src={m.url} alt={m.alt ?? ''} width={800} height={800} className="h-auto w-full object-cover" />
-                  )}
-                  {m.caption && <figcaption className="p-3 text-xs text-zinc-400">{m.caption[locale] || m.caption.en}</figcaption>}
-                </figure>
-              ))}
-          </div>
+              .map((m) => ({ type: m.type, url: m.url, alt: m.alt, caption: m.caption ? m.caption[locale] || m.caption.en : undefined }))}
+          />
         ) : (
           <div className="bg-zinc-900/30 border border-zinc-800/80 rounded-xl p-8 space-y-4 text-center">
             <Layers className="w-10 h-10 text-zinc-600 mx-auto" />
