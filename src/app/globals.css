@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* The site is always dark, whatever the phone/PC theme is. */
+  --background: #000000;
+  --foreground: #ededed;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -23,13 +25,6 @@
   --color-farmLime: #6DD100;
   --color-farmGreen: #1B8C24;
   --color-farmDark: #1B6C1E;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
