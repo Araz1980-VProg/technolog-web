@@ -5,8 +5,8 @@ import { ProjectPhase, PhaseKey } from '@/data/projects';
 
 interface PhaseMeta {
   label: Record<'en' | 'fa' | 'tr', string>;
-  color: string;      // کلاس Tailwind برای پر شدن
-  activeColor: string; // کلاس پالس
+  color: string;      
+  activeColor: string; 
 }
 
 export const PHASE_CONFIG: Record<PhaseKey, PhaseMeta> = {
@@ -55,6 +55,43 @@ export const PHASE_CONFIG: Record<PhaseKey, PhaseMeta> = {
     color: 'bg-emerald-400',
     activeColor: 'bg-emerald-300',
   },
+
+  // Software / AI domain phases
+  market_research: {
+    label: { en: 'Market Research', fa: 'تحقیقات بازار', tr: 'Pazar Araştırması' },
+    color: 'bg-sky-400',
+    activeColor: 'bg-sky-300',
+  },
+  architecture_design: {
+    label: { en: 'Architecture & Design', fa: 'معماری و طراحی سیستم', tr: 'Mimari ve Sistem Tasarımı' },
+    color: 'bg-violet-500',
+    activeColor: 'bg-violet-400',
+  },
+  core_backend: {
+    label: { en: 'Core Backend', fa: 'هسته و بک‌اند', tr: 'Çekirdek Altyapı (Backend)' },
+    color: 'bg-lime-400',
+    activeColor: 'bg-lime-300',
+  },
+  ai_pipeline_rag: {
+    label: { en: 'AI Pipeline & RAG', fa: 'پایپ‌لاین هوش مصنوعی و RAG', tr: 'Yapay Zeka Hattı ve RAG' },
+    color: 'bg-fuchsia-500',
+    activeColor: 'bg-fuchsia-400',
+  },
+  ui_integration: {
+    label: { en: 'UI & Integration', fa: 'رابط کاربری و یکپارچه‌سازی', tr: 'Arayüz ve Entegrasyon' },
+    color: 'bg-pink-400',
+    activeColor: 'bg-pink-300',
+  },
+  evaluation_qa: {
+    label: { en: 'Evaluation & QA', fa: 'ارزیابی و تضمین کیفیت', tr: 'Değerlendirme ve Kalite Güvencesi' },
+    color: 'bg-yellow-400',
+    activeColor: 'bg-yellow-300',
+  },
+  deployment_scale: {
+    label: { en: 'Deployment & Scale', fa: 'استقرار و مقیاس‌پذیری', tr: 'Dağıtım ve Ölçeklendirme' },
+    color: 'bg-red-500',
+    activeColor: 'bg-red-400',
+  },
 };
 
 interface Props {
@@ -69,42 +106,32 @@ export default function ProjectProgressBar({ phases, locale = 'en' }: Props) {
     <div className="w-full space-y-1.5" dir="ltr">
       <div className="flex items-center gap-1.5 w-full">
         {phases.map((phase) => {
-          const config = PHASE_CONFIG[phase.key];
+          // اصلاح خطای TypeScript با استفاده از 'as PhaseKey'
+          const config = PHASE_CONFIG[phase.key as PhaseKey];
           if (!config) return null;
 
           const isCompleted = phase.status === 'completed';
           const isInProgress = phase.status === 'in_progress';
-          const localizedLabel = config.label[locale] || config.label.en;
 
           return (
-            <div
-              key={phase.key}
-              className="group relative flex-1 h-2 bg-zinc-800/80 rounded-full overflow-hidden"
-            >
-              {/* پر شدن فاز تکمیل‌شده */}
-              {isCompleted && (
-                <div className={`h-full w-full ${config.color}`} />
-              )}
+            <div key={phase.key} className="group/phase relative flex-1 h-2">
+              {/* کانتینر داخلی نوار پیشرفت */}
+              <div className="absolute inset-0 bg-zinc-800/80 rounded-full overflow-hidden">
+                {isCompleted && <div className={`h-full w-full ${config.color}`} />}
+                {isInProgress && (
+                  <div
+                    className={`h-full ${config.activeColor} animate-pulse`}
+                    style={{ width: `${Math.max(phase.progress, 15)}%` }}
+                  />
+                )}
+              </div>
 
-              {/* پالس و پیشرفت فاز جاری */}
-              {isInProgress && (
-                <div
-                  className={`h-full ${config.activeColor} animate-pulse rounded-full`}
-                  style={{ width: `${Math.max(phase.progress, 15)}%` }}
-                />
-              )}
-
-              {/* فاز pending خالی می‌ماند */}
-
-              {/* Tooltip هنگام Hover روی هر سگمنت */}
-              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:flex flex-col items-center z-30 pointer-events-none">
-                <div className="bg-zinc-900 border border-zinc-700 text-[11px] text-zinc-200 px-2.5 py-1 rounded shadow-xl whitespace-nowrap flex items-center gap-1.5">
-                  <span className={`w-2 h-2 rounded-full ${config.color}`} />
-                  <span className="font-medium">{localizedLabel}:</span>
-                  <span className="text-cyan-400 font-mono">
-                    {isCompleted ? '100%' : isInProgress ? `${phase.progress}%` : '0%'}
-                  </span>
+              {/* Tooltip */}
+              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover/phase:flex flex-col items-center z-50 pointer-events-none">
+                <div className="bg-zinc-950/90 backdrop-blur-sm text-zinc-100 text-[10px] font-medium px-2 py-1 rounded-md shadow-2xl border border-zinc-700 whitespace-nowrap">
+                  {config.label[locale]}: {Math.round(phase.progress)}%
                 </div>
+                <div className="w-2 h-2 bg-zinc-950/90 border-b border-r border-zinc-700 rotate-45 -mt-1" />
               </div>
             </div>
           );

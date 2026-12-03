@@ -8,5 +8,5 @@ export default createMiddleware({
 });
 
 export const config = {
-  matcher: ['/', '/(fa|en|tr)/:path*', '/((?!_next|_vercel|.*\\..*).*)']
+  matcher: ['/', '/(fa|en|tr)/:path*', '/((?!api|_next|_vercel|.*\\..*).*)']
 };

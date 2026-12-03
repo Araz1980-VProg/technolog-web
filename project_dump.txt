@@ -1,0 +1,1415 @@
+﻿=== FILE: D:\projects\technolog-web\src\middleware.ts ===
+import createMiddleware from 'next-intl/middleware';
+import { locales, defaultLocale } from './i18n/request';
+
+export default createMiddleware({
+  locales,
+  defaultLocale,
+  localePrefix: 'always'
+});
+
+export const config = {
+  matcher: ['/', '/(fa|en|tr)/:path*', '/((?!_next|_vercel|.*\\..*).*)']
+};
+=== FILE: D:\projects\technolog-web\src\app\globals.css ===
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+=== FILE: D:\projects\technolog-web\src\app\[locale]\layout.tsx ===
+import type { Metadata } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages, setRequestLocale } from 'next-intl/server';
+import { notFound } from 'next/navigation';
+import { locales, type Locale } from "../../i18n/request";
+import Header from '@/components/Header'; // Ø§Ú¯Ø± Ù…Ø³ÛŒØ± Ú©Ø§Ù…Ù¾ÙˆÙ†Ù†Øª Ù‡Ø¯Ø± Ù…ØªÙØ§ÙˆØª Ø§Ø³ØªØŒ Ø§ØµÙ„Ø§Ø­ Ú©Ù†
+import '../globals.css';
+
+const techLogoFont = localFont({
+  src: '../../../public/fonts/CREAMPUF4.woff2',
+  variable: '--font-tech-logo',
+  display: 'swap',
+});
+
+const geistSans = Geist({
+  variable: '--font-geist-sans',
+  subsets: ['latin'],
+});
+
+const geistMono = Geist_Mono({
+  variable: '--font-geist-mono',
+  subsets: ['latin'],
+});
+
+export const metadata: Metadata = {
+  title: 'TECHnolog',
+  description: 'Industrial Design & Prototyping Laboratory',
+};
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
+
+export default async function RootLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+
+  if (!locales.includes(locale as Locale)) {
+    notFound();
+  }
+
+  setRequestLocale(locale);
+  const messages = await getMessages();
+  const dir = locale === 'fa' ? 'rtl' : 'ltr';
+
+  return (
+    <html lang={locale} dir={dir}>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} ${techLogoFont.variable} antialiased bg-black text-white min-h-screen flex flex-col`}
+      >
+        <NextIntlClientProvider messages={messages}>
+          <Header />
+          <main className="flex-1">{children}</main>
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}
+=== FILE: D:\projects\technolog-web\src\app\[locale]\page.tsx ===
+import { useTranslations } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
+import Link from "next/link";
+import { Cpu, Printer, Sparkles, ArrowRight, FlaskConical } from "lucide-react";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { projects } from "@/data/projects";
+
+export default async function HomePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
+  return <HomeContent locale={locale} />;
+}
+
+function HomeContent({ locale }: { locale: string }) {
+  const tNav = useTranslations("Navigation");
+  const tHero = useTranslations("Hero");
+
+  const isRtl = locale === "fa";
+
+  return (
+    <div className="flex min-h-screen flex-col">
+
+      {/* Hero Section */}
+      <main className="flex-1 max-w-7xl mx-auto px-6 py-24 flex flex-col justify-center items-center text-center">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-cyan-500/30 bg-cyan-950/30 text-cyan-400 text-xs font-mono mb-8 backdrop-blur-sm">
+          <Sparkles className="h-3.5 w-3.5" />
+          <span>{tHero("badge")}</span>
+        </div>
+
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight max-w-4xl text-transparent bg-clip-text bg-gradient-to-b from-white via-zinc-200 to-zinc-500 leading-tight">
+          {tHero("title")}
+        </h1>
+
+        <p className="mt-6 text-lg md:text-xl text-zinc-400 max-w-2xl leading-relaxed">
+          {tHero("subtitle")}
+        </p>
+
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <Link
+            href={`/${locale}/projects`}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-cyan-500 text-zinc-950 font-semibold hover:bg-cyan-400 transition-all shadow-[0_0_20px_rgba(6,182,212,0.25)]"
+          >
+            <span>{tHero("exploreBtn")}</span>
+            <ArrowRight className={`h-4 w-4 ${isRtl ? "rotate-180" : ""}`} />
+          </Link>
+          
+          <Link
+            href={`/${locale}/lab`}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-zinc-800 bg-zinc-900/60 hover:bg-zinc-800/80 text-zinc-300 font-medium transition-all"
+          >
+            <Printer className="h-4 w-4 text-zinc-400" />
+            <span>{tHero("labBtn")}</span>
+          </Link>
+        </div>
+      </main>
+
+      {/* Featured Projects Grid */}
+      <section className="max-w-7xl mx-auto px-6 py-20 w-full border-t border-zinc-900">
+        <div className="flex items-center justify-between mb-12">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white">
+              {locale === "fa" ? "Ù¾Ø±ÙˆÚ˜Ù‡â€ŒÙ‡Ø§ÛŒ Ø´Ø§Ø®Øµ" : locale === "tr" ? "Ã–ne Ã‡Ä±kan Projeler" : "Featured Engineering"}
+            </h2>
+            <p className="text-sm text-zinc-400 mt-1">
+              {locale === "fa" ? "ØªØ±Ú©ÛŒØ¨ Ø³Ø®Øªâ€ŒØ§ÙØ²Ø§Ø±ØŒ Ø·Ø±Ø§Ø­ÛŒ Ù…Ú©Ø§Ù†ÛŒÚ© Ùˆ Ø§ØªÙˆÙ…Ø§Ø³ÛŒÙˆÙ†" : locale === "tr" ? "DonanÄ±m, mekanik tasarÄ±m ve otomasyon" : "Hardware, CAD prototyping and custom automation"}
+            </p>
+          </div>
+          <Link
+            href={`/${locale}/projects`}
+            className="text-xs font-mono text-cyan-400 hover:text-cyan-300 transition-colors"
+          >
+            {locale === "fa" ? "Ù…Ø´Ø§Ù‡Ø¯Ù‡ Ù‡Ù…Ù‡ â†" : locale === "tr" ? "TÃ¼mÃ¼nÃ¼ GÃ¶r â†’" : "View All Projects â†’"}
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {projects.map((item) => (
+            <Link
+              key={item.slug}
+              href={`/${locale}/projects/${item.slug}`}
+              className="block cursor-pointer p-6 rounded-2xl border border-zinc-800 bg-zinc-900/40 hover:border-cyan-500/50 hover:bg-zinc-900/80 transition-all group"
+            >
+              <div>
+              <div className="flex flex-wrap gap-1.5 mb-4">
+                {item.categories?.map((cat) => (
+                  <span
+                    key={cat}
+                    className="text-xs font-mono font-semibold uppercase tracking-wider text-cyan-400/80 bg-cyan-950/40 border border-cyan-800/30 px-2.5 py-1 rounded"
+                  >
+                    {cat.replace(/_/g, ' ')}
+                  </span>
+                ))}
+              </div>
+                <h3 className="text-lg font-semibold text-zinc-100 group-hover:text-cyan-300 transition-colors">
+                  {item.title[locale as 'en'|'fa'|'tr'] || item.title.en}
+                </h3>
+                <p className="text-sm text-zinc-400 mt-2 line-clamp-3 leading-relaxed">
+                  {item.summary[locale as 'en'|'fa'|'tr'] || item.summary.en}
+                </p>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-zinc-800/50 flex flex-wrap gap-1.5 "dir="ltr">
+                {item.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-800/60 text-zinc-400"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-zinc-900 py-8 text-center text-xs text-zinc-600 font-mono">
+        Â© 2026 TECHnolog. Built with Next.js, Tailwind & TypeScript.
+      </footer>
+    </div>
+  );
+}
+=== FILE: D:\projects\technolog-web\src\app\[locale]\about\page.tsx ===
+'use client';
+
+import React, { useState } from 'react';
+import { useLocale } from 'next-intl';
+import Link from 'next/link';
+import { QRCodeSVG } from 'qrcode.react';
+
+import { 
+  Cpu, 
+  Layers, 
+  Terminal, 
+  Workflow, 
+  ShieldCheck, 
+  Lightbulb, 
+  Mail, 
+  Send, 
+  MessageSquare, 
+  CheckCircle2 
+} from 'lucide-react';
+
+export default function AboutPage() {
+  const currentLocale = (useLocale() || 'en') as 'en' | 'fa' | 'tr';
+  const [submitted, setSubmitted] = useState(false);
+  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+
+  const content = {
+    badge: {
+      en: 'Engineering Studio & R&D Hub',
+      fa: 'Ø§Ø³ØªÙˆØ¯ÛŒÙˆ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ùˆ Ù…Ø±Ú©Ø² ØªØ­Ù‚ÛŒÙ‚ Ùˆ ØªÙˆØ³Ø¹Ù‡',
+      tr: 'MÃ¼hendislik StÃ¼dyosu ve Ar-Ge Merkezi',
+    }[currentLocale],
+    headline: {
+      en: 'Bridging the Chasm Between Virtual Logic and Physical Reality.',
+      fa: 'Ù¾ÛŒÙˆÙ†Ø¯ Ø²Ø¯Ù† Ù…Ù†Ø·Ù‚ Ù†Ø±Ù…â€ŒØ§ÙØ²Ø§Ø±ÛŒ Ø¨Ø§ ÙˆØ§Ù‚Ø¹ÛŒØª Ø¯Ù†ÛŒØ§ÛŒ ÙÛŒØ²ÛŒÚ©ÛŒ.',
+      tr: 'YazÄ±lÄ±m MantÄ±ÄŸÄ± ile Fiziksel GerÃ§eklik ArasÄ±ndaki KÃ¶prÃ¼.',
+    }[currentLocale],
+    manifesto: {
+      en: 'Technolog was founded on a simple truth: software alone cannot solve tangible physical challenges. We engineer complete end-to-end ecosystemsâ€”from thermodynamic and process modeling to embedded electronics, precision CNC/3D fabrication, and modern AI-driven cloud backends.',
+      fa: 'ØªÚ©Ù†ÙˆÙ„Ø§Ú¯ (Technolog) Ø¨Ø± Ù¾Ø§ÛŒÙ‡ ÛŒÚ© Ø§ØµÙ„ Ø´Ú©Ù„ Ú¯Ø±ÙØª: Ù†Ø±Ù…â€ŒØ§ÙØ²Ø§Ø± Ø¨Ù‡â€ŒØªÙ†Ù‡Ø§ÛŒÛŒ Ù‚Ø§Ø¯Ø± Ø¨Ù‡ Ø­Ù„ Ù…Ø³Ø§Ø¦Ù„ Ø¬Ù‡Ø§Ù† ÙÛŒØ²ÛŒÚ©ÛŒ Ù†ÛŒØ³Øª. Ø±Ø³Ø§Ù„Øª Ù…Ø§ Ø®Ù„Ù‚ Ú†Ø±Ø®Ù‡â€ŒÙ‡Ø§ÛŒ Ú©Ø§Ù…Ù„ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø§Ø³ØªØ› Ø§Ø² Ù…Ø¯Ù„â€ŒØ³Ø§Ø²ÛŒ ÙØ±Ø¢ÛŒÙ†Ø¯ÛŒ Ùˆ ØªØ±Ù…ÙˆØ¯ÛŒÙ†Ø§Ù…ÛŒÚ© ØªØ§ Ø¨Ø±Ø¯Ù‡Ø§ÛŒ Ø§Ù…Ø¨Ø¯Ø¯ØŒ Ø³Ø§Ø®Øª Ø¯Ù‚ÛŒÙ‚ Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒ Ùˆ Ù…Ú©Ø§Ù†ÛŒÚ©ØŒ ØªØ§ Ø§ØªØµØ§Ù„ Ø¨Ù‡ Ø³Ø±ÙˆØ±Ù‡Ø§ÛŒ Ù…Ø¯Ø±Ù† Ø§Ø¨Ø±ÛŒ Ùˆ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ.',
+      tr: 'Technolog temel bir ilke Ã¼zerine kuruldu: YazÄ±lÄ±m tek baÅŸÄ±na fiziksel zorluklarÄ± Ã§Ã¶zemez. Termodinamik ve sÃ¼reÃ§ modellemesinden gÃ¶mÃ¼lÃ¼ sistemlere, hassas Ã¼retime ve modern yapay zekÃ¢ altyapÄ±larÄ±na kadar uÃ§tan uca eksiksiz sistemler geliÅŸtiriyoruz.',
+    }[currentLocale],
+    matrixTitle: {
+      en: 'Multidisciplinary Matrix',
+      fa: 'Ù…Ø§ØªØ±ÛŒØ³ ØªØ®ØµØµâ€ŒÙ‡Ø§ÛŒ Ø¨ÛŒÙ†â€ŒØ±Ø´ØªÙ‡â€ŒØ§ÛŒ',
+      tr: 'DisiplinlerarasÄ± UzmanlÄ±k Matrisi',
+    }[currentLocale],
+    pillars: [
+      {
+        icon: Layers,
+        title: {
+          en: 'Mechatronics & Physical Design',
+          fa: 'Ù…Ú©Ø§ØªØ±ÙˆÙ†ÛŒÚ© Ùˆ Ø·Ø±Ø§Ø­ÛŒ Ù…Ú©Ø§Ù†ÛŒÚ©',
+          tr: 'Mekatronik ve Mekanik TasarÄ±m',
+        }[currentLocale],
+        description: {
+          en: 'Parametric 3D CAD (SolidWorks/FreeCAD), structural kinematics (Gantry systems), fluid/vacuum degassing, and functional FDM/resin rapid prototyping.',
+          fa: 'Ø·Ø±Ø§Ø­ÛŒ Ù¾Ø§Ø±Ø§Ù…ØªØ±ÛŒÚ© Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒ (FreeCAD/SolidWorks)ØŒ Ø³ÛŒÙ†Ù…Ø§ØªÛŒÚ© Ø³Ø§Ø²Ù‡â€ŒÙ‡Ø§ (Ú¯Ø§Ù†Ú¯Ø±ÛŒ)ØŒ Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§ÛŒ Ø®Ù„Ø§Ø¡ Ùˆ Ø³ÛŒØ§Ù„Ø§ØªØŒ Ùˆ Ù†Ù…ÙˆÙ†Ù‡â€ŒØ³Ø§Ø²ÛŒ Ø³Ø±ÛŒØ¹ Ø¨Ø§ Ù¾Ø±ÛŒÙ†Øª Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒ ØµÙ†Ø¹ØªÛŒ.',
+          tr: 'Parametrik 3D CAD, kinematik yapÄ± tasarÄ±mÄ± (Gantry sistemleri), vakum ve akÄ±ÅŸkan sistemleri ile fonksiyonel prototipleme.',
+        }[currentLocale],
+        tags: ['CAD/CAM', 'Kinematics', 'Rapid Prototyping', 'Vacuum Systems'],
+      },
+      {
+        icon: Cpu,
+        title: {
+          en: 'Embedded Systems & Automation',
+          fa: 'Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§ÛŒ Ø§Ù…Ø¨Ø¯Ø¯ Ùˆ Ø§Ù„Ú©ØªØ±ÙˆÙ†ÛŒÚ©',
+          tr: 'GÃ¶mÃ¼lÃ¼ Sistemler ve Otomasyon',
+        }[currentLocale],
+        description: {
+          en: 'Microcontroller architecture (ESP32, STM32, ARM), motor driver tuning, sensor fusion, PCB layout, and low-latency C/C++ firmware.',
+          fa: 'ØªÙˆØ³Ø¹Ù‡ ÙØ±ÛŒÙ…â€ŒÙˆØ±Ù‡Ø§ÛŒ Ø¨Ù„Ø§Ø¯Ø±Ù†Ú¯ Ù…ÛŒÚ©Ø±ÙˆÚ©Ù†ØªØ±Ù„Ø±ÛŒ (ESP32/STM32)ØŒ Ú©Ù†ØªØ±Ù„ Ø¯Ù‚ÛŒÙ‚ Ø¯Ø±Ø§ÛŒÙˆØ±Ù‡Ø§ÛŒ Ù…ÙˆØªÙˆØ±ØŒ Ø§Ø¯ØºØ§Ù… Ø³Ù†Ø³ÙˆØ±Ù‡Ø§ Ùˆ Ø·Ø±Ø§Ø­ÛŒ Ø¨Ø±Ø¯Ù‡Ø§ÛŒ Ø§Ù„Ú©ØªØ±ÙˆÙ†ÛŒÚ©ÛŒ Ø§Ø®ØªØµØ§ØµÛŒ.',
+          tr: 'Mikrodenetleyici mimarisi (ESP32, STM32), motor sÃ¼rÃ¼cÃ¼leri, sensÃ¶r fÃ¼zyonu ve dÃ¼ÅŸÃ¼k gecikmeli gÃ¶mÃ¼lÃ¼ yazÄ±lÄ±mlar.',
+        }[currentLocale],
+        tags: ['ESP32 / ARM', 'Firmware (C/C++)', 'Motor Control', 'Sensors'],
+      },
+      {
+        icon: Terminal,
+        title: {
+          en: 'Full-Stack Software & AI Logic',
+          fa: 'Ù†Ø±Ù…â€ŒØ§ÙØ²Ø§Ø± ÛŒÚ©Ù¾Ø§Ø±Ú†Ù‡ Ùˆ Ù…Ù†Ø·Ù‚ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ',
+          tr: 'YazÄ±lÄ±m ve Yapay ZekÃ¢',
+        }[currentLocale],
+        description: {
+          en: 'High-throughput microservices using FastAPI & Python, Next.js interactive web interfaces, Redis queues, and computer vision / local AI integration.',
+          fa: 'Ù…ÛŒÚ©Ø±ÙˆØ³Ø±ÙˆÛŒØ³â€ŒÙ‡Ø§ÛŒ Ù…Ù‚ÛŒØ§Ø³â€ŒÙ¾Ø°ÛŒØ± Ø¨Ø§ FastAPI Ùˆ Ù¾Ø§ÛŒØªÙˆÙ†ØŒ Ø±Ø§Ø¨Ø·â€ŒÙ‡Ø§ÛŒ Ù…Ø¯Ø±Ù† ÙˆØ¨ Next.jsØŒ ØµÙâ€ŒÙ‡Ø§ÛŒ Ø¨Ù„Ø§Ø¯Ø±Ù†Ú¯ Ùˆ Ù¾ÛŒØ§Ø¯Ù‡â€ŒØ³Ø§Ø²ÛŒ Ù…Ø¯Ù„â€ŒÙ‡Ø§ÛŒ Ù…Ø­Ù„ÛŒ Ø¨ÛŒÙ†Ø§ÛŒÛŒ Ù…Ø§Ø´ÛŒÙ† Ùˆ AI.',
+          tr: 'FastAPI ve Python ile mikroservisler, Next.js kullanÄ±cÄ± arayÃ¼zleri ve gÃ¶rÃ¼ntÃ¼ iÅŸleme / yerel yapay zekÃ¢ entegrasyonu.',
+        }[currentLocale],
+        tags: ['FastAPI / Python', 'Next.js', 'Distributed Queues', 'Computer Vision'],
+      },
+      {
+        icon: Workflow,
+        title: {
+          en: 'Process Engineering & Pilot Scale',
+          fa: 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ ÙØ±Ø¢ÛŒÙ†Ø¯ Ùˆ ØªØ³Øªâ€ŒÙ‡Ø§ÛŒ Ù¾Ø§ÛŒÙ„ÙˆØª',
+          tr: 'SÃ¼reÃ§ MÃ¼hendisliÄŸi ve Pilot Ã–lÃ§ek',
+        }[currentLocale],
+        description: {
+          en: 'Rooted in chemical & energy engineering backgrounds: mass-energy balances, pilot plant scale-up, industrial valve tuning, and field-tested durability.',
+          fa: 'Ø¨Ø±Ø®Ø§Ø³ØªÙ‡ Ø§Ø² Ø¯Ø§Ù†Ø´ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø´ÛŒÙ…ÛŒ Ùˆ Ø§Ù†Ø±Ú˜ÛŒ: Ù…ÙˆØ§Ø²Ù†Ù‡â€ŒÙ‡Ø§ÛŒ Ø¬Ø±Ù… Ùˆ Ø§Ù†Ø±Ú˜ÛŒØŒ Ø§Ø±ØªÙ‚Ø§Ø¡ Ù…Ù‚ÛŒØ§Ø³ Ù¾Ø§ÛŒÙ„ÙˆØªØŒ Ú©Ø§Ù„ÛŒØ¨Ø±Ø§Ø³ÛŒÙˆÙ† ØªØ¬Ù‡ÛŒØ²Ø§Øª Ø§Ø¨Ø²Ø§Ø±Ø¯Ù‚ÛŒÙ‚ Ùˆ Ù¾Ø§ÛŒØ¯Ø§Ø±Ø³Ø§Ø²ÛŒ Ù…ÛŒØ¯Ø§Ù†ÛŒ.',
+          tr: 'KÃ¼tle-enerji dengeleri, pilot tesis Ã¶lÃ§ekleme, enstrÃ¼mantasyon kalibrasyonu ve zorlu saha koÅŸullarÄ±nda gÃ¼venilirlik.',
+        }[currentLocale],
+        tags: ['Scale-up', 'Thermodynamics', 'Instrument Tuning', 'Field Testing'],
+      },
+    ],
+    principlesTitle: {
+      en: 'The Technolog Axioms',
+      fa: 'Ø§ØµÙˆÙ„ Ø­Ø§Ú©Ù… Ø¨Ø± ØªÙˆØ³Ø¹Ù‡ Ø¯Ø± ØªÚ©Ù†ÙˆÙ„Ø§Ú¯',
+      tr: 'Temel MÃ¼hendislik Ä°lkeleri',
+    }[currentLocale],
+    principles: [
+      {
+        title: {
+          en: 'Zero-Bloat Engineering',
+          fa: 'Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¨Ø¯ÙˆÙ† Ø²ÙˆØ§Ø¦Ø¯ (Zero-Bloat)',
+          tr: 'YalÄ±n MÃ¼hendislik',
+        }[currentLocale],
+        desc: {
+          en: 'Every milligram of filament, line of firmware, and microservice call must justify its existence.',
+          fa: 'Ù‡Ø± Ù…ÛŒÙ„ÛŒâ€ŒÚ¯Ø±Ù… Ù…ØªØ±ÛŒØ§Ù„ØŒ Ù‡Ø± Ø®Ø· Ø§Ø² ÙØ±ÛŒÙ…â€ŒÙˆØ± Ùˆ Ù‡Ø± Ø§Ù†Ø¯Ù¾ÙˆÛŒÙ†Øª API Ø¨Ø§ÛŒØ¯ ØªÙˆØ¬ÛŒÙ‡ ÙÙ†ÛŒ Ùˆ Ú©Ø§Ø±Ú©Ø±Ø¯ Ø´ÙØ§Ù Ø¯Ø§Ø´ØªÙ‡ Ø¨Ø§Ø´Ø¯.',
+          tr: 'Her filament gramÄ±, her kod satÄ±rÄ± ve mikroservis Ã§aÄŸrÄ±sÄ± somut bir amaca hizmet etmelidir.',
+        }[currentLocale],
+      },
+      {
+        title: {
+          en: 'Hardware-Software Symbiosis',
+          fa: 'Ù‡Ù…â€ŒØ²ÛŒØ³ØªÛŒ Ø³Ø®Øªâ€ŒØ§ÙØ²Ø§Ø± Ùˆ Ú©Ø¯',
+          tr: 'DonanÄ±m ve YazÄ±lÄ±m Uyumu',
+        }[currentLocale],
+        desc: {
+          en: 'Physical sensors and digital dashboards are treated as single organic entities, not isolated layers.',
+          fa: 'Ø³Ù†Ø³ÙˆØ±Ù‡Ø§ÛŒ ÙÛŒØ²ÛŒÚ©ÛŒ Ùˆ Ø¯Ø§Ø´Ø¨ÙˆØ±Ø¯Ù‡Ø§ÛŒ Ù†Ø±Ù…â€ŒØ§ÙØ²Ø§Ø±ÛŒ Ø§Ø¬Ø²Ø§ÛŒ ÛŒÚ© Ù…ÙˆØ¬ÙˆØ¯ÛŒØª ÛŒÚ©Ù¾Ø§Ø±Ú†Ù‡â€ŒØ§Ù†Ø¯ØŒ Ù†Ù‡ Ù„Ø§ÛŒÙ‡â€ŒÙ‡Ø§ÛŒ Ù…Ø¬Ø²Ø§.',
+          tr: 'Fiziksel sensÃ¶rler ve dijital kontrol panelleri yalÄ±tÄ±lmÄ±ÅŸ deÄŸil, birleÅŸik bir sistem olarak tasarlanÄ±r.',
+        }[currentLocale],
+      },
+    ],
+    contactSection: {
+      badge: {
+        en: 'Direct Communication',
+        fa: 'Ú©Ø§Ù†Ø§Ù„ Ø§Ø±ØªØ¨Ø§Ø· Ù…Ø³ØªÙ‚ÛŒÙ…',
+        tr: 'DoÄŸrudan Ä°letiÅŸim',
+      }[currentLocale],
+      title: {
+        en: 'Initiate an Engineering Dialogue',
+        fa: 'Ø¢ØºØ§Ø² Ú¯ÙØªâ€ŒÙˆÚ¯Ùˆ Ùˆ Ù‡Ù…Ú©Ø§Ø±ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ',
+        tr: 'MÃ¼hendislik Ä°letiÅŸimi BaÅŸlatÄ±n',
+      }[currentLocale],
+      desc: {
+        en: 'Whether you need customized mechatronics prototyping, R&D consulting, or end-to-end IoT design, reach out directly.',
+        fa: 'Ø¨Ø±Ø§ÛŒ Ù…Ø´Ø§ÙˆØ±Ù‡ ØªØ­Ù‚ÛŒÙ‚ Ùˆ ØªÙˆØ³Ø¹Ù‡ØŒ Ø·Ø±Ø§Ø­ÛŒ Ùˆ Ø³Ø§Ø®Øª Ù¾Ø±ÙˆØªÙˆØªØ§ÛŒÙ¾â€ŒÙ‡Ø§ÛŒ Ù…Ú©Ø§ØªØ±ÙˆÙ†ÛŒÚ© ÛŒØ§ Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§ÛŒ Ø³ÙØ§Ø±Ø´ÛŒØŒ Ù…Ø³ØªÙ‚ÛŒÙ…Ø§Ù‹ Ø¯Ø± Ø§Ø±ØªØ¨Ø§Ø· Ø¨Ø§Ø´ÛŒØ¯.',
+        tr: 'Ã–zel mekatronik prototipleme, Ar-Ge danÄ±ÅŸmanlÄ±ÄŸÄ± veya uÃ§tan uca IoT tasarÄ±mÄ± iÃ§in doÄŸrudan iletiÅŸime geÃ§in.',
+      }[currentLocale],
+      emailLabel: {
+        en: 'Direct Email',
+        fa: 'Ø§ÛŒÙ…ÛŒÙ„ Ù…Ø³ØªÙ‚ÛŒÙ…',
+        tr: 'DoÄŸrudan E-posta',
+      }[currentLocale],
+      socialLabel: {
+        en: 'Repositories & Code',
+        fa: 'Ú©Ø¯Ù‡Ø§ Ùˆ Ù…Ø®Ø§Ø²Ù† Ú¯ÛŒØªâ€ŒÙ‡Ø§Ø¨',
+        tr: 'Kodlar ve Projeler',
+      }[currentLocale],
+      namePlaceholder: {
+        en: 'Your Name / Company',
+        fa: 'Ù†Ø§Ù… Ø´Ù…Ø§ / Ù…Ø¬Ù…ÙˆØ¹Ù‡ ØµÙ†Ø¹ØªÛŒ',
+        tr: 'AdÄ±nÄ±z / Åžirketiniz',
+      }[currentLocale],
+      emailPlaceholder: {
+        en: 'Email Address',
+        fa: 'Ø¢Ø¯Ø±Ø³ Ø§ÛŒÙ…ÛŒÙ„',
+        tr: 'E-posta Adresi',
+      }[currentLocale],
+      subjectPlaceholder: {
+        en: 'Subject (e.g. R&D Consultation / Mechatronics Prototype)',
+        fa: 'Ù…ÙˆØ¶ÙˆØ¹ (Ù…Ø«Ù„Ø§Ù‹: Ù…Ø´Ø§ÙˆØ±Ù‡ Ø³Ø§Ø®Øª Ù¾Ø±ÙˆØªÙˆØªØ§ÛŒÙ¾ / Ø§ØªÙˆÙ…Ø§Ø³ÛŒÙˆÙ†)',
+        tr: 'Konu (Ã¶rn. Ar-Ge DanÄ±ÅŸmanlÄ±ÄŸÄ± / Mekatronik Prototip)',
+      }[currentLocale],
+      messagePlaceholder: {
+        en: 'Briefly describe technical requirements or challenges...',
+        fa: 'Ø´Ø±Ø­ Ù…Ø®ØªØµØ± Ù†ÛŒØ§Ø²Ù…Ù†Ø¯ÛŒâ€ŒÙ‡Ø§ ÛŒØ§ Ú†Ø§Ù„Ø´â€ŒÙ‡Ø§ÛŒ ÙÙ†ÛŒ...',
+        tr: 'Teknik gereksinimleri veya hedeflerinizi kÄ±saca aÃ§Ä±klayÄ±n...',
+      }[currentLocale],
+      submitBtn: {
+        en: 'Send Dispatch',
+        fa: 'Ø§Ø±Ø³Ø§Ù„ Ù¾ÛŒØ§Ù…',
+        tr: 'MesajÄ± GÃ¶nder',
+      }[currentLocale],
+      successMsg: {
+        en: 'Message received. We will respond via technical channel shortly.',
+        fa: 'Ù¾ÛŒØ§Ù… Ø´Ù…Ø§ Ø¯Ø±ÛŒØ§ÙØª Ø´Ø¯. Ø¯Ø± Ø§Ø³Ø±Ø¹ ÙˆÙ‚Øª Ø§Ø² Ø·Ø±ÛŒÙ‚ Ø§ÛŒÙ…ÛŒÙ„ Ù¾Ø§Ø³Ø® Ø¯Ø§Ø¯Ù‡ Ø®ÙˆØ§Ù‡Ø¯ Ø´Ø¯.',
+        tr: 'MesajÄ±nÄ±z alÄ±ndÄ±. En kÄ±sa sÃ¼rede teknik kanaldan dÃ¶nÃ¼ÅŸ yapÄ±lacaktÄ±r.',
+      }[currentLocale],
+    },
+    instagramSection: {
+      title: {
+        en: 'Follow us on Instagram',
+        fa: 'Ù…Ø§ Ø±Ø§ Ø¯Ø± Ø§ÛŒÙ†Ø³ØªØ§Ú¯Ø±Ø§Ù… Ø¯Ù†Ø¨Ø§Ù„ Ú©Ù†ÛŒØ¯',
+        tr: 'Bizi Instagram\'da takip edin'
+      },
+      desc: {
+        en: 'Scan to see our latest works & behind-the-scenes.',
+        fa: 'Ø§Ø³Ú©Ù† Ú©Ù†ÛŒØ¯ ØªØ§ Ø¬Ø¯ÛŒØ¯ØªØ±ÛŒÙ† Ú©Ø§Ø±Ù‡Ø§ Ùˆ Ù¾Ø´Øªâ€ŒØµØ­Ù†Ù‡â€ŒÙ‡Ø§ Ø±Ø§ Ø¨Ø¨ÛŒÙ†ÛŒØ¯.',
+        tr: 'En son Ã§alÄ±ÅŸmalarÄ±mÄ±zÄ± ve sahne arkasÄ±nÄ± gÃ¶rmek iÃ§in tarayÄ±n.'
+      }
+    },
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Ø¯Ø± Ø­Ø§Ù„Øª Ù¾ÛŒØ´â€ŒÙØ±Ø¶ Ø¨Ø±Ø§ÛŒ ØªØ³ØªØŒ Ø§Ø³ØªÛŒØª Ø«Ø¨Øª Ø±Ø§ ÙØ¹Ø§Ù„ Ù…ÛŒâ€ŒÚ©Ù†ÛŒÙ…
+    // Ù…ÛŒâ€ŒØªÙˆØ§Ù† Ø¨Ù‡ api/contact ÛŒØ§ Ø³Ø±ÙˆÛŒØ³ ÙØ±Ù… ÙˆØµÙ„ Ú©Ø±Ø¯
+    setSubmitted(true);
+  };
+
+  return (
+    <div className="container mx-auto px-4 py-14 max-w-5xl">
+      {/* Ù‡Ø¯Ø± ØµÙØ­Ù‡ Ùˆ Ù…Ø§Ù†ÛŒÙØ³Øª Ø§ØµÙ„ÛŒ */}
+      <section className="space-y-6 mb-16 text-start">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+          <Lightbulb className="w-3.5 h-3.5 text-cyan-400" />
+          <span>{content.badge}</span>
+        </div>
+        
+        <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          {content.headline}
+        </h1>
+
+        <p className="text-base md:text-lg text-zinc-300 leading-relaxed max-w-3xl">
+          {content.manifesto}
+        </p>
+      </section>
+
+      {/* Ù…Ø§ØªØ±ÛŒØ³ Û´ Ø³ØªÙˆÙ†Ù‡ Ù…Ù‡Ø§Ø±Øªâ€ŒÙ‡Ø§ */}
+      <section className="mb-20">
+        <h2 className="text-xl font-bold text-white mb-8 border-b border-zinc-900 pb-3 flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-cyan-400 inline-block"></span>
+          {content.matrixTitle}
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {content.pillars.map((pillar, idx) => {
+            const Icon = pillar.icon;
+            return (
+              <div 
+                key={idx} 
+                className="p-6 rounded-xl border border-zinc-900 bg-zinc-950/40 hover:border-zinc-800 transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="w-10 h-10 rounded-lg bg-zinc-900 flex items-center justify-center mb-4 border border-zinc-800 text-cyan-400">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-lg font-bold text-white mb-2">{pillar.title}</h3>
+                  <p className="text-sm text-zinc-400 leading-relaxed mb-6">
+                    {pillar.description}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 pt-4 border-t border-zinc-900/60">
+                  {pillar.tags.map((tag, tIdx) => (
+                    <span 
+                      key={tIdx} 
+                      className="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900/80 text-zinc-400 border border-zinc-800"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Ø§ØµÙˆÙ„ Ù…Ù‡Ù†Ø¯Ø³ÛŒ */}
+      <section className="mb-20 p-8 rounded-2xl border border-zinc-900 bg-gradient-to-b from-zinc-950/80 to-zinc-900/20">
+        <h2 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
+          <ShieldCheck className="w-5 h-5 text-emerald-400" />
+          {content.principlesTitle}
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {content.principles.map((p, idx) => (
+            <div key={idx} className="space-y-1.5">
+              <h4 className="text-sm font-semibold text-zinc-200">{p.title}</h4>
+              <p className="text-xs text-zinc-400 leading-relaxed">{p.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Ø¨Ø®Ø´ Ø§Ø±ØªØ¨Ø§Ø· Ø¨Ø§ Ù…Ø§ (Contact & Inquiry) */}
+      <section id="contact" className="p-8 md:p-10 rounded-2xl border border-zinc-800/80 bg-zinc-950/60 shadow-xl">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
+          
+          {/* Ø³ØªÙˆÙ† Ø§Ø·Ù„Ø§Ø¹Ø§Øª Ù…Ø³ØªÙ‚ÛŒÙ… Ø§Ø±ØªØ¨Ø§Ø·ÛŒ */}
+          <div className="lg:col-span-2 space-y-6">
+            <div>
+              <span className="text-xs font-mono uppercase tracking-wider text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded border border-cyan-500/20 inline-block mb-3">
+                {content.contactSection.badge}
+              </span>
+              <h3 className="text-2xl font-bold text-white mb-3">
+                {content.contactSection.title}
+              </h3>
+              <p className="text-sm text-zinc-400 leading-relaxed">
+                {content.contactSection.desc}
+              </p>
+            </div>
+
+            <div className="space-y-4 pt-2">
+            <a 
+                href="info@technologhq.com" 
+                className="flex items-center gap-3 p-4 rounded-xl border border-zinc-900 bg-zinc-900/40 hover:border-zinc-700 hover:bg-zinc-900/80 transition-all text-sm group"
+            >
+                <div className="w-10 h-10 rounded-lg bg-zinc-800/80 flex items-center justify-center text-cyan-400 group-hover:text-cyan-300">
+                <Mail className="w-5 h-5" />
+                </div>
+                <div>
+                <div className="text-xs text-zinc-500">{content.contactSection.emailLabel}</div>
+                <div className="font-mono text-zinc-200">info@technologhq.com</div>
+                </div>
+            </a>
+
+            {/* Ù†Ø´Ø§Ù†Ú¯Ø± Ø²Ù…Ø§Ù† Ù¾Ø§Ø³Ø®Ú¯ÙˆÛŒÛŒ Ø¨Ù‡ Ø¬Ø§ÛŒ Ù„ÛŒÙ†Ú© Ø®Ø§Ù„ÛŒ */}
+            <div className="px-4 py-3 rounded-xl border border-zinc-900/60 bg-zinc-950/40 flex items-center gap-2.5 text-xs text-zinc-400 font-mono">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Response time: &lt; 24h (Direct Dispatch)</span>
+            </div>
+            </div>
+          </div>
+
+          {/* ÙØ±Ù… Ø§Ø±Ø³Ø§Ù„ Ù¾ÛŒØ§Ù… Ù…Ø³ØªÙ‚ÛŒÙ… */}
+          <div className="lg:col-span-3 bg-zinc-900/20 p-6 md:p-8 rounded-xl border border-zinc-900">
+            {submitted ? (
+              <div className="py-12 flex flex-col items-center justify-center text-center space-y-3">
+                <CheckCircle2 className="w-12 h-12 text-emerald-400" />
+                <h4 className="text-lg font-bold text-white">{content.contactSection.successMsg}</h4>
+                <button
+                  onClick={() => setSubmitted(false)}
+                  className="mt-4 text-xs font-mono text-cyan-400 hover:underline"
+                >
+                  â† Ø§Ø±Ø³Ø§Ù„ Ù¾ÛŒØ§Ù… Ø¯ÛŒÚ¯Ø±
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <input
+                      type="text"
+                      required
+                      placeholder={content.contactSection.namePlaceholder}
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className="w-full px-4 py-2.5 rounded-lg bg-zinc-950/80 border border-zinc-800 text-sm text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-cyan-500 transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <input
+                      type="email"
+                      required
+                      placeholder={content.contactSection.emailPlaceholder}
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="w-full px-4 py-2.5 rounded-lg bg-zinc-950/80 border border-zinc-800 text-sm text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-cyan-500 transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <input
+                    type="text"
+                    required
+                    placeholder={content.contactSection.subjectPlaceholder}
+                    value={formData.subject}
+                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                    className="w-full px-4 py-2.5 rounded-lg bg-zinc-950/80 border border-zinc-800 text-sm text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-cyan-500 transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <textarea
+                    rows={4}
+                    required
+                    placeholder={content.contactSection.messagePlaceholder}
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    className="w-full px-4 py-2.5 rounded-lg bg-zinc-950/80 border border-zinc-800 text-sm text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-cyan-500 transition-colors resize-none"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/20 hover:border-cyan-500/50 transition-all cursor-pointer"
+                >
+                  <Send className="w-4 h-4" />
+                  <span>{content.contactSection.submitBtn}</span>
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+
+        <div className="mt-8 p-4 rounded-xl border border-zinc-800 bg-zinc-900/50 flex items-center gap-6">
+          <QRCodeSVG 
+            value="https://instagram.com/Technolog.hq" 
+            size={100}
+            bgColor="transparent"
+            fgColor="#22d3ee" 
+            className="border-2 border-zinc-700 rounded-lg p-1"
+          />
+          <div className="space-y-1">
+            <h4 className="text-white font-medium">
+              {content.instagramSection.title[currentLocale as 'en' | 'fa' | 'tr']}
+            </h4>
+            <p className="text-sm text-zinc-400">
+              {content.instagramSection.desc[currentLocale as 'en' | 'fa' | 'tr']}
+            </p>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  );
+}
+=== FILE: D:\projects\technolog-web\src\app\[locale]\projects\BottlenecksSection.tsx ===
+import { CheckCircle2, Circle } from 'lucide-react';
+
+interface Bottleneck {
+  task: string;
+  isSolved: boolean;
+}
+
+export const BottlenecksSection = ({ bottlenecks }: { bottlenecks: Bottleneck[] }) => {
+  if (!bottlenecks || bottlenecks.length === 0) return null;
+
+  return (
+    <div className="my-6">
+      <h3 className="text-xl font-semibold text-white mb-4">Technical Bottlenecks</h3>
+      <ul className="space-y-3">
+        {bottlenecks.map((item, index) => (
+          <li key={index} className="flex items-center gap-3">
+            {/* Ø¢ÛŒÚ©ÙˆÙ†â€ŒÙ‡Ø§: Ø§Ø³ØªÙØ§Ø¯Ù‡ Ø§Ø² Ø®Ø§Ú©Ø³ØªØ±ÛŒ Ø®Ù†Ø«ÛŒ */}
+            <span className={item.isSolved ? "text-gray-400" : "text-gray-500"}
+            style={item.isSolved ? { color: '#22d3ee' } : {}}>
+              {item.isSolved ? <CheckCircle2 size={20} /> : <Circle size={20} />}
+              
+            </span>
+            {/* Ù…ØªÙ†â€ŒÙ‡Ø§: Ø³ÙÛŒØ¯ Ø¨Ø±Ø§ÛŒ Ø§Ù†Ø¬Ø§Ù…â€ŒÙ†Ø´Ø¯Ù‡ØŒ Ø®Ø§Ú©Ø³ØªØ±ÛŒ Ø¨Ø±Ø§ÛŒ Ø§Ù†Ø¬Ø§Ù…â€ŒØ´Ø¯Ù‡ */}
+            <span className={`text-sm ${item.isSolved ? "line-through" : "text-gray-200"}`}
+                style={item.isSolved ? { color: '#22d3ee' } : {}}>
+                {item.task}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+=== FILE: D:\projects\technolog-web\src\app\[locale]\projects\page.tsx ===
+'use client';
+
+import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
+import { useLocale } from 'next-intl';
+import { projects, PROJECT_CATEGORIES } from '@/data/projects';
+import ProjectProgressBar from '@/components/ProjectProgressBar';
+
+export default function ProjectsPage() {
+  const currentLocale = (useLocale() || 'en') as 'en' | 'fa' | 'tr';
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+
+  // Ø¹Ù†Ø§ÙˆÛŒÙ† Ø¨ÙˆÙ…ÛŒâ€ŒØ³Ø§Ø²ÛŒ Ø´Ø¯Ù‡
+  const t = {
+    title: {
+      en: 'Projects',
+      fa: 'Ù¾Ø±ÙˆÚ˜Ù‡â€ŒÙ‡Ø§',
+      tr: 'Projeler',
+    }[currentLocale],
+    all: {
+      en: 'All Projects',
+      fa: 'Ù‡Ù…Ù‡ Ù¾Ø±ÙˆÚ˜Ù‡â€ŒÙ‡Ø§',
+      tr: 'TÃ¼m Projeler',
+    }[currentLocale],
+    empty: {
+      en: 'No projects found for the selected category.',
+      fa: 'Ù‡ÛŒÚ† Ù¾Ø±ÙˆÚ˜Ù‡â€ŒØ§ÛŒ Ø¯Ø± Ø§ÛŒÙ† Ø¯Ø³ØªÙ‡â€ŒØ¨Ù†Ø¯ÛŒ ÛŒØ§ÙØª Ù†Ø´Ø¯.',
+      tr: 'SeÃ§ilen kategoride proje bulunamadÄ±.',
+    }[currentLocale],
+  };
+
+  // ÙÛŒÙ„ØªØ± Ú©Ø±Ø¯Ù† Ù¾Ø±ÙˆÚ˜Ù‡â€ŒÙ‡Ø§ Ø¨Ø± Ø§Ø³Ø§Ø³ Ø¯Ø³ØªÙ‡â€ŒØ¨Ù†Ø¯ÛŒ Ø§Ù†ØªØ®Ø§Ø¨â€ŒØ´Ø¯Ù‡
+  const filteredProjects = useMemo(() => {
+    if (selectedCategory === 'all') return projects;
+    return projects.filter((project) =>
+      project.categories?.includes(selectedCategory)
+    );
+  }, [selectedCategory]);
+
+  return (
+    <div className="container mx-auto px-4 py-12 max-w-6xl">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        <h1 className="text-3xl font-bold tracking-tight text-white">{t.title}</h1>
+        <span className="text-sm text-zinc-400">
+          {filteredProjects.length} / {projects.length}
+        </span>
+      </div>
+
+      {/* ÙÛŒÙ„ØªØ± Ø¯Ø³ØªÙ‡â€ŒØ¨Ù†Ø¯ÛŒâ€ŒÙ‡Ø§ (Ú†ÛŒÙ¾â€ŒÙ‡Ø§ÛŒ ØªØ¹Ø§Ù…Ù„ÛŒ) */}
+      <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-thin scrollbar-thumb-zinc-800">
+        <button
+          onClick={() => setSelectedCategory('all')}
+          className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all whitespace-nowrap ${
+            selectedCategory === 'all'
+              ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/30'
+              : 'bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white hover:border-zinc-700'
+          }`}
+        >
+          {t.all}
+        </button>
+
+        {PROJECT_CATEGORIES.map((cat) => {
+          const isSelected = selectedCategory === cat.id;
+          const count = projects.filter((p) => p.categories?.includes(cat.id)).length;
+          
+          // Ø§Ú¯Ø± Ù¾Ø±ÙˆÚ˜Ù‡â€ŒØ§ÛŒ Ø¨Ø§ Ø§ÛŒÙ† ØªÚ¯ ÙˆØ¬ÙˆØ¯ Ù†Ø¯Ø§Ø´ØªÙ‡ Ø¨Ø§Ø´Ø¯ØŒ Ú†ÛŒÙ¾ Ø±Ø§ Ù¾Ù†Ù‡Ø§Ù† Ù…ÛŒâ€ŒÚ©Ù†ÛŒÙ…
+          if (count === 0) return null;
+
+          return (
+            <button
+              key={cat.id}
+              onClick={() => setSelectedCategory(cat.id)}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all whitespace-nowrap flex items-center gap-1.5 ${
+                isSelected
+                  ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/30'
+                  : 'bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white hover:border-zinc-700'
+              }`}
+            >
+              <span>{cat.label[currentLocale] || cat.label.en}</span>
+              <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                isSelected ? 'bg-cyan-500/20 text-cyan-300' : 'bg-zinc-800 text-zinc-500'
+              }`}>
+                {count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Ù„ÛŒØ³Øª Ú©Ø§Ø±Øªâ€ŒÙ‡Ø§ÛŒ Ù¾Ø±ÙˆÚ˜Ù‡â€ŒÙ‡Ø§ */}
+      {filteredProjects.length === 0 ? (
+        <div className="text-center py-16 text-zinc-500 border border-dashed border-zinc-800 rounded-xl">
+          {t.empty}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {filteredProjects.map((item) => (
+            <Link
+              key={item.slug}
+              href={`/${currentLocale}/projects/${item.slug}`}
+              className="group block p-6 border border-zinc-900 rounded-xl bg-zinc-950/40 hover:border-zinc-700 hover:bg-zinc-900/30 transition-all flex flex-col justify-between"
+            >
+              <div>
+                {/* Ø¨Ø¬â€ŒÙ‡Ø§ÛŒ Ø¯Ø³ØªÙ‡â€ŒØ¨Ù†Ø¯ÛŒ Ù¾Ø±ÙˆÚ˜Ù‡ */}
+                <div className="flex flex-wrap gap-1.5 mb-3">
+                  {item.categories?.map((catId) => {
+                    const catMeta = PROJECT_CATEGORIES.find((c) => c.id === catId);
+                    const label = catMeta?.label[currentLocale] || catMeta?.label.en || catId;
+                    return (
+                      <span
+                        key={catId}
+                        className="text-[11px] font-medium px-2 py-0.5 rounded bg-zinc-900 text-cyan-400/90 border border-zinc-800 group-hover:border-zinc-700 transition-colors"
+                      >
+                        {label}
+                      </span>
+                    );
+                  })}
+                </div>
+
+                <h2 className="text-xl font-bold group-hover:text-cyan-400 transition-colors text-white mb-2">
+                  {item.title[currentLocale] || item.title.en}
+                </h2>
+                
+                <p className="text-sm text-zinc-400 leading-relaxed line-clamp-3 mb-4">
+                  {item.summary[currentLocale] || item.summary.en}
+                </p>
+              </div>
+
+              {/* Ù†ÙˆØ§Ø± Ù¾ÛŒØ´Ø±ÙØª ÙØ§Ø²Ù‡Ø§ */}
+              {item.phases && item.phases.length > 0 && (
+                <div className="mt-4 pt-4 border-t border-zinc-900/80">
+                  <ProjectProgressBar phases={item.phases} locale={currentLocale} />
+                </div>
+              )}
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+=== FILE: D:\projects\technolog-web\src\app\[locale]\projects\[slug]\page.tsx ===
+import { notFound } from 'next/navigation';
+import { setRequestLocale } from 'next-intl/server';
+import Link from 'next/link';
+import { projects } from '@/data/projects';
+import { ArrowLeft, ArrowRight, Tag, Layers, Cpu } from 'lucide-react';
+import { BottlenecksSection } from '../BottlenecksSection'; // Ù…Ø³ÛŒØ± Ø§ØµÙ„Ø§Ø­ Ø´Ø¯Ù‡
+
+export async function generateStaticParams() {
+  const locales = ['en', 'fa', 'tr'];
+  return locales.flatMap((locale) =>
+    projects.map((project) => ({
+      locale,
+      slug: project.slug,
+    }))
+  );
+}
+
+interface ProjectDetailPageProps {
+  params: Promise<{
+    locale: 'en' | 'fa' | 'tr';
+    slug: string;
+  }>;
+}
+
+export default async function ProjectDetailPage({ params }: ProjectDetailPageProps) {
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
+
+  // Ù¾ÛŒØ¯Ø§ Ú©Ø±Ø¯Ù† Ù¾Ø±ÙˆÚ˜Ù‡ Ø¨Ø± Ø§Ø³Ø§Ø³ Ø§Ø³Ù„Ø§Ú¯
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) {
+    notFound();
+  }
+
+  const isRtl = locale === 'fa';
+  const BackArrow = isRtl ? ArrowRight : ArrowLeft;
+
+  const backText = {
+    fa: 'Ø¨Ø§Ø²Ú¯Ø´Øª Ø¨Ù‡ Ø®Ø§Ù†Ù‡',
+    en: 'Back to Home',
+    tr: 'Ana Sayfaya DÃ¶n'
+  }[locale];
+
+  return (
+    <div className="min-h-screen bg-black text-zinc-100 py-16 px-6">
+      <div className="max-w-4xl mx-auto space-y-10">
+        {/* Ø¯Ú©Ù…Ù‡ Ø¨Ø§Ø²Ú¯Ø´Øª */}
+        <Link
+          href={`/${locale}`}
+          className="inline-flex items-center gap-2 text-sm text-cyan-400 hover:text-cyan-300 transition-colors"
+        >
+          <BackArrow className="w-4 h-4" />
+          <span>{backText}</span>
+        </Link>
+
+        {/* Ø³Ø±Ø¨Ø±Ú¯ Ù¾Ø±ÙˆÚ˜Ù‡ */}
+        <div className="space-y-4 border-b border-zinc-800 pb-8">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 text-xs font-mono uppercase tracking-wider">
+            <Cpu className="w-3.5 h-3.5" />
+            {project.categories}
+          </div>
+
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-100">
+            {project.title[locale] || project.title.en}
+          </h1>
+
+          <p className="text-lg text-zinc-400 leading-relaxed">
+            {project.summary[locale] || project.summary.en}
+          </p>
+        </div>
+
+        {/* Ø§Ø¶Ø§ÙÙ‡ Ú©Ø±Ø¯Ù† Ú¯Ù„ÙˆÚ¯Ø§Ù‡â€ŒÙ‡Ø§ÛŒ ÙÙ†ÛŒ */}
+        {project.bottlenecks && (
+          <BottlenecksSection bottlenecks={project.bottlenecks} />
+        )}
+
+        {/* Ø¨Ø®Ø´ Ø¨Ø±Ú†Ø³Ø¨â€ŒÙ‡Ø§ÛŒ ÙÙ†ÛŒ (Tech Stack & Tags) */}
+        <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 space-y-3">
+          <div className="flex items-center gap-2 text-sm font-semibold text-zinc-300">
+            <Tag className="w-4 h-4 text-cyan-400" />
+            <span>
+              {locale === 'fa' ? 'ÙÙ†Ø§ÙˆØ±ÛŒâ€ŒÙ‡Ø§ Ùˆ ØªÚ¯â€ŒÙ‡Ø§' : locale === 'tr' ? 'Teknolojiler' : 'Technologies & Tags'}
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2" dir="ltr">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="px-2.5 py-1 text-xs font-mono bg-zinc-800 border border-zinc-700 text-zinc-300 rounded-md"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Ø¬Ø§ÛŒÚ¯Ø§Ù‡ Ø§Ø·Ù„Ø§Ø¹Ø§Øª ØªÚ©Ù…ÛŒÙ„ÛŒ / Ù…Ø³ØªÙ†Ø¯Ø§Øª Ù…Ù‡Ù†Ø¯Ø³ÛŒ */}
+        <div className="bg-zinc-900/30 border border-zinc-800/80 rounded-xl p-8 space-y-4 text-center">
+          <Layers className="w-10 h-10 text-zinc-600 mx-auto" />
+          <h2 className="text-lg font-medium text-zinc-300">
+            {locale === 'fa'
+              ? 'Ù…Ø³ØªÙ†Ø¯Ø§Øª ÙÙ†ÛŒØŒ ÙØ§ÛŒÙ„â€ŒÙ‡Ø§ÛŒ CAD Ùˆ Ø¯ÛŒØ§Ú¯Ø±Ø§Ù…â€ŒÙ‡Ø§'
+              : locale === 'tr'
+              ? 'Teknik DokÃ¼mantasyon ve CAD DosyalarÄ±'
+              : 'Technical Documentation & CAD Schematics'}
+          </h2>
+          <p className="text-sm text-zinc-500 max-w-md mx-auto">
+            {locale === 'fa'
+              ? 'Ù…Ø­ØªÙˆØ§ØŒ Ø´Ù…Ø§ØªÛŒÚ©â€ŒÙ‡Ø§ Ùˆ Ú¯Ø§Ù„Ø±ÛŒ ØªØµØ§ÙˆÛŒØ± Ø§ÛŒÙ† Ù¾Ø±ÙˆÚ˜Ù‡ Ø¯Ø± Ø­Ø§Ù„ ØªÚ©Ù…ÛŒÙ„ Ø§Ø³Øª.'
+              : locale === 'tr'
+              ? 'Bu projeye ait ÅŸemalar ve gÃ¶rseller yakÄ±nda eklenecektir.'
+              : 'Detailed schematics, bill of materials, and media will be displayed here.'}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+=== FILE: D:\projects\technolog-web\src\components\Header.tsx ===
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useLocale } from 'next-intl';
+import LanguageSwitcher, { type locale } from './LanguageSwitcher';
+import Image from 'next/image';
+import { FlaskConical } from 'lucide-react';
+
+export default function Header() {
+  const currentLocale = useLocale() as locale;
+  const pathname = usePathname();
+
+  const isHome = pathname === `/${currentLocale}` || pathname === `/${currentLocale}/`;
+  const isProjects = pathname.startsWith(`/${currentLocale}/projects`);
+  const isLab = pathname.startsWith(`/${currentLocale}/lab`);
+  const isAbout = pathname.startsWith(`/${currentLocale}/about`);
+
+  const activeClass = 'text-cyan-400 font-semibold';
+  const inactiveClass = 'text-zinc-400 hover:text-cyan-400 transition-colors';
+
+  return (
+    <header className="flex items-center justify-between px-8 py-6 border-b border-zinc-900 sticky top-0 bg-black/80 backdrop-blur z-50" dir="ltr">
+      <Link href={`/${currentLocale}`} className="flex items-center gap-3">
+        <Image
+          src="/Technolog_Logo.png"
+          alt="Technolog Logo"
+          width={36}
+          height={36}
+          className="object-contain"
+          priority
+        />
+        <span
+          className="text-2xl font-bold tracking-wider"
+          style={{ fontFamily: 'var(--font-tech-logo)' }}
+        >
+          <span className="text-white">T</span>
+          <span className="text-cyan-400">echnolog</span>
+        </span>
+      </Link>
+
+      <nav className="flex items-center gap-8 text-sm">
+        <Link
+          href={`/${currentLocale}`}
+          className={isHome ? activeClass : inactiveClass}
+        >
+          Home
+        </Link>
+        <Link
+          href={`/${currentLocale}/projects`}
+          className={isProjects ? activeClass : inactiveClass}
+        >
+          Projects
+        </Link>
+        <Link
+          href={`/${currentLocale}/lab`}
+          className={`flex items-center gap-1.5 ${isLab ? activeClass : inactiveClass}`}
+        >
+          <FlaskConical className="h-4 w-4 text-emerald-400" />
+          Lab &amp; R&amp;D
+        </Link>
+        <Link
+          href={`/${currentLocale}/about`}
+          className={isAbout ? activeClass : inactiveClass}
+        >
+          About
+        </Link>
+      </nav>
+
+      <div>
+        <LanguageSwitcher currentLocale={currentLocale} />
+      </div>
+    </header>
+  );
+}
+=== FILE: D:\projects\technolog-web\src\components\LanguageSwitcher.tsx ===
+'use client';
+
+import { usePathname } from 'next/navigation';
+
+export type locale = 'en' | 'fa' | 'tr';
+const locales: locale[] = ['en', 'fa', 'tr'];
+
+export default function LanguageSwitcher({ currentLocale }: { currentLocale: locale }) {
+  const pathname = usePathname();
+
+  const handlechange = (target: locale) => {
+    document.cookie = `NEXT_LOCALE=${target}; path=/; max-age=31536000; SameSite=Lax`;
+
+    const segments = pathname.split('/').filter(Boolean);
+    if (segments.length > 0 && locales.includes(segments[0] as locale)) {
+      segments.shift();
+    }
+    const rest = segments.join('/');
+    const newpath = `/${target}${rest ? `/${rest}` : ''}`;
+
+    window.location.href = newpath;
+  };
+
+  return (
+    <div dir="ltr" className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-900/90 p-1">
+      {locales.map((lc) => {
+        const active = lc === currentLocale;
+        return (
+          <button
+            key={lc}
+            type="button"
+            onClick={() => handlechange(lc)}
+            className={`cursor-pointer px-2.5 py-1 text-xs font-mono rounded transition-colors ${
+              active
+                ? 'bg-cyan-500/20 text-cyan-400 font-bold'
+                : 'text-zinc-400 hover:text-zinc-200'
+            }`}
+          >
+            {lc.toUpperCase()}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+=== FILE: D:\projects\technolog-web\src\components\ProjectProgressBar.tsx ===
+'use client';
+
+import React from 'react';
+import { ProjectPhase, PhaseKey } from '@/data/projects';
+
+interface PhaseMeta {
+  label: Record<'en' | 'fa' | 'tr', string>;
+  color: string;      
+  activeColor: string; 
+}
+
+export const PHASE_CONFIG: Record<PhaseKey, PhaseMeta> = {
+  ai_research: {
+    label: { en: 'AI & Research', fa: 'ØªØ­Ù‚ÛŒÙ‚Ø§Øª Ùˆ Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ', tr: 'Yapay Zeka ve AraÅŸtÄ±rma' },
+    color: 'bg-purple-500',
+    activeColor: 'bg-purple-400',
+  },
+  concept: {
+    label: { en: 'Concept & Specs', fa: 'Ù…ÙÙ‡ÙˆÙ… Ùˆ Ù…Ø¹Ù…Ø§Ø±ÛŒ Ø³ÛŒØ³ØªÙ…', tr: 'Kavram ve Sistem Mimarisi' },
+    color: 'bg-amber-400',
+    activeColor: 'bg-amber-300',
+  },
+  simulation: {
+    label: { en: 'Simulation & CFD/FEA', fa: 'Ø´Ø¨ÛŒÙ‡â€ŒØ³Ø§Ø²ÛŒ Ùˆ ØªØ­Ù„ÛŒÙ„', tr: 'SimÃ¼lasyon ve Analiz' },
+    color: 'bg-teal-400',
+    activeColor: 'bg-teal-300',
+  },
+  cad_design: {
+    label: { en: 'CAD & Design', fa: 'Ø·Ø±Ø§Ø­ÛŒ ØµÙ†Ø¹ØªÛŒ Ùˆ Ø³Ù‡â€ŒØ¨Ø¹Ø¯ÛŒ', tr: 'CAD ve EndÃ¼striyel TasarÄ±m' },
+    color: 'bg-cyan-400',
+    activeColor: 'bg-cyan-300',
+  },
+  electronics: {
+    label: { en: 'Electronics & PCB', fa: 'Ø§Ù„Ú©ØªØ±ÙˆÙ†ÛŒÚ© Ùˆ Ø·Ø±Ø§Ø­ÛŒ Ø¨Ø±Ø¯', tr: 'Elektronik ve PCB TasarÄ±mÄ±' },
+    color: 'bg-indigo-400',
+    activeColor: 'bg-indigo-300',
+  },
+  firmware: {
+    label: { en: 'Firmware & Logic', fa: 'ÙØ±ÛŒÙ…â€ŒÙˆØ± Ùˆ Ù…Ù†Ø·Ù‚ Ú©Ù†ØªØ±Ù„ÛŒ', tr: 'GÃ¶mÃ¼lÃ¼ YazÄ±lÄ±m ve MantÄ±k' },
+    color: 'bg-blue-400',
+    activeColor: 'bg-blue-300',
+  },
+  prototyping: {
+    label: { en: 'Rapid Prototype', fa: 'Ù¾Ø±ÙˆØªÙˆØªØ§ÛŒÙ¾ Ùˆ Ø³Ø§Ø®Øª Ø¢Ø²Ù…Ø§ÛŒØ´Ú¯Ø§Ù‡ÛŒ', tr: 'HÄ±zlÄ± Prototipleme' },
+    color: 'bg-rose-500',
+    activeColor: 'bg-rose-400',
+  },
+  industrial_scale: {
+    label: { en: 'Industrial Scale', fa: 'ØªÙˆÙ„ÛŒØ¯ Ø§Ù†Ø¨ÙˆÙ‡ Ùˆ ØµÙ†Ø¹ØªÛŒ', tr: 'EndÃ¼striyel Ã–lÃ§eklendirme' },
+    color: 'bg-orange-500',
+    activeColor: 'bg-orange-400',
+  },
+  field_testing: {
+    label: { en: 'Testing & QA', fa: 'ØªØ³Øª Ù…ÛŒØ¯Ø§Ù†ÛŒ Ùˆ Ú©Ø§Ù„ÛŒØ¨Ø±Ø§Ø³ÛŒÙˆÙ†', tr: 'Saha Testleri ve Kalibrasyon' },
+    color: 'bg-emerald-400',
+    activeColor: 'bg-emerald-300',
+  },
+};
+
+interface Props {
+  phases: ProjectPhase[];
+  locale?: 'en' | 'fa' | 'tr';
+}
+
+export default function ProjectProgressBar({ phases, locale = 'en' }: Props) {
+  if (!phases || phases.length === 0) return null;
+
+  return (
+    <div className="w-full space-y-1.5" dir="ltr">
+      <div className="flex items-center gap-1.5 w-full">
+        {phases.map((phase) => {
+          // Ø§ØµÙ„Ø§Ø­ Ø®Ø·Ø§ÛŒ TypeScript Ø¨Ø§ Ø§Ø³ØªÙØ§Ø¯Ù‡ Ø§Ø² 'as PhaseKey'
+          const config = PHASE_CONFIG[phase.key as PhaseKey];
+          if (!config) return null;
+
+          const isCompleted = phase.status === 'completed';
+          const isInProgress = phase.status === 'in_progress';
+
+          return (
+            <div key={phase.key} className="group/phase relative flex-1 h-2">
+              {/* Ú©Ø§Ù†ØªÛŒÙ†Ø± Ø¯Ø§Ø®Ù„ÛŒ Ù†ÙˆØ§Ø± Ù¾ÛŒØ´Ø±ÙØª */}
+              <div className="absolute inset-0 bg-zinc-800/80 rounded-full overflow-hidden">
+                {isCompleted && <div className={`h-full w-full ${config.color}`} />}
+                {isInProgress && (
+                  <div
+                    className={`h-full ${config.activeColor} animate-pulse`}
+                    style={{ width: `${Math.max(phase.progress, 15)}%` }}
+                  />
+                )}
+              </div>
+
+              {/* Tooltip */}
+              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover/phase:flex flex-col items-center z-50 pointer-events-none">
+                <div className="bg-zinc-950/90 backdrop-blur-sm text-zinc-100 text-[10px] font-medium px-2 py-1 rounded-md shadow-2xl border border-zinc-700 whitespace-nowrap">
+                  {config.label[locale]}: {Math.round(phase.progress)}%
+                </div>
+                <div className="w-2 h-2 bg-zinc-950/90 border-b border-r border-zinc-700 rotate-45 -mt-1" />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+=== FILE: D:\projects\technolog-web\src\data\projects.ts ===
+export type PhaseKey =
+  | 'ai_research'
+  | 'concept'
+  | 'simulation'
+  | 'cad_design'
+  | 'electronics'
+  | 'firmware'
+  | 'prototyping'
+  | 'industrial_scale'
+  | 'field_testing';
+
+export type PhaseStatus = 'pending' | 'in_progress' | 'completed';
+
+export interface ProgressStep {
+  name: string;      // Ù†Ø§Ù… Ù…Ø±Ø­Ù„Ù‡ØŒ Ù…Ø«Ù„Ø§ "R&D"
+  percentage: number; // 0-100
+  color: string;      // Ú©Ø¯ Ø±Ù†Ú¯
+}
+
+export interface ProjectPhase {
+  key: PhaseKey;
+  progress: number;
+  status: PhaseStatus;
+}
+
+// interfaces
+export interface Feasibility {
+  estimatedCost: string; // Ù…Ø«Ù„Ø§Ù‹ "High", "Low", ÛŒØ§ Ù…Ù‚Ø¯Ø§Ø± Ø¹Ø¯Ø¯ÛŒ
+  marketReadiness: 'concept' | 'prototype' | 'pilot' | 'industrial'; 
+  roiPotential: string; // Ù¾ØªØ§Ù†Ø³ÛŒÙ„ Ø¨Ø§Ø²Ú¯Ø´Øª Ø³Ø±Ù…Ø§ÛŒÙ‡
+  notes: string; // ØªØ­Ù„ÛŒÙ„ Ù…Ø®ØªØµØ± Ùˆ Ù…ÙÛŒØ¯
+}
+
+export interface CategoryMeta {
+  id: string;
+  label: {
+    en: string;
+    fa: string;
+    tr: string;
+  };
+}
+
+export interface Bottleneck {
+  task: string;
+  isSolved: boolean; // Ø§Ú¯Ø± Ø§ÛŒØ¯Ù‡ Ù†Ù‡Ø§ÛŒÛŒ Ø´Ø¯Ù‡ Ø¨Ø§Ø´Ø¯ true
+}
+
+export interface Resource {
+  title: string;
+  url: string;
+}
+
+export type MediaContent =
+  | { type: 'youtube' | 'instagram'; id: string }
+  | { type: 'image' | 'video'; url: string; alt?: string };
+
+export const PROJECT_CATEGORIES: CategoryMeta[] = [
+  // Ø´Ø§Ø®Ù‡â€ŒÙ‡Ø§ÛŒ Ø§ØµÙ„ÛŒ ÙÙ†ÛŒ
+  { id: "mechatronics", label: { fa: "Ù…Ú©Ø§ØªØ±ÙˆÙ†ÛŒÚ© Ùˆ Ø±Ø¨Ø§ØªÛŒÚ©", en: "Mechatronics & Robotics", tr: "Mekatronik ve Robotik" } },
+  { id: "ai", label: { fa: "Ù‡ÙˆØ´ Ù…ØµÙ†ÙˆØ¹ÛŒ", en: "Artificial Intelligence", tr: "Yapay Zeka" } },
+  { id: "software", label: { fa: "Ù†Ø±Ù…â€ŒØ§ÙØ²Ø§Ø± Ùˆ Ø§Ù¾Ù„ÛŒÚ©ÛŒØ´Ù†", en: "Software & Apps", tr: "YazÄ±lÄ±m ve Uygulama" } },
+  { id: "3d-printing", label: { fa: "Ù¾Ø±ÛŒÙ†Øª Û³Ø¨Ø¹Ø¯ÛŒ Ùˆ Ù†Ù…ÙˆÙ†Ù‡â€ŒØ³Ø§Ø²ÛŒ", en: "3D Printing & Prototyping", tr: "3D BaskÄ± ve Prototipleme" } },
+  
+  // Ø­ÙˆØ²Ù‡â€ŒÙ‡Ø§ÛŒ Ú©Ø§Ø±Ø¨Ø±Ø¯ÛŒ
+  { id: "aerospace", label: { fa: "Ù‡ÙˆØ§-ÙØ¶Ø§", en: "Aerospace", tr: "HavacÄ±lÄ±k ve Uzay" } },
+  { id: "home_appliances", label: { fa: "Ù„ÙˆØ§Ø²Ù… Ø®Ø§Ù†Ú¯ÛŒ", en: "Home Appliances", tr: "Ev Aletleri" } },
+  { id: "workshop_tools", label: { fa: "Ù„ÙˆØ§Ø²Ù… Ú©Ø§Ø±Ú¯Ø§Ù‡ÛŒ", en: "Workshop Tools", tr: "AtÃ¶lye EkipmanlarÄ±" } },
+  { id: "energy_generation", label: { fa: "ØªÙˆÙ„ÛŒØ¯ Ø§Ù†Ø±Ú˜ÛŒ", en: "Energy Generation", tr: "Enerji Ãœretimi" } },
+  { id: "energy_storage", label: { fa: "Ø°Ø®ÛŒØ±Ù‡ Ø§Ù†Ø±Ú˜ÛŒ", en: "Energy Storage", tr: "Enerji Depolama" } },
+  { id: "microcontroller", label: { fa: "Ù…ÛŒÚ©Ø±ÙˆÚ©Ù†ØªØ±Ù„Ø± Ùˆ Ø§Ù…Ø¨Ø¯Ø¯", en: "Microcontrollers & Embedded", tr: "Mikrodenetleyici" } },
+  { id: "wind_turbine", label: { fa: "ØªÙˆØ±Ø¨ÛŒÙ† Ø¨Ø§Ø¯ÛŒ", en: "Wind Turbines", tr: "RÃ¼zgar TÃ¼rbini" } },
+  { id: "pump_compressor", label: { fa: "Ù¾Ù…Ù¾ Ùˆ Ú©Ù…Ù¾Ø±Ø³ÙˆØ±", en: "Pumps & Compressors", tr: "Pompa ve KompresÃ¶r" } },
+  { id: "pet_supplies", label: { fa: "Ù„ÙˆØ§Ø²Ù… Ø­ÛŒÙˆØ§Ù†Ø§Øª", en: "Pet Supplies", tr: "Evcil Hayvan ÃœrÃ¼nleri" } },
+  { id: "woodworking", label: { fa: "ØµÙ†Ø§ÛŒØ¹ Ú†ÙˆØ¨", en: "Woodworking", tr: "AhÅŸap Ä°ÅŸleri" } },
+  { id: "toys_fun", label: { fa: "Ø§Ø³Ø¨Ø§Ø¨ Ø¨Ø§Ø²ÛŒ Ùˆ Ø³Ø±Ú¯Ø±Ù…ÛŒ", en: "Toys & Gadgets", tr: "Oyuncak ve Hobi" } },
+];
+
+export interface Project {
+  slug: string;
+  categories: string[];
+  title: { fa: string; en: string; tr: string };
+  summary: { fa: string; en: string; tr: string };
+  tags: string[];
+  phases?: ProjectPhase[];
+  // ÙÛŒÙ„Ø¯Ù‡Ø§ÛŒ Ø¬Ø¯ÛŒØ¯:
+  bottlenecks?: Bottleneck[];
+  resources?: Resource[];
+  media?: MediaContent[];
+  feasibility?: Feasibility; // Ø¨Ø®Ø´ Ø¬Ø¯ÛŒØ¯
+}
+
+export const projects: Project[] = [
+  {
+    slug: "ang-gas-storage-mof",
+    categories: ["energy_storage", "mechatronics"],
+    title: {
+      fa: "Ø°Ø®ÛŒØ±Ù‡â€ŒØ³Ø§Ø²ÛŒ Ù…ØªØ§Ù† Ø±ÙˆÛŒ MOFÙ‡Ø§ (ANG)",
+      en: "Adsorbed Natural Gas (ANG) via MOFs",
+      tr: "MOF'lar Ãœzerinde Metan Depolama (ANG)"
+    },
+    summary: {
+      fa: "Ù¾Ø±ÙˆÚ˜Ù‡ ANG ÛŒÚ© Ø³ÛŒØ³ØªÙ… Ù¾ÛŒØ´Ø±ÙØªÙ‡ Ø°Ø®ÛŒØ±Ù‡â€ŒØ³Ø§Ø²ÛŒ Ú¯Ø§Ø² Ø·Ø¨ÛŒØ¹ÛŒ Ø§Ø³Øª Ú©Ù‡ Ø¨Ù‡â€ŒØ¬Ø§ÛŒ ØªÚ©ÛŒÙ‡ ØµØ±Ù Ø¨Ø± ÙØ´Ø§Ø± Ø¨Ø§Ù„Ø§ØŒ Ø§Ø² ÙÙ†Ø§ÙˆØ±ÛŒ Ø¬Ø°Ø¨ Ø³Ø·Ø­ÛŒ Ø±ÙˆÛŒ Ú†Ø§Ø±Ú†ÙˆØ¨â€ŒÙ‡Ø§ÛŒ ÙÙ„Ø²ÛŒ-Ø¢Ù„ÛŒ (MOF) Ø§Ø³ØªÙØ§Ø¯Ù‡ Ù…ÛŒâ€ŒÚ©Ù†Ø¯. Ø§ÛŒÙ† Ø±ÙˆØ´ Ø¨Ø§ Ø§ÙØ²Ø§ÛŒØ´ Ú†Ú¯Ø§Ù„ÛŒ Ø°Ø®ÛŒØ±Ù‡â€ŒØ³Ø§Ø²ÛŒØŒ Ø§ÛŒÙ…Ù†ÛŒ Ù…Ø®Ø§Ø²Ù† Ø±Ø§ Ø¨Ù‡Ø¨ÙˆØ¯ Ø¯Ø§Ø¯Ù‡ Ùˆ Ù†ÛŒØ§Ø² Ø¨Ù‡ ÙØ´Ø§Ø±Ù‡Ø§ÛŒ Ú©Ø§Ø±ÛŒ Ø¨Ø³ÛŒØ§Ø± Ø¨Ø§Ù„Ø§ Ø±Ø§ Ø¨Ù‡â€ŒØ·ÙˆØ± Ù‚Ø§Ø¨Ù„â€ŒØªÙˆØ¬Ù‡ÛŒ Ú©Ø§Ù‡Ø´ Ù…ÛŒâ€ŒØ¯Ù‡Ø¯. Ø¯Ø± Ø§ÛŒÙ† Ù¾Ø±ÙˆÚ˜Ù‡ØŒ Ù…Ø§ ÙØ±Ø¢ÛŒÙ†Ø¯ Ú©Ø§Ù…Ù„ Ø´Ø§Ù…Ù„ Ø§Ù†ØªØ®Ø§Ø¨ Ùˆ Ø³Ù†ØªØ² Ø¬Ø§Ø°Ø¨â€ŒÙ‡Ø§ÛŒ Ù†Ø§Ù†ÙˆÙ…ØªØ®Ù„Ø®Ù„ØŒ Ø·Ø±Ø§Ø­ÛŒ Ø³ÛŒØ³ØªÙ…â€ŒÙ‡Ø§ÛŒ Ù…Ú©Ø§Ù†ÛŒÚ©ÛŒ Ùˆ Ø§Ø¨Ø²Ø§Ø± Ø¯Ù‚ÛŒÙ‚ØŒ ØªØ§ Ø³Ø§Ø®Øª Ù¾Ø§ÛŒÙ„ÙˆØª Ùˆ Ù†Ù…ÙˆÙ†Ù‡ Ù†Ù‡Ø§ÛŒÛŒ ØµÙ†Ø¹ØªÛŒ Ø±Ø§ Ù¾ÛŒØ´ Ù…ÛŒâ€ŒØ¨Ø±ÛŒÙ…. Ú†Ø§Ù„Ø´ Ø§ØµÙ„ÛŒ Ø¯Ø± Ø§ÛŒÙ† Ù…Ø³ÛŒØ±ØŒ Ø¨Ù‡ÛŒÙ†Ù‡â€ŒØ³Ø§Ø²ÛŒ Ø¨Ø³ØªØ± Ø¬Ø§Ø°Ø¨ Ø¨Ø±Ø§ÛŒ ØªÙˆØ²ÛŒØ¹ ÛŒÚ©Ù†ÙˆØ§Ø®Øª Ú¯Ø§Ø² Ùˆ Ù…Ø¯ÛŒØ±ÛŒØª Ø­Ø±Ø§Ø±ØªÛŒ Ø¯Ø± Ø­ÛŒÙ† ÙØ±Ø¢ÛŒÙ†Ø¯ ÙˆØ§Ø¬Ø°Ø¨ Ø§Ø³Øª. Ù‡Ø¯Ù Ù†Ù‡Ø§ÛŒÛŒØŒ Ø¯Ø³ØªÛŒØ§Ø¨ÛŒ Ø¨Ù‡ ÛŒÚ© Ù…Ø­ØµÙˆÙ„ ØµÙ†Ø¹ØªÛŒ Ù‚Ø§Ø¨Ù„â€ŒØ§Ø·Ù…ÛŒÙ†Ø§Ù† Ø§Ø³Øª Ú©Ù‡ Ø¬Ø§ÛŒÚ¯Ø²ÛŒÙ† Ø¨Ù‡ÛŒÙ†Ù‡â€ŒØ§ÛŒ Ø¨Ø±Ø§ÛŒ Ù…Ø®Ø§Ø²Ù† CNG ÙØ¹Ù„ÛŒ Ø¨Ø§Ø´Ø¯. Ø§ÛŒÙ† Ø·Ø±Ø­ Ø´Ø§Ù…Ù„ Ø¨Ø±Ø±Ø³ÛŒâ€ŒÙ‡Ø§ÛŒ ÙÙ†ÛŒ Ø¯Ù‚ÛŒÙ‚ Ø¨Ø±Ø§ÛŒ ØªØ¬Ø§Ø±ÛŒâ€ŒØ³Ø§Ø²ÛŒ Ùˆ ØªØ³Øªâ€ŒÙ‡Ø§ÛŒ Ù…ÛŒØ¯Ø§Ù†ÛŒ Ø¬Ù‡Øª Ø§Ø·Ù…ÛŒÙ†Ø§Ù† Ø§Ø² Ø¹Ù…Ù„Ú©Ø±Ø¯ Ø³ÛŒØ³ØªÙ… Ø¯Ø± Ø´Ø±Ø§ÛŒØ· ÙˆØ§Ù‚Ø¹ÛŒ Ø§Ø³Øª.",
+      en: "The ANG project is an advanced natural gas storage system that utilizes Adsorbed Natural Gas (ANG) technology via Metal-Organic Frameworks (MOFs) instead of high-pressure compression alone. By increasing storage density, this method enhances tank safety and reduces the required working pressures significantly. Throughout this project, we move from the selection and synthesis of nanoporous adsorbents and the design of mechanical and instrumentation systems to the development of a pilot and the final industrial prototype. The primary technical challenge lies in optimizing the adsorbent bed for uniform gas distribution and effective thermal management during the desorption process. The ultimate goal is to deliver a reliable industrial product that serves as an efficient alternative to conventional CNG tanks. This plan encompasses rigorous technical validation for commercialization and field tests to ensure operational reliability under real-world conditions.",
+      tr: "ANG projesi, sadece yÃ¼ksek basÄ±nÃ§lÄ± sÄ±kÄ±ÅŸtÄ±rma yerine Metal-Organik Ã‡erÃ§eveler (MOF) aracÄ±lÄ±ÄŸÄ±yla Adsorbe EdilmiÅŸ DoÄŸal Gaz (ANG) teknolojisini kullanan geliÅŸmiÅŸ bir doÄŸal gaz depolama sistemidir. Bu yÃ¶ntem, depolama yoÄŸunluÄŸunu artÄ±rarak tank gÃ¼venliÄŸini iyileÅŸtirmekte ve gerekli Ã§alÄ±ÅŸma basÄ±nÃ§larÄ±nÄ± Ã¶nemli Ã¶lÃ§Ã¼de dÃ¼ÅŸÃ¼rmektedir. Proje boyunca, nanoporlu adsorbentlerin seÃ§imi ve sentezinden, mekanik ve enstrÃ¼mantasyon sistemlerinin tasarÄ±mÄ±na, pilot Ã¼retimden nihai endÃ¼striyel prototip geliÅŸtirilmesine kadar ilerlemekteyiz. Temel teknik zorluk, gazÄ±n homojen daÄŸÄ±lÄ±mÄ± iÃ§in adsorbent yataÄŸÄ±nÄ±n optimize edilmesi ve desorpsiyon iÅŸlemi sÄ±rasÄ±nda termal yÃ¶netimin saÄŸlanmasÄ±dÄ±r. Nihai hedef, geleneksel CNG tanklarÄ±na verimli bir alternatif oluÅŸturan gÃ¼venilir bir endÃ¼striyel Ã¼rÃ¼n sunmaktÄ±r. Bu plan, ticarileÅŸtirme iÃ§in titiz teknik validasyonlarÄ± ve gerÃ§ek dÃ¼nya koÅŸullarÄ±nda operasyonel gÃ¼venilirliÄŸi saÄŸlamak iÃ§in saha testlerini kapsamaktadÄ±r."
+    },
+    tags: ["MOF", "Natural Gas", "Energy Storage", "Nanomaterials", "Process Engineering"],
+    phases: [
+      { key: "concept", progress: 100, status: "completed" },
+      { key: "cad_design", progress: 80, status: "in_progress" },
+      { key: "prototyping", progress: 0, status: "pending" }
+    ],
+    feasibility: {
+      estimatedCost: "Medium-High", // Ø¨Ù‡ Ø¯Ù„ÛŒÙ„ Ù‡Ø²ÛŒÙ†Ù‡â€ŒÙ‡Ø§ÛŒ Ø³Ø§Ø®Øª Ú©Ù¾Ø³ÙˆÙ„ Ùˆ Ø¬Ø§Ø°Ø¨ MOF
+      marketReadiness: 'pilot',
+      roiPotential: "High", // Ø¨Ù‡ Ø¯Ù„ÛŒÙ„ Ø¬Ø§ÛŒÚ¯Ø²ÛŒÙ†ÛŒ Ø§ÛŒÙ…Ù†â€ŒØªØ± Ø¨Ø§ CNG
+      notes: "Ù¾ØªØ§Ù†Ø³ÛŒÙ„ Ø¨Ø§Ù„Ø§ Ø¯Ø± Ø¨Ø§Ø²Ø§Ø± Ø­Ù…Ù„â€ŒÙˆÙ†Ù‚Ù„ Ø¹Ù…ÙˆÙ…ÛŒ Ùˆ Ø³Ø§Ù…Ø§Ù†Ù‡â€ŒÙ‡Ø§ÛŒ ØªÙˆØ²ÛŒØ¹ Ú¯Ø§Ø² ØµÙ†Ø¹ØªÛŒ. Ú¯Ù„ÙˆÚ¯Ø§Ù‡ Ø§Ù‚ØªØµØ§Ø¯ÛŒØŒ Ù‡Ø²ÛŒÙ†Ù‡â€ŒÛŒ Ø³Ù†ØªØ² MOF Ø¯Ø± Ù…Ù‚ÛŒØ§Ø³ ØµÙ†Ø¹ØªÛŒ Ø§Ø³Øª."
+    },
+    bottlenecks: [
+      { task: 'Synthesizing industrial-grade MOFs', isSolved: false },
+      { task: 'Manifold system design', isSolved: true },
+      { task: 'Thermal management during desorption', isSolved: false }
+    ]
+  },
+  {
+    slug: "pricing-bot-automation",
+    categories: ["software", "ai"],
+    title: {
+      en: "FastAPI Automated Crypto Pricing Engine",
+      fa: "Ù…ÙˆØªÙˆØ± Ø®ÙˆØ¯Ú©Ø§Ø± Ø§Ø³ØªØ¹Ù„Ø§Ù… Ù‚ÛŒÙ…Øª ØµØ±Ø§ÙÛŒ Ø¨Ø§ FastAPI",
+      tr: "FastAPI Otomatik Kripto Fiyat Motoru"
+    },
+    summary: {
+      en: "High-performance pricing service running systemd on VPS, querying APIs with scheduled tasks and SQLite persistence.",
+      fa: "Ø³Ø±ÙˆÛŒØ³ ØªÙˆØ²ÛŒØ¹ Ø¯Ø§Ø¯Ù‡ Ùˆ Ø§Ø³ØªØ¹Ù„Ø§Ù… Ù„Ø­Ø¸Ù‡â€ŒØ§ÛŒ Ù‚ÛŒÙ…Øª Ø±ÙˆÛŒ VPS Ù„ÛŒÙ†ÙˆÚ©Ø³ Ø¨Ø§ Ù¾Ø±Ø¯Ø§Ø²Ø´ Ù¾Ø³â€ŒØ²Ù…ÛŒÙ†Ù‡ Ùˆ Ø«Ø¨Øª SQLite.",
+      tr: "Linux VPS Ã¼zerinde systemd ile Ã§alÄ±ÅŸan, SQLite ve zamanlanmÄ±ÅŸ gÃ¶revlerle fiyat takip servisi."
+    },
+    tags: ["FastAPI", "Python", "SQLite", "Systemd"],
+    phases: [
+      { key: "concept", progress: 100, status: "completed" },
+      { key: "firmware", progress: 100, status: "completed" },
+      { key: "field_testing", progress: 85, status: "in_progress" }
+    ]
+  },
+  {
+    slug: "smart-pet-fountain",
+    categories: ["mechatronics", "3d-printing", "pet_supplies", "pump_compressor"],
+    title: {
+      en: "Smart Hydroponic Pet Water Fountain",
+      fa: "ÙÙˆØ§Ø±Ù‡ Ù‡ÙˆØ´Ù…Ù†Ø¯ Ø¢Ø¨ Ø­ÛŒÙˆØ§Ù†Ø§Øª Ø®Ø§Ù†Ú¯ÛŒ",
+      tr: "AkÄ±llÄ± Evcil Hayvan Su Ã‡eÅŸmesi"
+    },
+    summary: {
+      en: "Custom 3D-designed 200mm circular pet fountain with integrated filtration, silent pump mount, and flow optimization.",
+      fa: "Ø·Ø±Ø§Ø­ÛŒ Ùˆ Ù†Ù…ÙˆÙ†Ù‡â€ŒØ³Ø§Ø²ÛŒ Ù…Ù‡Ù†Ø¯Ø³ÛŒ Ø¨Ø¯Ù†Ù‡ Ø¯Ø§ÛŒØ±Ù‡â€ŒØ§ÛŒ Û²Û°Û° Ù…ÛŒÙ„ÛŒâ€ŒÙ…ØªØ±ÛŒ Ø¨Ø§ Ø¬Ø±ÛŒØ§Ù† Ø¢Ø¨ Ø¨Ù‡ÛŒÙ†Ù‡ Ùˆ ÙÛŒÙ„ØªØ±Ø§Ø³ÛŒÙˆÙ† ÛŒÚ©Ù¾Ø§Ø±Ú†Ù‡.",
+      tr: "Entegre filtreleme ve optimize edilmiÅŸ su akÄ±ÅŸÄ±na sahip 200 mm 3D tasarÄ±mlÄ± evcil hayvan Ã§eÅŸmesi."
+    },
+    tags: ["FreeCAD", "3D Printing", "Rapid Prototyping"],
+    phases: [
+      { key: "concept", progress: 100, status: "completed" },
+      { key: "cad_design", progress: 100, status: "completed" },
+      { key: "prototyping", progress: 60, status: "in_progress" },
+      { key: "field_testing", progress: 0, status: "pending" }
+    ]
+  },
+  {
+    slug: "vacuum-wax-degasser",
+    categories: ["mechatronics", "workshop_tools", "pump_compressor"],
+    title: {
+      en: "Precision Wax Casting Bubble Removal Chamber",
+      fa: "Ù…Ø­ÙØ¸Ù‡ Ø­Ø¨Ø§Ø¨â€ŒÚ¯ÛŒØ±ÛŒ ÙˆÚ©ÛŒÙˆÙ… Ù‚Ø§Ù„Ø¨â€ŒÚ¯ÛŒØ±ÛŒ Ù…ÙˆÙ…",
+      tr: "Hassas Mum DÃ¶kÃ¼m Vakum Gaz Giderme OdasÄ±"
+    },
+    summary: {
+      en: "Custom chamber engineering to eliminate micro-bubbles during high-detail casting and resin curing.",
+      fa: "Ø·Ø±Ø§Ø­ÛŒ Ù…Ø­ÙØ¸Ù‡ Ø®Ù„Ø£ Ø¬Ù‡Øª Ø­Ø°Ù Ø­Ø¨Ø§Ø¨â€ŒÙ‡Ø§ÛŒ Ù…ÛŒÚ©Ø±ÙˆØ³Ú©ÙˆÙ¾ÛŒ Ø¯Ø± ÙØ±Ø§ÛŒÙ†Ø¯ Ø±ÛŒØ®ØªÙ‡â€ŒÚ¯Ø±ÛŒ Ø¯Ù‚ÛŒÙ‚ Ù…ÙˆÙ… Ùˆ Ø±Ø²ÛŒÙ†.",
+      tr: "Hassas dÃ¶kÃ¼m iÅŸlemlerinde mikro kabarcÄ±klarÄ± yok etmek iÃ§in tasarlanmÄ±ÅŸ vakum odasÄ±."
+    },
+    tags: ["Mechanical Design", "Vacuum Systems", "Casting"],
+    phases: [
+      { key: "concept", progress: 100, status: "completed" },
+      { key: "cad_design", progress: 100, status: "completed" },
+      { key: "prototyping", progress: 40, status: "in_progress" },
+      { key: "field_testing", progress: 0, status: "pending" }
+    ]
+  },
+  {
+    slug: "smart-gantry-dispenser",
+    categories: ["mechatronics", "workshop_tools", "ai", "microcontroller"],
+    title: {
+      en: "Precision Automated Gantry Dispenser",
+      fa: "Ø³ÛŒØ³ØªÙ… Ù‡ÙˆØ´Ù…Ù†Ø¯ Ú¯Ù†ØªØ±ÛŒ ØªÙˆØ²ÛŒØ¹ Ø¯Ù‚ÛŒÙ‚ Ù…Ø§ÛŒØ¹Ø§Øª ØµÙ†Ø¹ØªÛŒ",
+      tr: "Hassas Otomatik SÄ±vÄ± DaÄŸÄ±tÄ±m Gantry Sistemi"
+    },
+    summary: {
+      en: "High-precision 3-axis CNC dispenser with AI surface scanning, closed-loop stepper control, and automated fluid dynamic tuning.",
+      fa: "Ø³ÛŒØ³ØªÙ… Ø³Ù‡â€ŒÙ…Ø­ÙˆØ±Ù‡ ØµÙ†Ø¹ØªÛŒ Ø¨Ø§ Ø§Ø³Ú©Ù† Ù‡ÙˆØ´Ù…Ù†Ø¯ Ø³Ø·Ø­ØŒ Ú©Ù†ØªØ±Ù„ Ø­Ù„Ù‚Ù‡ Ø¨Ø³ØªÙ‡ Ø§Ø³ØªÙ¾Ø± Ù…ÙˆØªÙˆØ±Ù‡Ø§ Ùˆ Ø¨Ù‡ÛŒÙ†Ù‡â€ŒØ³Ø§Ø²ÛŒ Ø¯ÛŒÙ†Ø§Ù…ÛŒÚ© Ø³ÛŒØ§Ù„Ø§Øª Ø¯Ø± Ù…Ù‚ÛŒØ§Ø³ ØµÙ†Ø¹ØªÛŒ.",
+      tr: "AI yÃ¼zey tarama, kapalÄ± dÃ¶ngÃ¼ step motor kontrolÃ¼ ve akÄ±ÅŸkan dinamiÄŸi optimizasyonuna sahip 3 eksenli hassas dispenser."
+    },
+    tags: ["Mechatronics", "CNC", "Embedded Systems", "CFD", "Computer Vision"],
+    phases: [
+      { key: "ai_research", progress: 100, status: "completed" },
+      { key: "concept", progress: 100, status: "completed" },
+      { key: "simulation", progress: 100, status: "completed" },
+      { key: "cad_design", progress: 100, status: "completed" },
+      { key: "electronics", progress: 100, status: "completed" },
+      { key: "firmware", progress: 100, status: "completed" },
+      { key: "prototyping", progress: 100, status: "completed" },
+      { key: "industrial_scale", progress: 65, status: "in_progress" },
+      { key: "field_testing", progress: 0, status: "pending" }
+    ]
+  }
+];
+=== FILE: D:\projects\technolog-web\src\i18n\request.ts ===
+import { getRequestConfig } from 'next-intl/server';
+import { hasLocale } from 'next-intl';
+
+export const locales = ['en', 'fa', 'tr'] as const;
+export type Locale = (typeof locales)[number];
+export const defaultLocale: Locale = 'en';
+
+export default getRequestConfig(async ({ requestLocale }) => {
+  let locale = await requestLocale;
+
+  if (!locale || !hasLocale(locales, locale)) {
+    locale = defaultLocale;
+  }
+
+  return {
+    locale,
+    messages: (await import(`../../messages/${locale}.json`)).default
+  };
+});

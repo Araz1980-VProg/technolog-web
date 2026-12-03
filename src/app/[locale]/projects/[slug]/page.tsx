@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { projects } from '@/data/projects';
+import { projects, PROJECT_CATEGORIES } from '@/data/projects';
 import { ArrowLeft, ArrowRight, Tag, Layers, Cpu } from 'lucide-react';
 import { BottlenecksSection } from '../BottlenecksSection'; // مسیر اصلاح شده
 
@@ -36,9 +36,9 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
   const BackArrow = isRtl ? ArrowRight : ArrowLeft;
 
   const backText = {
-    fa: 'بازگشت به خانه',
-    en: 'Back to Home',
-    tr: 'Ana Sayfaya Dön'
+    fa: 'بازگشت به پروژه‌ها',
+    en: 'Back to Projects',
+    tr: 'Projelere Dön'
   }[locale];
 
   return (
@@ -46,7 +46,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
       <div className="max-w-4xl mx-auto space-y-10">
         {/* دکمه بازگشت */}
         <Link
-          href={`/${locale}`}
+          href={`/${locale}/projects`}
           className="inline-flex items-center gap-2 text-sm text-cyan-400 hover:text-cyan-300 transition-colors"
         >
           <BackArrow className="w-4 h-4" />
@@ -57,7 +57,9 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
         <div className="space-y-4 border-b border-zinc-800 pb-8">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 text-xs font-mono uppercase tracking-wider">
             <Cpu className="w-3.5 h-3.5" />
-            {project.categories}
+            {project.categories
+              .map((c) => PROJECT_CATEGORIES.find((pc) => pc.id === c)?.label[locale] ?? c.replace(/_/g, ' '))
+              .join(' · ')}
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-100">
@@ -69,11 +71,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           </p>
         </div>
 
-        {/* اضافه کردن گلوگاه‌های فنی */}
-        {project.bottlenecks && (
-          <BottlenecksSection bottlenecks={project.bottlenecks} />
-        )}
-
+        
         {/* بخش برچسب‌های فنی (Tech Stack & Tags) */}
         <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 space-y-3">
           <div className="flex items-center gap-2 text-sm font-semibold text-zinc-300">

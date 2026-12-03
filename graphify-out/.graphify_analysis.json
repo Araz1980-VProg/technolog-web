@@ -1,0 +1,287 @@
+{
+  "communities": {
+    "0": [
+      "next_config",
+      "next_config_nextconfig",
+      "next_config_withnextintl",
+      "ref_next",
+      "ref_next_intl",
+      "src_app_globals",
+      "src_app_locale_layout",
+      "src_app_locale_layout_geistmono",
+      "src_app_locale_layout_geistsans",
+      "src_app_locale_layout_generatestaticparams",
+      "src_app_locale_layout_metadata",
+      "src_app_locale_layout_rootlayout",
+      "src_app_locale_layout_techlogofont",
+      "src_components_header",
+      "src_components_header_header",
+      "src_components_languageswitcher",
+      "src_components_languageswitcher_buildpath",
+      "src_components_languageswitcher_languageswitcher",
+      "src_components_languageswitcher_locale",
+      "src_components_languageswitcher_locales",
+      "src_i18n_request",
+      "src_i18n_request_defaultlocale",
+      "src_i18n_request_locale",
+      "src_i18n_request_locales",
+      "src_middleware",
+      "src_middleware_config"
+    ],
+    "1": [
+      "src_app_locale_projects_page",
+      "src_app_locale_projects_page_projectspage",
+      "src_components_projectprogressbar",
+      "src_components_projectprogressbar_phase_config",
+      "src_components_projectprogressbar_phasemeta",
+      "src_components_projectprogressbar_projectprogressbar",
+      "src_components_projectprogressbar_props",
+      "src_data_projects",
+      "src_data_projects_bottleneck",
+      "src_data_projects_categorymeta",
+      "src_data_projects_feasibility",
+      "src_data_projects_hardwarephasekey",
+      "src_data_projects_localizedtext",
+      "src_data_projects_mediacontent",
+      "src_data_projects_phasekey",
+      "src_data_projects_phasestatus",
+      "src_data_projects_progressstep",
+      "src_data_projects_project",
+      "src_data_projects_project_categories",
+      "src_data_projects_projectphase",
+      "src_data_projects_resource",
+      "src_data_projects_softwarephasekey"
+    ],
+    "2": [
+      "eslint_config",
+      "eslint_config_eslintconfig",
+      "package",
+      "package_name",
+      "package_private",
+      "package_version",
+      "ref_babel_plugin_react_compiler",
+      "ref_clsx",
+      "ref_eslint",
+      "ref_eslint_config_next",
+      "ref_framer_motion",
+      "ref_react_dom",
+      "ref_tailwind_merge",
+      "ref_tailwindcss",
+      "ref_tailwindcss_postcss",
+      "ref_types_node",
+      "ref_types_react",
+      "ref_types_react_dom",
+      "ref_typescript"
+    ],
+    "3": [
+      "tsconfig",
+      "tsconfig_compileroptions",
+      "tsconfig_compileroptions_allowjs",
+      "tsconfig_compileroptions_esmoduleinterop",
+      "tsconfig_compileroptions_incremental",
+      "tsconfig_compileroptions_isolatedmodules",
+      "tsconfig_compileroptions_jsx",
+      "tsconfig_compileroptions_lib",
+      "tsconfig_compileroptions_module",
+      "tsconfig_compileroptions_moduleresolution",
+      "tsconfig_compileroptions_noemit",
+      "tsconfig_compileroptions_paths",
+      "tsconfig_compileroptions_plugins",
+      "tsconfig_compileroptions_resolvejsonmodule",
+      "tsconfig_compileroptions_skiplibcheck",
+      "tsconfig_compileroptions_strict",
+      "tsconfig_compileroptions_target",
+      "tsconfig_exclude",
+      "tsconfig_include"
+    ],
+    "4": [
+      "ref_lucide_react",
+      "src_app_locale_page",
+      "src_app_locale_page_homecontent",
+      "src_app_locale_page_homepage",
+      "src_app_locale_projects_bottleneckssection",
+      "src_app_locale_projects_bottleneckssection_bottleneck",
+      "src_app_locale_projects_bottleneckssection_bottleneckssection",
+      "src_app_locale_projects_slug_page",
+      "src_app_locale_projects_slug_page_generatestaticparams",
+      "src_app_locale_projects_slug_page_projectdetailpage",
+      "src_app_locale_projects_slug_page_projectdetailpageprops",
+      "src_data_projects_projects"
+    ],
+    "5": [
+      "package_dependencies",
+      "package_dependencies_clsx",
+      "package_dependencies_framer_motion",
+      "package_dependencies_lucide_react",
+      "package_dependencies_next",
+      "package_dependencies_next_intl",
+      "package_dependencies_qrcode_react",
+      "package_dependencies_react",
+      "package_dependencies_react_dom",
+      "package_dependencies_tailwind_merge"
+    ],
+    "6": [
+      "package_devdependencies",
+      "package_devdependencies_babel_plugin_react_compiler",
+      "package_devdependencies_eslint",
+      "package_devdependencies_eslint_config_next",
+      "package_devdependencies_tailwindcss",
+      "package_devdependencies_tailwindcss_postcss",
+      "package_devdependencies_types_node",
+      "package_devdependencies_types_react",
+      "package_devdependencies_types_react_dom",
+      "package_devdependencies_typescript"
+    ],
+    "7": [
+      "ref_qrcode_react",
+      "ref_react",
+      "src_app_locale_about_contactform",
+      "src_app_locale_about_contactform_contactform",
+      "src_app_locale_about_contactform_contactformprops",
+      "src_app_locale_about_page",
+      "src_app_locale_about_page_aboutpage",
+      "src_app_locale_about_page_generatestaticparams",
+      "src_app_locale_about_page_pageprops"
+    ],
+    "8": [
+      "package_scripts",
+      "package_scripts_build",
+      "package_scripts_dev",
+      "package_scripts_lint",
+      "package_scripts_start"
+    ],
+    "9": [
+      "postcss_config",
+      "postcss_config_config"
+    ],
+    "10": [
+      "install"
+    ]
+  },
+  "cohesion": {
+    "0": 0.12923076923076923,
+    "1": 0.12121212121212122,
+    "2": 0.1111111111111111,
+    "3": 0.10526315789473684,
+    "4": 0.22727272727272727,
+    "5": 0.2,
+    "6": 0.2,
+    "7": 0.3055555555555556,
+    "8": 0.4,
+    "9": 1.0,
+    "10": 1.0
+  },
+  "gods": [
+    {
+      "id": "tsconfig_compileroptions",
+      "label": "compilerOptions",
+      "degree": 16
+    },
+    {
+      "id": "ref_next_intl",
+      "label": "next-intl",
+      "degree": 11
+    },
+    {
+      "id": "ref_next",
+      "label": "next",
+      "degree": 10
+    },
+    {
+      "id": "ref_lucide_react",
+      "label": "lucide-react",
+      "degree": 6
+    },
+    {
+      "id": "ref_react",
+      "label": "react",
+      "degree": 6
+    },
+    {
+      "id": "package_scripts",
+      "label": "scripts",
+      "degree": 5
+    },
+    {
+      "id": "src_components_header_header",
+      "label": "Header()",
+      "degree": 4
+    },
+    {
+      "id": "src_components_languageswitcher_languageswitcher",
+      "label": "LanguageSwitcher()",
+      "degree": 4
+    },
+    {
+      "id": "src_data_projects_projects",
+      "label": "projects",
+      "degree": 4
+    },
+    {
+      "id": "src_app_locale_about_contactform_contactform",
+      "label": "ContactForm()",
+      "degree": 3
+    }
+  ],
+  "surprises": [
+    {
+      "source": "AboutPage()",
+      "target": "ContactForm()",
+      "source_files": [
+        "src/app/[locale]/about/page.tsx",
+        "src/app/[locale]/about/ContactForm.tsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "cross-file semantic connection"
+    },
+    {
+      "source": "RootLayout()",
+      "target": "Header()",
+      "source_files": [
+        "src/app/[locale]/layout.tsx",
+        "src/components/Header.tsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "cross-file semantic connection"
+    },
+    {
+      "source": "ProjectsPage()",
+      "target": "ProjectProgressBar()",
+      "source_files": [
+        "src/app/[locale]/projects/page.tsx",
+        "src/components/ProjectProgressBar.tsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "cross-file semantic connection"
+    },
+    {
+      "source": "Header()",
+      "target": "LanguageSwitcher()",
+      "source_files": [
+        "src/components/Header.tsx",
+        "src/components/LanguageSwitcher.tsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "cross-file semantic connection"
+    },
+    {
+      "source": "Props",
+      "target": "ProjectPhase",
+      "source_files": [
+        "src/components/ProjectProgressBar.tsx",
+        "src/data/projects.ts"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "cross-file semantic connection"
+    }
+  ],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}

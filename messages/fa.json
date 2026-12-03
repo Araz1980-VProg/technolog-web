@@ -3,8 +3,10 @@
       "home": "خانه",
       "projects": "پروژه‌ها",
       "lab": "آزمایشگاه و R&D",
+      "farmBuilder": "مزرعت رو بساز",
       "about": "درباره من",
-      "contact": "تماس"
+      "contact": "تماس",
+      "menu": "منو"
     },
     "Hero": {
       "badge": "مهندسی • نمونه‌سازی سریع • پرینت سه‌بعدی",
@@ -12,6 +14,99 @@
       "subtitle": "ویترین پروژه‌های مکاترونیک، طراحی صنعتی، پرینت سه‌بعدی پیشرفته و مهندسی سخت‌افزار.",
       "exploreBtn": "مشاهده پروژه‌ها",
       "labBtn": "ورود به آزمایشگاه"
+    },
+    "Home": {
+      "featuredTitle": "پروژه‌های شاخص",
+      "featuredSubtitle": "ترکیب سخت‌افزار، طراحی مکانیک و اتوماسیون",
+      "viewAll": "مشاهده همه ←"
+    },
+    "About": {
+      "sendAnother": "← ارسال پیام دیگر"
+    },
+    "Projects": {
+      "bottlenecksTitle": "گلوگاه‌های فنی"
+    },
+    "FarmBuilder": {
+      "pageTitle": "مزرعت رو بساز",
+      "stepIndicator": "مرحله {current} از {total}",
+      "stepsNavLabel": "مراحل ساخت مزرعه",
+      "steps": {
+        "1": "مشخصات زمین",
+        "2": "انتخاب محصول",
+        "3": "سیستم آبیاری",
+        "4": "تجهیزات",
+        "5": "نیروی انسانی",
+        "6": "بودجه",
+        "7": "زمان‌بندی",
+        "8": "بررسی نهایی"
+      },
+      "step1": {
+        "heading": "مشخصات زمین",
+        "question": "می‌خواهید زمین خود را چگونه مشخص کنید؟",
+        "mapOption": {
+          "title": "زمین روی نقشه",
+          "description": "محدوده زمین خود را مستقیماً روی نقشه رسم یا انتخاب کنید."
+        },
+        "hypotheticalOption": {
+          "title": "زمین فرضی",
+          "description": "عرض و طول تقریبی زمین را به‌صورت دستی وارد کنید."
+        },
+        "tapuOption": {
+          "title": "سند ترکیه / قطعه ثبتی",
+          "description": "زمین ترکیه را با موقعیت اداری و شماره‌های ثبتی مشخص کنید."
+        },
+        "tapuFields": {
+          "provinceLabel": "استان (ایل)",
+          "provincePlaceholder": "مثلاً آنتالیا",
+          "districtLabel": "شهرستان (ایلچه)",
+          "districtPlaceholder": "مثلاً سریک",
+          "neighborhoodLabel": "محله / روستا (محله / کوی)",
+          "neighborhoodPlaceholder": "مثلاً ینی محلهسی",
+          "adaLabel": "شماره بلوک (ادا)",
+          "adaPlaceholder": "مثلاً ۱۲",
+          "parselLabel": "شماره قطعه (قطعه)",
+          "parselPlaceholder": "مثلاً ۳۴"
+        },
+        "tapuLookup": {
+          "loading": "در حال جست‌وجوی پارسل در کاداستر TKGM…",
+          "notFound": "قطعه‌ای با این مشخصات پیدا نشد. استان، شهرستان، محله، ادا و پارسل را بررسی کنید.",
+          "ambiguous": "چند محله مطابقت دارند: {candidates}. لطفاً نام رسمی کامل را وارد کنید.",
+          "unavailable": "سرویس کاداستر در حال حاضر در دسترس نیست. لطفاً بعداً دوباره تلاش کنید.",
+          "matched": "قطعه منطبق: {location}"
+        },
+        "mapDrawer": {
+          "hint": "برای مشخص کردن محدوده زمین خود، روی نقشه کلیک کنید تا نقاط اضافه شوند.",
+          "undo": "بازگشت آخرین نقطه",
+          "clear": "پاک کردن",
+          "vertexCount": "{count, plural, =0 {هنوز نقطه‌ای نیست} =1 {۱ نقطه} other {# نقطه}}",
+          "areaLabel": "مساحت محاسبه‌شده:",
+          "areaUnit": "متر مربع",
+          "areaEmpty": "برای محاسبه مساحت، حداقل ۳ نقطه اضافه کنید.",
+          "centerLatLabel": "عرض جغرافیایی مرکز:",
+          "centerLngLabel": "طول جغرافیایی مرکز:",
+          "altitudeLabel": "میانگین ارتفاع:",
+          "altitudeUnit": "متر",
+          "geoEmpty": "نامشخص",
+          "mapStyleGroupLabel": "سبک نقشه",
+          "mapStyleHybrid": "ترکیبی",
+          "mapStyleSatellite": "ماهواره",
+          "mapStyleStreets": "خیابان"
+        },
+        "widthLabel": "عرض (متر)",
+        "widthPlaceholder": "مثلاً ۵۰",
+        "lengthLabel": "طول (متر)",
+        "lengthPlaceholder": "مثلاً ۸۰",
+        "areaLabel": "مساحت محاسبه‌شده:",
+        "areaUnit": "متر مربع",
+        "areaEmpty": "برای محاسبه مساحت، عرض و طول را وارد کنید."
+      },
+      "placeholder": {
+        "description": "این مرحله هنوز پیاده‌سازی نشده و به‌زودی تکمیل می‌شود."
+      },
+      "buttons": {
+        "previous": "قبلی",
+        "next": "بعدی"
+      }
     }
   }
   

@@ -3,8 +3,10 @@
       "home": "Home",
       "projects": "Projects",
       "lab": "Lab & R&D",
+      "farmBuilder": "Build Your Farm",
       "about": "About",
-      "contact": "Contact"
+      "contact": "Contact",
+      "menu": "Menu"
     },
     "Hero": {
       "badge": "Engineering • Prototyping • 3D Printing",
@@ -12,6 +14,99 @@
       "subtitle": "Showcase of mechatronics, advanced rapid prototyping, and software-driven hardware engineering.",
       "exploreBtn": "Explore Projects",
       "labBtn": "Enter The Lab"
+    },
+    "Home": {
+      "featuredTitle": "Featured Engineering",
+      "featuredSubtitle": "Hardware, CAD prototyping and custom automation",
+      "viewAll": "View All Projects →"
+    },
+    "About": {
+      "sendAnother": "← Send another message"
+    },
+    "Projects": {
+      "bottlenecksTitle": "Technical Bottlenecks"
+    },
+    "FarmBuilder": {
+      "pageTitle": "Build Your Farm",
+      "stepIndicator": "Step {current} of {total}",
+      "stepsNavLabel": "Farm builder steps",
+      "steps": {
+        "1": "Land Details",
+        "2": "Crop Selection",
+        "3": "Irrigation System",
+        "4": "Equipment",
+        "5": "Workforce",
+        "6": "Budget",
+        "7": "Schedule",
+        "8": "Final Review"
+      },
+      "step1": {
+        "heading": "Land Details",
+        "question": "How would you like to define your land?",
+        "mapOption": {
+          "title": "Land on map",
+          "description": "Draw or select your plot directly on a map."
+        },
+        "hypotheticalOption": {
+          "title": "Hypothetical land",
+          "description": "Enter approximate width and length manually."
+        },
+        "tapuOption": {
+          "title": "Turkish Tapu / Parsel",
+          "description": "Identify a Turkish land parcel by its administrative location and parcel numbers."
+        },
+        "tapuFields": {
+          "provinceLabel": "Province (İl)",
+          "provincePlaceholder": "e.g. Antalya",
+          "districtLabel": "District (İlçe)",
+          "districtPlaceholder": "e.g. Serik",
+          "neighborhoodLabel": "Neighborhood / Village (Mahalle / Köy)",
+          "neighborhoodPlaceholder": "e.g. Yeni Mahalle",
+          "adaLabel": "Ada (Block)",
+          "adaPlaceholder": "e.g. 12",
+          "parselLabel": "Parsel (Parcel)",
+          "parselPlaceholder": "e.g. 34"
+        },
+        "tapuLookup": {
+          "loading": "Looking up the parcel in the TKGM cadastre…",
+          "notFound": "No parcel found for these details. Check the province, district, neighborhood, ada and parsel.",
+          "ambiguous": "Several neighborhoods match: {candidates}. Please type the full official name.",
+          "unavailable": "The cadastre service is currently unavailable. Please try again later.",
+          "matched": "Matched parcel: {location}"
+        },
+        "mapDrawer": {
+          "hint": "Click on the map to place vertices and outline your plot.",
+          "undo": "Undo last point",
+          "clear": "Clear",
+          "vertexCount": "{count, plural, =0 {No points yet} =1 {1 point} other {# points}}",
+          "areaLabel": "Calculated area:",
+          "areaUnit": "m²",
+          "areaEmpty": "Add at least 3 points to calculate the area.",
+          "centerLatLabel": "Center latitude:",
+          "centerLngLabel": "Center longitude:",
+          "altitudeLabel": "Average altitude:",
+          "altitudeUnit": "m",
+          "geoEmpty": "N/A",
+          "mapStyleGroupLabel": "Map style",
+          "mapStyleHybrid": "Hybrid",
+          "mapStyleSatellite": "Satellite",
+          "mapStyleStreets": "Streets"
+        },
+        "widthLabel": "Width (meters)",
+        "widthPlaceholder": "e.g. 50",
+        "lengthLabel": "Length (meters)",
+        "lengthPlaceholder": "e.g. 80",
+        "areaLabel": "Calculated area:",
+        "areaUnit": "m²",
+        "areaEmpty": "Enter width and length to calculate area."
+      },
+      "placeholder": {
+        "description": "This step is a placeholder and will be implemented next."
+      },
+      "buttons": {
+        "previous": "Previous",
+        "next": "Next"
+      }
     }
   }
   

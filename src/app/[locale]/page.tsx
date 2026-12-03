@@ -1,8 +1,8 @@
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import Link from "next/link";
-import { Cpu, Printer, Sparkles, ArrowRight, FlaskConical } from "lucide-react";
-import LanguageSwitcher from "@/components/LanguageSwitcher";
+import Image from "next/image";
+import { Printer, Sparkles, ArrowRight } from "lucide-react";
 import { projects } from "@/data/projects";
 
 export default async function HomePage({
@@ -16,11 +16,18 @@ export default async function HomePage({
   return <HomeContent locale={locale} />;
 }
 
+const FOUNDER = {
+  en: { badge: "Founded by Mahdi Ebrahimzadeh", text: "Chemical engineer (Sharif), ex-petrochemical process engineer and founder of a certified flow-control hardware company. Technolog is where I now build smart farm sensor and control systems.", link: "About the founder" },
+  tr: { badge: "Kurucu: Mahdi Ebrahimzadeh", text: "Kimya mühendisi (Sharif), eski petrokimya proses mühendisi ve devlet onaylı bir akış kontrol donanımı şirketinin kurucusu. Technolog’da artık akıllı tarım sensör ve kontrol sistemleri geliştiriyorum.", link: "Kurucu hakkında" },
+  fa: { badge: "بنیان‌گذار: مهدی ابراهیم‌زاده", text: "مهندس شیمی (شریف)، مهندس فرایند پیشین پتروشیمی و بنیان‌گذار یک شرکت دانش‌بنیان سخت‌افزار کنترل جریان. اکنون در تکنولاگ سامانه‌های حسگر و کنترل مزرعه هوشمند می‌سازم.", link: "درباره بنیان‌گذار" },
+};
+
 function HomeContent({ locale }: { locale: string }) {
-  const tNav = useTranslations("Navigation");
   const tHero = useTranslations("Hero");
+  const tHome = useTranslations("Home");
 
   const isRtl = locale === "fa";
+  const loc = (locale === "fa" || locale === "tr" ? locale : "en") as "en" | "fa" | "tr";
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -59,22 +66,36 @@ function HomeContent({ locale }: { locale: string }) {
         </div>
       </main>
 
+      {/* Founder strip */}
+      <section className="w-full border-t border-zinc-900">
+        <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 px-6 py-14 text-center sm:flex-row sm:text-start" dir={isRtl ? "rtl" : "ltr"}>
+          <Image src="/mahdi.jpg" alt="Mahdi Ebrahimzadeh" width={96} height={96} className="h-24 w-24 shrink-0 rounded-2xl border border-zinc-800 object-cover" />
+          <div className="space-y-2">
+            <p className="font-mono text-xs text-cyan-400">{FOUNDER[loc].badge}</p>
+            <p className="text-zinc-300 leading-relaxed">{FOUNDER[loc].text}</p>
+            <Link href={`/${locale}/about`} className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+              {FOUNDER[loc].link} <ArrowRight className={`h-4 w-4 ${isRtl ? "rotate-180" : ""}`} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Featured Projects Grid */}
       <section className="max-w-7xl mx-auto px-6 py-20 w-full border-t border-zinc-900">
         <div className="flex items-center justify-between mb-12">
           <div>
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white">
-              {locale === "fa" ? "پروژه‌های شاخص" : locale === "tr" ? "Öne Çıkan Projeler" : "Featured Engineering"}
+              {tHome("featuredTitle")}
             </h2>
             <p className="text-sm text-zinc-400 mt-1">
-              {locale === "fa" ? "ترکیب سخت‌افزار، طراحی مکانیک و اتوماسیون" : locale === "tr" ? "Donanım, mekanik tasarım ve otomasyon" : "Hardware, CAD prototyping and custom automation"}
+              {tHome("featuredSubtitle")}
             </p>
           </div>
           <Link
             href={`/${locale}/projects`}
             className="text-xs font-mono text-cyan-400 hover:text-cyan-300 transition-colors"
           >
-            {locale === "fa" ? "مشاهده همه ←" : locale === "tr" ? "Tümünü Gör →" : "View All Projects →"}
+            {tHome("viewAll")}
           </Link>
         </div>
 

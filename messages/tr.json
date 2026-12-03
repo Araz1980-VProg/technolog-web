@@ -3,8 +3,10 @@
       "home": "Ana Sayfa",
       "projects": "Projeler",
       "lab": "Laboratuvar & Ar-Ge",
+      "farmBuilder": "Çiftliğini Kur",
       "about": "Hakkımda",
-      "contact": "İletişim"
+      "contact": "İletişim",
+      "menu": "Menü"
     },
     "Hero": {
       "badge": "Mühendislik • Hızlı Prototipleme • 3D Baskı",
@@ -12,6 +14,99 @@
       "subtitle": "Mekatronik, ileri düzey 3D prototipleme ve yazılım destekli donanım mühendisliği vitrini.",
       "exploreBtn": "Projeleri İncele",
       "labBtn": "Laboratuvara Gir"
+    },
+    "Home": {
+      "featuredTitle": "Öne Çıkan Projeler",
+      "featuredSubtitle": "Donanım, mekanik tasarım ve otomasyon",
+      "viewAll": "Tümünü Gör →"
+    },
+    "About": {
+      "sendAnother": "← Başka mesaj gönder"
+    },
+    "Projects": {
+      "bottlenecksTitle": "Teknik Darboğazlar"
+    },
+    "FarmBuilder": {
+      "pageTitle": "Çiftliğini Kur",
+      "stepIndicator": "Adım {current} / {total}",
+      "stepsNavLabel": "Çiftlik kurulum adımları",
+      "steps": {
+        "1": "Arazi Bilgileri",
+        "2": "Ürün Seçimi",
+        "3": "Sulama Sistemi",
+        "4": "Ekipman",
+        "5": "İş Gücü",
+        "6": "Bütçe",
+        "7": "Zaman Çizelgesi",
+        "8": "Son İnceleme"
+      },
+      "step1": {
+        "heading": "Arazi Bilgileri",
+        "question": "Arazinizi nasıl tanımlamak istersiniz?",
+        "mapOption": {
+          "title": "Haritada arazi",
+          "description": "Arsanızı doğrudan harita üzerinde çizin veya seçin."
+        },
+        "hypotheticalOption": {
+          "title": "Varsayımsal arazi",
+          "description": "Yaklaşık genişlik ve uzunluğu manuel olarak girin."
+        },
+        "tapuOption": {
+          "title": "Türkiye Tapu / Parsel",
+          "description": "Türkiye'deki bir araziyi idari konum ve parsel numaralarıyla belirleyin."
+        },
+        "tapuFields": {
+          "provinceLabel": "İl",
+          "provincePlaceholder": "örn. Antalya",
+          "districtLabel": "İlçe",
+          "districtPlaceholder": "örn. Serik",
+          "neighborhoodLabel": "Mahalle / Köy",
+          "neighborhoodPlaceholder": "örn. Yeni Mahalle",
+          "adaLabel": "Ada",
+          "adaPlaceholder": "örn. 12",
+          "parselLabel": "Parsel",
+          "parselPlaceholder": "örn. 34"
+        },
+        "tapuLookup": {
+          "loading": "Parsel TKGM kadastro verisinde aranıyor…",
+          "notFound": "Bu bilgilere uygun parsel bulunamadı. İl, ilçe, mahalle, ada ve parsel bilgilerini kontrol edin.",
+          "ambiguous": "Birden fazla mahalle eşleşti: {candidates}. Lütfen tam resmi adı yazın.",
+          "unavailable": "Kadastro servisine şu anda ulaşılamıyor. Lütfen daha sonra tekrar deneyin.",
+          "matched": "Eşleşen parsel: {location}"
+        },
+        "mapDrawer": {
+          "hint": "Arsanızın sınırlarını belirlemek için haritaya tıklayarak noktalar ekleyin.",
+          "undo": "Son noktayı geri al",
+          "clear": "Temizle",
+          "vertexCount": "{count, plural, =0 {Henüz nokta yok} =1 {1 nokta} other {# nokta}}",
+          "areaLabel": "Hesaplanan alan:",
+          "areaUnit": "m²",
+          "areaEmpty": "Alanı hesaplamak için en az 3 nokta ekleyin.",
+          "centerLatLabel": "Merkez enlem:",
+          "centerLngLabel": "Merkez boylam:",
+          "altitudeLabel": "Ortalama rakım:",
+          "altitudeUnit": "m",
+          "geoEmpty": "Yok",
+          "mapStyleGroupLabel": "Harita stili",
+          "mapStyleHybrid": "Hibrit",
+          "mapStyleSatellite": "Uydu",
+          "mapStyleStreets": "Sokak"
+        },
+        "widthLabel": "Genişlik (metre)",
+        "widthPlaceholder": "örn. 50",
+        "lengthLabel": "Uzunluk (metre)",
+        "lengthPlaceholder": "örn. 80",
+        "areaLabel": "Hesaplanan alan:",
+        "areaUnit": "m²",
+        "areaEmpty": "Alanı hesaplamak için genişlik ve uzunluk girin."
+      },
+      "placeholder": {
+        "description": "Bu adım henüz bir yer tutucudur ve bir sonraki aşamada uygulanacaktır."
+      },
+      "buttons": {
+        "previous": "Önceki",
+        "next": "Sonraki"
+      }
     }
   }
   

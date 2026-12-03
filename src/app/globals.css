@@ -12,6 +12,19 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/*
+ * Farm Builder theme accents — sampled from the feature icon.
+ * Registered here so Tailwind v4 generates real utility classes
+ * (bg-farmGreen, border-farmGreen, text-farmDark, ring-farmLime, ...)
+ * instead of relying on arbitrary value classes like bg-[#1B8C24],
+ * which Turbopack can fail to pick up / compile reliably.
+ */
+@theme {
+  --color-farmLime: #6DD100;
+  --color-farmGreen: #1B8C24;
+  --color-farmDark: #1B6C1E;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -23,4 +36,14 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/*
+ * Farm Builder map — force a standard arrow cursor instead of Leaflet's
+ * default grab/hand cursor, inside the map container only.
+ */
+.farm-map-container .leaflet-container,
+.farm-map-container .leaflet-grab,
+.farm-map-container .leaflet-interactive {
+  cursor: default !important;
 }

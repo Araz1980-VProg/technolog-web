@@ -26,7 +26,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: 'TECHnolog',
-  description: 'Industrial Design & Prototyping Laboratory',
+  description: 'Technolog — hardware R&D lab by Mahdi Ebrahimzadeh: flow & pressure control, embedded systems and smart farm sensor nodes.',
 };
 
 export function generateStaticParams() {
