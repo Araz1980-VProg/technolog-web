@@ -472,12 +472,6 @@ export const projects: Project[] = [
       },
       {
         type: "image",
-        url: "/images/projects/windcrop-generator-ga-matlab.jpg",
-        alt: "MATLAB genetic-algorithm generator optimization",
-        caption: { en: "MATLAB genetic-algorithm generator optimization", fa: "بهینه‌سازی ژنراتور با الگوریتم ژنتیک در MATLAB", tr: "MATLAB’de genetik algoritma ile jeneratör optimizasyonu" }
-      },
-      {
-        type: "image",
         url: "/images/projects/windcrop-generator-maxwell.jpg",
         alt: "Axial-flux generator model in ANSYS Maxwell 3D",
         caption: { en: "Axial-flux generator model in ANSYS Maxwell 3D", fa: "مدل ژنراتور شار محوری در ANSYS Maxwell 3D", tr: "ANSYS Maxwell 3D’de eksenel akılı jeneratör modeli" }
@@ -580,6 +574,14 @@ export const projects: Project[] = [
       { key: "simulation", progress: 100, status: "completed" },
       { key: "ai_research", progress: 100, status: "completed" },
       { key: "field_testing", progress: 60, status: "in_progress" }
+    ],
+    media: [
+      {
+        type: "image",
+        url: "/images/projects/windcrop-generator-ga-matlab.jpg",
+        alt: "MATLAB genetic-algorithm generator optimization",
+        caption: { en: "MATLAB genetic-algorithm generator optimization", fa: "بهینه‌سازی ژنراتور با الگوریتم ژنتیک در MATLAB", tr: "MATLAB’de genetik algoritma ile jeneratör optimizasyonu" }
+      }
     ]
   },
   {
@@ -591,16 +593,23 @@ export const projects: Project[] = [
       tr: "Technolog Minimal Okuma Lambası"
     },
     summary: {
-      en: "A minimal desk reading lamp designed and built by Technolog, from design to packaging. Units are produced and boxed, ready for sale.",
-      fa: "یک چراغ مطالعه رومیزی مینیمال که تکنولاگ از طراحی تا بسته‌بندی آن را ساخته است. نمونه‌ها تولید و بسته‌بندی شده و آماده فروش هستند.",
-      tr: "Technolog tarafından tasarımdan ambalaja kadar geliştirilen minimal bir masa okuma lambası. Üniteler üretildi ve kutulandı; satışa hazır."
+      en: "A slim desk reading lamp designed and made by Technolog, from CAD to packaging. The tall conical body and tilted head are designed in SolidWorks as stacked sections so they print well on a desktop 3D printer, in precision-printed ABS (white or black), with a separate base. Inside: a constant-current LED driver, 6000–6500 K light, max 5 W, powered over USB-C (5 V / 2 A). Each lamp ships in a kraft box with a spec and safety label, a 5 V adapter, a USB-C cable and a user guide. Units are produced and boxed, ready for sale.",
+      fa: "یک چراغ مطالعه رومیزی باریک که تکنولاگ از طراحی CAD تا بسته‌بندی آن را ساخته است. بدنه مخروطی بلند و سر مایل در SolidWorks به صورت بخش‌های روی هم طراحی شده تا روی پرینتر سه‌بعدی رومیزی به خوبی چاپ شوند، از ABS با پرینت دقیق (سفید یا مشکی) با پایه جداگانه. داخل آن درایور LED جریان ثابت، نور ۶۰۰۰ تا ۶۵۰۰ کلوین، حداکثر ۵ وات و تغذیه از USB-C (۵ ولت / ۲ آمپر) است. هر چراغ در جعبه کرافت با برچسب مشخصات و ایمنی، آداپتور ۵ ولت، کابل USB-C و دفترچه راهنما عرضه می‌شود. نمونه‌ها تولید و بسته‌بندی شده و آماده فروش هستند.",
+      tr: "Technolog’un CAD’den ambalaja kadar tasarlayıp ürettiği ince bir masa okuma lambası. Uzun konik gövde ve eğik başlık, masaüstü 3D yazıcıda iyi basılsın diye SolidWorks’te üst üste bölümler hâlinde tasarlandı; hassas baskılı ABS (beyaz veya siyah), ayrı taban. İçinde sabit akımlı LED sürücü, 6000–6500 K ışık, en fazla 5 W, USB-C (5 V / 2 A) besleme. Her lamba teknik ve güvenlik etiketi olan kraft kutuda, 5 V adaptör, USB-C kablo ve kullanım kılavuzuyla gelir. Üniteler üretildi ve kutulandı; satışa hazır."
     },
-    tags: ["Product Design", "LED", "3D Printing", "Packaging"],
+    tags: ["Product Design", "SolidWorks", "3D Printing (ABS)", "LED Driver", "USB-C", "Packaging"],
     phases: [
       { key: "concept", progress: 100, status: "completed" },
       { key: "cad_design", progress: 100, status: "completed" },
       { key: "prototyping", progress: 100, status: "completed" },
       { key: "industrial_scale", progress: 50, status: "in_progress" }
+    ],
+    media: [
+      { type: "image", url: "/images/projects/lamp-render-3dprinted.jpg", alt: "Technolog Minimal lamp in white and black", caption: { en: "Technolog Minimal — white and black, 3D-printed ABS", fa: "تکنولاگ مینیمال — سفید و مشکی، ABS پرینت سه‌بعدی", tr: "Technolog Minimal — beyaz ve siyah, 3D baskı ABS" } },
+      { type: "image", url: "/images/projects/lamp-cad-section.jpg", alt: "Lamp CAD with printed sections", caption: { en: "SolidWorks model — body split into printable sections", fa: "مدل SolidWorks — بدنه تقسیم‌شده به بخش‌های قابل پرینت", tr: "SolidWorks modeli — basılabilir bölümlere ayrılmış gövde" } },
+      { type: "image", url: "/images/projects/lamp-box-front.jpg", alt: "Kraft box with Technolog logo", caption: { en: "Kraft gift box with the Technolog logo", fa: "جعبه کرافت با لوگوی تکنولاگ", tr: "Technolog logolu kraft kutu" } },
+      { type: "image", url: "/images/projects/lamp-box-side.jpg", alt: "Lamp box lying down", caption: { en: "Packaging, ready for sale", fa: "بسته‌بندی آماده فروش", tr: "Satışa hazır ambalaj" } },
+      { type: "image", url: "/images/projects/lamp-box-label.jpg", alt: "Box spec and safety label", caption: { en: "Back label: specs, safety notes, package contents", fa: "برچسب پشت جعبه: مشخصات، نکات ایمنی، محتویات", tr: "Arka etiket: teknik özellikler, güvenlik notları, kutu içeriği" } }
     ]
   },
   {
@@ -612,16 +621,22 @@ export const projects: Project[] = [
       tr: "3D Baskılı 10 W Arşimet Rüzgâr Türbini"
     },
     summary: {
-      en: "A small Archimedes spiral wind turbine (about 10 W) printed in 3D: a quiet, compact generator idea for small off-grid loads such as farm sensor nodes.",
-      fa: "یک توربین بادی کوچک مارپیچ ارشمیدسی (حدود ۱۰ وات) که با چاپ سه‌بعدی ساخته شده؛ ایده‌ای کم‌صدا و فشرده برای تأمین برق مصرف‌کننده‌های کوچک مستقل از شبکه مانند ماژول‌های حسگر مزرعه.",
-      tr: "3D baskıyla üretilmiş küçük bir Arşimet spiral rüzgâr türbini (yaklaşık 10 W): tarım sensör modülleri gibi şebekeden bağımsız küçük yükler için sessiz ve kompakt bir jeneratör fikri."
+      en: "A small Archimedes spiral (screw-type) wind turbine with a rotor of about 200 mm, designed in SolidWorks and fully 3D-printed — spiral rotor, streamlined nacelle, nose cone, hub adapter and printed mounting legs. It is aimed at about 10 W for small off-grid loads such as farm sensor nodes. Two rotor variants were drawn: “Urban” for low winds and “9–10” for 9–10 m/s sites. The blade geometry is chosen from a design table per wind speed (blade spacings S1/S2, angles α and β, helical twist from 110° down to 45°, height-to-diameter ratio 0.9–1.6), and several small DC motors (408, 614, 8520 coreless and a 12×25 mm motor) were compared as the generator.",
+      fa: "یک توربین بادی کوچک مارپیچ ارشمیدسی (نوع پیچی) با روتور حدود ۲۰۰ میلی‌متر که در SolidWorks طراحی و به‌طور کامل با پرینت سه‌بعدی ساخته شده است — روتور مارپیچ، ناسل آیرودینامیک، دماغه، آداپتور هاب و پایه‌های نصب پرینتی. هدف آن حدود ۱۰ وات برای مصرف‌کننده‌های کوچک مستقل از شبکه مانند ماژول‌های حسگر مزرعه است. دو نسخه روتور کشیده شد: «Urban» برای باد کم و «9–10» برای سرعت باد ۹ تا ۱۰ متر بر ثانیه. هندسه پره از یک جدول طراحی بر حسب سرعت باد انتخاب می‌شود (فاصله‌های S1/S2، زوایای α و β، پیچش مارپیچ از ۱۱۰ تا ۴۵ درجه، نسبت ارتفاع به قطر ۰٫۹ تا ۱٫۶) و چند موتور DC کوچک (408، 614، 8520 بدون هسته و یک موتور ۱۲×۲۵ میلی‌متری) به‌عنوان ژنراتور مقایسه شدند.",
+      tr: "Yaklaşık 200 mm rotorlu, SolidWorks’te tasarlanmış ve tamamen 3D baskıyla üretilmiş küçük bir Arşimet spiral (vida tipi) rüzgâr türbini — spiral rotor, aerodinamik nasel, burun konisi, göbek adaptörü ve baskı montaj ayakları. Tarım sensör modülleri gibi şebekeden bağımsız küçük yükler için yaklaşık 10 W hedeflenir. İki rotor varyantı çizildi: düşük rüzgâr için “Urban” ve 9–10 m/s sahaları için “9–10”. Kanat geometrisi rüzgâr hızına göre bir tasarım tablosundan seçilir (S1/S2 aralıkları, α ve β açıları, 110°’den 45°’ye helis burulması, yükseklik/çap oranı 0,9–1,6) ve jeneratör olarak birkaç küçük DC motor (408, 614, 8520 çekirdeksiz ve 12×25 mm motor) karşılaştırıldı."
     },
-    tags: ["Wind Energy", "3D Printing", "Off-grid", "Renewable Energy"],
+    tags: ["Archimedes Spiral", "Wind Energy", "SolidWorks", "3D Printing", "Off-grid"],
     phases: [
       { key: "concept", progress: 100, status: "completed" },
       { key: "cad_design", progress: 100, status: "completed" },
       { key: "prototyping", progress: 70, status: "in_progress" },
       { key: "field_testing", progress: 0, status: "pending" }
+    ],
+    media: [
+      { type: "image", url: "/images/projects/archimedes-rotor-side.jpg", alt: "Archimedes spiral rotor side view", caption: { en: "“Urban” spiral rotor — side view (rendered from the printable STL)", fa: "روتور مارپیچ «Urban» — نمای جانبی (رندر از فایل STL)", tr: "“Urban” spiral rotor — yandan görünüş (STL’den render)" } },
+      { type: "image", url: "/images/projects/archimedes-rotor-front.jpg", alt: "Archimedes spiral rotor front view", caption: { en: "Rotor seen from the wind side", fa: "روتور از سمت باد", tr: "Rüzgâr tarafından rotor" } },
+      { type: "image", url: "/images/projects/archimedes-parts.jpg", alt: "Printed nacelle parts", caption: { en: "Printed parts: nacelle, hub adapter, nose cone, mounting leg", fa: "قطعات پرینتی: ناسل، آداپتور هاب، دماغه، پایه نصب", tr: "Baskı parçalar: nasel, göbek adaptörü, burun konisi, montaj ayağı" } },
+      { type: "image", url: "/images/projects/archimedes-design-table.jpg", alt: "Rotor design table by wind speed", caption: { en: "Rotor geometry chosen per wind speed (2–10 m/s)", fa: "انتخاب هندسه روتور بر حسب سرعت باد (۲ تا ۱۰ متر بر ثانیه)", tr: "Rüzgâr hızına göre rotor geometrisi (2–10 m/s)" } }
     ]
   },
   {
@@ -686,6 +701,9 @@ export const projects: Project[] = [
     bottlenecks: [
       { task: { en: "Industrial-scale MOF supply and cost", fa: "تأمین و هزینه MOF در مقیاس صنعتی", tr: "Endüstriyel ölçekte MOF tedariki ve maliyeti" }, isSolved: false },
       { task: { en: "Heat management during adsorption / desorption", fa: "مدیریت حرارت در جذب و واجذب", tr: "Adsorpsiyon / desorpsiyon sırasında ısı yönetimi" }, isSolved: false }
+    ],
+    media: [
+      { type: "image", url: "/images/projects/ang-tank-cad.jpg", alt: "ANG tank SolidWorks parts", caption: { en: "SolidWorks V1.0 — tank assembly with internal tubes, vessel shell, sensor probe and sensor cap", fa: "SolidWorks نسخه ۱٫۰ — مونتاژ مخزن با لوله‌های داخلی، بدنه مخزن، پراب سنسور و درپوش سنسور", tr: "SolidWorks V1.0 — iç borulu tank montajı, basınçlı kap gövdesi, sensör probu ve sensör kapağı" } }
     ]
   },
   {
@@ -866,6 +884,14 @@ export const projects: Project[] = [
           fa: "پروپوزال یک WBS کامل ۲۸۰ روزه داشت: مطالعات (فرآیندی، مکانیکال، ابزاردقیق، نرم‌افزاری، بازدید) ← مهندسی (Design Basis، PFD/P&ID، نقشه‌های مکانیکال، کنترلی و سیویل، مادول‌های پایپینگ) ← خرید ← ساخت (قطعات مکانیکال، الکترونیک و لوپ‌های کنترلی، قطعات تفلون‌کاری، استراکچر، پایپینگ) ← اسناد نهایی و دستورالعمل بهره‌برداری. شامل تیم ۸ نفره، لیست دقیق تجهیزات و مواد، هزینه آزمایش و سفر — در مجموع حدود ۱٫۴۹ میلیارد ریال — و گزارش بازدید از ست‌آپ‌های پژوهشگاه در تهران بود. فراتر از اروند، این ست‌آپ می‌توانست خدمات تست به پتروشیمی‌های دیگر بدهد و برای دانشگاه‌ها هم ساخته شود.",
           tr: "Öneride 280 günlük tam bir iş kırılım yapısı vardı: çalışmalar (proses, mekanik, enstrümantasyon, yazılım, saha ziyaretleri) → mühendislik (tasarım esasları, PFD/P&ID, mekanik, kontrol ve inşaat çizimleri, boru modülleri) → satın alma → imalat (mekanik parçalar, elektronik ve kontrol döngüleri, Teflon kaplı parçalar, çelik yapı, borulama) → son dokümanlar ve işletme kılavuzu. 8 kişilik ekip, ayrıntılı ekipman ve malzeme listesi, test ve seyahat maliyetleri — toplam yaklaşık 1,49 milyar riyal — ve Tahran’daki araştırma merkezinin test düzeneklerine yapılan ziyaretin raporu yer alıyordu. Arvand dışında düzenek diğer tesislere test hizmeti verebilir ve üniversiteler için yeniden üretilebilirdi."
         }
+      },
+      {
+        title: { en: "5. What the rig would offer", fa: "۵. خدمات ست‌آپ", tr: "5. Düzeneğin sunacakları" },
+        body: {
+          en: "Test proposed and replacement chemicals before buying them; check the efficiency and quality of locally synthesized materials; give a semi-industrial scale-up pilot for new chemicals; sell testing services to other petrochemical plants; and, once proven, build copies of the rig for other plants, universities and industrial research centers.",
+          fa: "تست مواد شیمیایی پیشنهادی و جایگزین پیش از خرید؛ ارزیابی راندمان و کیفیت مواد سنتزشده داخلی؛ فراهم کردن پایلوت شبه‌صنعتی برای Scale up مواد جدید؛ ارائه خدمات تست به پتروشیمی‌های دیگر؛ و پس از اثبات، ساخت نمونه‌های مشابه برای پتروشیمی‌ها، دانشگاه‌ها و مراکز تحقیقات صنعتی.",
+          tr: "Önerilen ve ikame kimyasalları satın almadan önce test etmek; yerli sentezlenen malzemelerin verim ve kalitesini değerlendirmek; yeni kimyasallar için yarı endüstriyel ölçek büyütme pilotu sağlamak; diğer petrokimya tesislerine test hizmeti satmak; ve kanıtlandıktan sonra düzeneğin kopyalarını diğer tesisler, üniversiteler ve endüstriyel araştırma merkezleri için üretmek."
+        }
       }
     ],
     media: [
@@ -881,12 +907,8 @@ export const projects: Project[] = [
         alt: "Standard module kit A–P",
         caption: { en: "The standard module kit (A–P)", fa: "کیت ماژول‌های استاندارد (A تا P)", tr: "Standart modül kiti (A–P)" }
       },
-      {
-        type: "image",
-        url: "/images/projects/lego-setup-scale-down-calc.jpg",
-        alt: "Hand scale-down calculation",
-        caption: { en: "Hand scale-down calculation for reactor 42R-12002", fa: "محاسبه دستی کوچک‌سازی راکتور 42R-12002", tr: "42R-12002 reaktörü için elle küçültme hesabı" }
-      }
+      { type: "image", url: "/images/projects/lego-setup-schedule.jpg", alt: "Project schedule", caption: { en: "Planned 280-day schedule from the proposal’s WBS", fa: "برنامه زمانی ۲۸۰ روزه بر اساس WBS پروپوزال", tr: "Öneri iş kırılım yapısına göre 280 günlük plan" } },
+      { type: "image", url: "/images/projects/lego-setup-budget.jpg", alt: "Equipment budget", caption: { en: "Equipment and materials budget from the proposal", fa: "بودجه تجهیزات و مواد در پروپوزال", tr: "Önerideki ekipman ve malzeme bütçesi" } }
     ]
   },
   {
@@ -905,46 +927,6 @@ export const projects: Project[] = [
     tags: ["Research", "Hydrology", "Climate Data", "Water Resources", "Lake Urmia"],
     phases: [
       { key: "concept", progress: 100, status: "completed" }
-    ]
-  },
-  {
-    slug: "instagram-price-bot",
-    categories: ["software"],
-    title: {
-      en: "Instagram Shop Price Bot (USDT → Toman)",
-      fa: "ربات قیمت‌گذاری فروشگاه اینستاگرام (تتر ← تومان)",
-      tr: "Instagram Mağaza Fiyat Botu (USDT → Toman)"
-    },
-    summary: {
-      en: "A small automation built for selling Technolog products on Instagram. The bot reads the live USDT-to-Toman rate from a website, recalculates product prices, and answers customers automatically when they ask for a price in DMs or with commands. It ran as a Python (FastAPI) service on a Linux VPS with systemd and SQLite.",
-      fa: "یک اتوماسیون کوچک برای فروش محصولات تکنولاگ در اینستاگرام. ربات نرخ لحظه‌ای تتر به تومان را از یک وب‌سایت می‌خواند، قیمت محصولات را دوباره محاسبه می‌کند و وقتی مشتری در دایرکت یا با دستور قیمت می‌پرسد، خودکار پاسخ می‌دهد. به‌صورت سرویس پایتون (FastAPI) روی VPS لینوکس با systemd و SQLite اجرا می‌شد.",
-      tr: "Technolog ürünlerini Instagram’da satmak için geliştirilmiş küçük bir otomasyon. Bot, canlı USDT-Toman kurunu bir web sitesinden okur, ürün fiyatlarını yeniden hesaplar ve müşteriler DM’de ya da komutla fiyat sorduğunda otomatik yanıt verir. Linux VPS üzerinde systemd ve SQLite ile Python (FastAPI) servisi olarak çalıştı."
-    },
-    tags: ["Python", "FastAPI", "Instagram", "SQLite", "systemd"],
-    phases: [
-      { key: "concept", progress: 100, status: "completed" },
-      { key: "firmware", progress: 100, status: "completed" },
-      { key: "field_testing", progress: 100, status: "completed" }
-    ]
-  },
-  {
-    slug: "smart-pet-fountain",
-    categories: ["3d-printing", "pet_supplies", "pump_compressor"],
-    title: {
-      en: "Pet Water Fountain (200 mm)",
-      fa: "آبخوری چرخشی حیوانات خانگی (۲۰۰ میلی‌متر)",
-      tr: "Evcil Hayvan Su Çeşmesi (200 mm)"
-    },
-    summary: {
-      en: "A 200 mm round pet water fountain designed for 3D printing, with a built-in filter, a quiet pump mount and an optimized water flow path. The full design is ready in SolidWorks.",
-      fa: "آبخوری دایره‌ای ۲۰۰ میلی‌متری برای حیوانات خانگی، طراحی‌شده برای چاپ سه‌بعدی، با فیلتر داخلی، محل نصب پمپ کم‌صدا و مسیر جریان بهینه. طراحی کامل در SolidWorks آماده است.",
-      tr: "3D baskı için tasarlanmış, dahili filtreli, sessiz pompa yuvalı ve optimize su akış yollu 200 mm yuvarlak evcil hayvan su çeşmesi. Tam tasarım SolidWorks’te hazır."
-    },
-    tags: ["SolidWorks", "3D Printing", "Product Design"],
-    phases: [
-      { key: "concept", progress: 100, status: "completed" },
-      { key: "cad_design", progress: 100, status: "completed" },
-      { key: "prototyping", progress: 0, status: "pending" }
     ]
   },
   {
