@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { projects, PROJECT_CATEGORIES } from '@/data/projects';
 import Image from 'next/image';
 import { ArrowLeft, ArrowRight, Tag, Layers, Cpu, Activity } from 'lucide-react';
-import { PHASE_CONFIG } from '@/components/ProjectProgressBar';
+import { PHASE_CONFIG } from '@/components/phase-config';
 import { BottlenecksSection } from '../BottlenecksSection'; // مسیر اصلاح شده
 
 export async function generateStaticParams() {
