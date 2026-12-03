@@ -155,6 +155,7 @@ const T = {
   municipal: { en: 'Municipal / network', tr: 'Şebeke suyu', fa: 'آب شهری / شبکه' },
   river: { en: 'River / canal', tr: 'Dere / kanal', fa: 'رودخانه / کانال' },
   rain: { en: 'Rainwater harvesting', tr: 'Yağmur suyu hasadı', fa: 'جمع‌آوری آب باران' },
+  greenhouseTitle: { en: 'Greenhouse', tr: 'Sera', fa: 'گلخانه' },
   greenhouse: { en: 'Grow in a greenhouse', tr: 'Serada yetiştir', fa: 'کشت در گلخانه' },
   annualRain: { en: 'Annual rain at your land (mm)', tr: 'Arazinizdeki yıllık yağış (mm)', fa: 'بارش سالانه در زمین شما (میلی‌متر)' },
   crop: { en: 'Crop', tr: 'Ürün', fa: 'محصول' },
@@ -542,12 +543,15 @@ export default function FarmPlanSteps({
               </label>
             ))}
           </fieldset>
-          <div className={`${card} space-y-3`}>
-            <label className="flex cursor-pointer items-center gap-2 text-sm text-gray-200">
-              <input type="checkbox" checked={plan.greenhouse} onChange={(e) => update('greenhouse', e.target.checked)} className="accent-[#6DD100]" /> {t('greenhouse')}
-            </label>
-            <NumberField label={t('annualRain')} value={plan.annualRainMm} onChange={(n) => update('annualRainMm', n)} step={10} />
-          </div>
+          <fieldset className={card}>
+            <legend className="mb-2 text-xs font-medium text-gray-300">{t('greenhouseTitle')}</legend>
+            <div className="space-y-3">
+              <label className="flex cursor-pointer items-center gap-2 text-sm text-gray-200">
+                <input type="checkbox" checked={plan.greenhouse} onChange={(e) => update('greenhouse', e.target.checked)} className="accent-[#6DD100]" /> {t('greenhouse')}
+              </label>
+              <NumberField label={t('annualRain')} value={plan.annualRainMm} onChange={(n) => update('annualRainMm', n)} step={10} />
+            </div>
+          </fieldset>
         </div>
         <div className="mt-4 overflow-x-auto">
           {noCrops || (
