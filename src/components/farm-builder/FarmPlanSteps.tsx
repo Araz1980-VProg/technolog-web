@@ -533,20 +533,7 @@ export default function FarmPlanSteps({
     return (
       <section>
         {header(<Droplets className="h-5 w-5 text-farmLime" />, t('s3Title'))}
-        <div className="grid gap-4 md:grid-cols-3">
-          <fieldset className={card}>
-            <legend className="mb-2 text-xs font-medium text-gray-300">{t('defaultSystem')}</legend>
-            {systems.map((s) => (
-              <label key={s} className="flex cursor-pointer items-center gap-2 py-1 text-sm text-gray-200">
-                <input type="radio" name="system" checked={plan.system === s} onChange={() => update('system', s)} className="accent-[#6DD100]" /> {t(s)}
-              </label>
-            ))}
-            {calc.cropRows.length > 0 && (
-              <button type="button" onClick={() => setPlan((p) => ({ ...p, cropSystem: {} }))} className="mt-2 rounded-md border border-[#1B6C1E]/50 px-3 py-1 text-xs text-gray-300 hover:bg-white/5">
-                {t('applyAll')}
-              </button>
-            )}
-          </fieldset>
+        <div className="grid gap-4 md:grid-cols-2">
           <fieldset className={card}>
             <legend className="mb-2 text-xs font-medium text-gray-300">{t('source')}</legend>
             {sources.map((s) => (
