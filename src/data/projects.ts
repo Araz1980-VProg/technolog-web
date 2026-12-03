@@ -549,7 +549,7 @@ export const projects: Project[] = [
     media: [
       {
         type: "image",
-        url: "/images/projects/windcrop-monitoring-app.jpg",
+        url: "/images/projects/windcrop-monitoring-phone.jpg",
         alt: "Windcrop online monitoring app screen",
         caption: { en: "App screen design — ambient, turbine and energy data", fa: "طراحی صفحه اپلیکیشن — داده‌های محیط، توربین و انرژی", tr: "Uygulama ekran tasarımı — ortam, türbin ve enerji verileri" }
       }
@@ -593,9 +593,9 @@ export const projects: Project[] = [
       tr: "Technolog Minimal Okuma Lambası"
     },
     summary: {
-      en: "A slim desk reading lamp designed and made by Technolog, from CAD to packaging. The tall conical body and tilted head are designed in SolidWorks as stacked sections so they print well on a desktop 3D printer, in precision-printed ABS (white or black), with a separate base. Inside: a constant-current LED driver, 6000–6500 K light, max 5 W, powered over USB-C (5 V / 2 A). Each lamp ships in a kraft box with a spec and safety label, a 5 V adapter, a USB-C cable and a user guide. Units are produced and boxed, ready for sale.",
-      fa: "یک چراغ مطالعه رومیزی باریک که تکنولاگ از طراحی CAD تا بسته‌بندی آن را ساخته است. بدنه مخروطی بلند و سر مایل در SolidWorks به صورت بخش‌های روی هم طراحی شده تا روی پرینتر سه‌بعدی رومیزی به خوبی چاپ شوند، از ABS با پرینت دقیق (سفید یا مشکی) با پایه جداگانه. داخل آن درایور LED جریان ثابت، نور ۶۰۰۰ تا ۶۵۰۰ کلوین، حداکثر ۵ وات و تغذیه از USB-C (۵ ولت / ۲ آمپر) است. هر چراغ در جعبه کرافت با برچسب مشخصات و ایمنی، آداپتور ۵ ولت، کابل USB-C و دفترچه راهنما عرضه می‌شود. نمونه‌ها تولید و بسته‌بندی شده و آماده فروش هستند.",
-      tr: "Technolog’un CAD’den ambalaja kadar tasarlayıp ürettiği ince bir masa okuma lambası. Uzun konik gövde ve eğik başlık, masaüstü 3D yazıcıda iyi basılsın diye SolidWorks’te üst üste bölümler hâlinde tasarlandı; hassas baskılı ABS (beyaz veya siyah), ayrı taban. İçinde sabit akımlı LED sürücü, 6000–6500 K ışık, en fazla 5 W, USB-C (5 V / 2 A) besleme. Her lamba teknik ve güvenlik etiketi olan kraft kutuda, 5 V adaptör, USB-C kablo ve kullanım kılavuzuyla gelir. Üniteler üretildi ve kutulandı; satışa hazır."
+      en: "A slim desk reading lamp designed and made by Technolog, from CAD to packaging. The tall conical body and tilted head are designed in SolidWorks as stacked sections so they print well on a desktop 3D printer, in precision-printed ABS (white or black), with a separate base. Inside: a constant-current LED driver, 6000–6500 K light, a rotary (volume-type) switch, max 5 W, powered over USB-C (5 V / 2 A). Each lamp ships in a kraft box with a spec and safety label, a 5 V adapter, a USB-C cable and a user guide. Units are produced and boxed, ready for sale.",
+      fa: "یک چراغ مطالعه رومیزی باریک که تکنولاگ از طراحی CAD تا بسته‌بندی آن را ساخته است. بدنه مخروطی بلند و سر مایل در SolidWorks به صورت بخش‌های روی هم طراحی شده تا روی پرینتر سه‌بعدی رومیزی به خوبی چاپ شوند، از ABS با پرینت دقیق (سفید یا مشکی) با پایه جداگانه. داخل آن درایور LED جریان ثابت، نور ۶۰۰۰ تا ۶۵۰۰ کلوین، ولوم سوئیچ، حداکثر ۵ وات و تغذیه از USB-C (۵ ولت / ۲ آمپر) است. هر چراغ در جعبه کرافت با برچسب مشخصات و ایمنی، آداپتور ۵ ولت، کابل USB-C و دفترچه راهنما عرضه می‌شود. نمونه‌ها تولید و بسته‌بندی شده و آماده فروش هستند.",
+      tr: "Technolog’un CAD’den ambalaja kadar tasarlayıp ürettiği ince bir masa okuma lambası. Uzun konik gövde ve eğik başlık, masaüstü 3D yazıcıda iyi basılsın diye SolidWorks’te üst üste bölümler hâlinde tasarlandı; hassas baskılı ABS (beyaz veya siyah), ayrı taban. İçinde sabit akımlı LED sürücü, 6000–6500 K ışık, döner (potansiyometre tipi) anahtar, en fazla 5 W, USB-C (5 V / 2 A) besleme. Her lamba teknik ve güvenlik etiketi olan kraft kutuda, 5 V adaptör, USB-C kablo ve kullanım kılavuzuyla gelir. Üniteler üretildi ve kutulandı; satışa hazır."
     },
     tags: ["Product Design", "SolidWorks", "3D Printing (ABS)", "LED Driver", "USB-C", "Packaging"],
     phases: [
@@ -609,7 +609,8 @@ export const projects: Project[] = [
       { type: "image", url: "/images/projects/lamp-cad-section.jpg", alt: "Lamp CAD with printed sections", caption: { en: "SolidWorks model — body split into printable sections", fa: "مدل SolidWorks — بدنه تقسیم‌شده به بخش‌های قابل پرینت", tr: "SolidWorks modeli — basılabilir bölümlere ayrılmış gövde" } },
       { type: "image", url: "/images/projects/lamp-box-front.jpg", alt: "Kraft box with Technolog logo", caption: { en: "Kraft gift box with the Technolog logo", fa: "جعبه کرافت با لوگوی تکنولاگ", tr: "Technolog logolu kraft kutu" } },
       { type: "image", url: "/images/projects/lamp-box-side.jpg", alt: "Lamp box lying down", caption: { en: "Packaging, ready for sale", fa: "بسته‌بندی آماده فروش", tr: "Satışa hazır ambalaj" } },
-      { type: "image", url: "/images/projects/lamp-box-label.jpg", alt: "Box spec and safety label", caption: { en: "Back label: specs, safety notes, package contents", fa: "برچسب پشت جعبه: مشخصات، نکات ایمنی، محتویات", tr: "Arka etiket: teknik özellikler, güvenlik notları, kutu içeriği" } }
+      { type: "image", url: "/images/projects/lamp-box-label.jpg", alt: "Box spec and safety label", caption: { en: "Back label: specs, safety notes, package contents", fa: "برچسب پشت جعبه: مشخصات، نکات ایمنی، محتویات", tr: "Arka etiket: teknik özellikler, güvenlik notları, kutu içeriği" } },
+      { type: "image", url: "/images/projects/lamp-spec-label.jpg", alt: "Technolog Minimal spec label", caption: { en: "Spec and safety label (USB-C 5 V/2 A, constant-current driver, 6000–6500 K, printed ABS, rotary switch, max 5 W)", fa: "برچسب مشخصات و ایمنی (USB-C ۵ ولت/۲ آمپر، درایور جریان ثابت، ۶۰۰۰ تا ۶۵۰۰ کلوین، ABS پرینتی، ولوم سوئیچ، حداکثر ۵ وات)", tr: "Teknik ve güvenlik etiketi (USB-C 5 V/2 A, sabit akım sürücü, 6000–6500 K, baskı ABS, döner anahtar, en fazla 5 W)" } }
     ]
   },
   {
@@ -723,6 +724,9 @@ export const projects: Project[] = [
     phases: [
       { key: "concept", progress: 100, status: "completed" },
       { key: "industrial_scale", progress: 100, status: "completed" }
+    ],
+    media: [
+      { type: "image", url: "/images/projects/edc-o2-control-schematic.jpg", alt: "Feed-forward plus feedback O2 control schematic", caption: { en: "Control scheme: feed flows set the base O₂ (feed-forward), the vent O₂ analyzer PID trims it (feedback)", fa: "طرح کنترل: دبی خوراک‌ها مقدار پایه O₂ را تعیین می‌کند (Feed-Forward) و PID آنالایزر O₂ ونت آن را اصلاح می‌کند (Feedback)", tr: "Kontrol şeması: besleme debileri temel O₂’yi belirler (ileri besleme), vent O₂ analizörü PID’i düzeltir (geri besleme)" } }
     ]
   },
   {
@@ -892,6 +896,14 @@ export const projects: Project[] = [
           fa: "تست مواد شیمیایی پیشنهادی و جایگزین پیش از خرید؛ ارزیابی راندمان و کیفیت مواد سنتزشده داخلی؛ فراهم کردن پایلوت شبه‌صنعتی برای Scale up مواد جدید؛ ارائه خدمات تست به پتروشیمی‌های دیگر؛ و پس از اثبات، ساخت نمونه‌های مشابه برای پتروشیمی‌ها، دانشگاه‌ها و مراکز تحقیقات صنعتی.",
           tr: "Önerilen ve ikame kimyasalları satın almadan önce test etmek; yerli sentezlenen malzemelerin verim ve kalitesini değerlendirmek; yeni kimyasallar için yarı endüstriyel ölçek büyütme pilotu sağlamak; diğer petrokimya tesislerine test hizmeti satmak; ve kanıtlandıktan sonra düzeneğin kopyalarını diğer tesisler, üniversiteler ve endüstriyel araştırma merkezleri için üretmek."
         }
+      },
+      {
+        title: { en: "6. The module kit (A–P)", fa: "۶. کیت ماژول‌ها (A تا P)", tr: "6. Modül kiti (A–P)" },
+        body: {
+          en: "A – top head with vent and nozzle · B / C – short and tall shells with heating (red) and cooling (blue) jackets · D / E – short and tall jacketed shells with an internal feed inlet · F / G – short and tall shells with side heaters and optional jacket connections · H – top head with a mixer seat · I – bottom head with an inlet distributor · J – agitator (motor, shaft and impeller) on a top head · K – bottom head with a spray/sparger ring and drain valve · L – coil section with internal cooling coil and a solids return leg (for the fluidized bed) · M – bottom head with a double gas distributor and drain valve · N – packing / mesh bed section · O – tray with downcomer · P – catalyst bed cartridge. Bolting these together in different orders gives the seven units shown above.",
+          fa: "A – کلگی بالا با ونت و نازل · B / C – بدنه کوتاه و بلند با ژاکت گرمایش (قرمز) و سرمایش (آبی) · D / E – بدنه ژاکت‌دار کوتاه و بلند با ورودی خوراک داخلی · F / G – بدنه کوتاه و بلند با گرمکن جانبی و اتصالات اختیاری ژاکت · H – کلگی بالا با محل نصب همزن · I – کلگی پایین با توزیع‌کننده ورودی · J – همزن (موتور، شفت و پروانه) روی کلگی بالا · K – کلگی پایین با رینگ اسپری/اسپارجر و شیر تخلیه · L – بخش کویل با کویل خنک‌کن داخلی و لوله برگشت جامدات (برای بستر سیال) · M – کلگی پایین با توزیع‌کننده دوبل گاز و شیر تخلیه · N – بخش پکینگ / بستر مش · O – سینی با داون‌کامر · P – کارتریج بستر کاتالیست. با پیچ کردن این‌ها به ترتیب‌های مختلف، هفت واحد بالا ساخته می‌شود.",
+          tr: "A – vent ve nozullu üst kapak · B / C – ısıtma (kırmızı) ve soğutma (mavi) ceketli kısa ve uzun gövdeler · D / E – iç besleme girişli kısa ve uzun ceketli gövdeler · F / G – yan ısıtıcılı ve isteğe bağlı ceket bağlantılı kısa ve uzun gövdeler · H – karıştırıcı yuvalı üst kapak · I – giriş dağıtıcılı alt kapak · J – üst kapak üzerinde karıştırıcı (motor, mil ve pervane) · K – püskürtme/sparger halkalı ve boşaltma vanalı alt kapak · L – iç soğutma serpantinli ve katı dönüş borulu serpantin bölümü (akışkan yatak için) · M – çift gaz dağıtıcılı ve boşaltma vanalı alt kapak · N – dolgu / tel örgü yatak bölümü · O – iniş borulu tepsi · P – katalizör yatağı kartuşu. Bunlar farklı sıralarla cıvatalanarak yukarıdaki yedi ünite elde edilir."
+        }
       }
     ],
     media: [
@@ -905,7 +917,7 @@ export const projects: Project[] = [
         type: "image",
         url: "/images/projects/lego-setup-modules.jpg",
         alt: "Standard module kit A–P",
-        caption: { en: "The standard module kit (A–P)", fa: "کیت ماژول‌های استاندارد (A تا P)", tr: "Standart modül kiti (A–P)" }
+        caption: { en: "The standard module kit (A–P) — see step 6 for each part", fa: "کیت ماژول‌های استاندارد (A تا P)", tr: "Standart modül kiti (A–P)" }
       },
       { type: "image", url: "/images/projects/lego-setup-schedule.jpg", alt: "Project schedule", caption: { en: "Planned 280-day schedule from the proposal’s WBS", fa: "برنامه زمانی ۲۸۰ روزه بر اساس WBS پروپوزال", tr: "Öneri iş kırılım yapısına göre 280 günlük plan" } },
       { type: "image", url: "/images/projects/lego-setup-budget.jpg", alt: "Equipment budget", caption: { en: "Equipment and materials budget from the proposal", fa: "بودجه تجهیزات و مواد در پروپوزال", tr: "Önerideki ekipman ve malzeme bütçesi" } }
