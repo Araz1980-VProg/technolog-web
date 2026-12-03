@@ -51,6 +51,8 @@ export interface FarmPlan {
   workerHoursPerMonth?: number;
   /** ₺ per decare per year for seeds / fertilizer / plant protection, per crop id. */
   cropCosts?: Record<string, InputCosts>;
+  /** Irrigation method per crop id. Missing → plan.system (the default). */
+  cropSystem?: Record<string, IrrigationSystem>;
 }
 
 const PLAN_STORAGE_KEY = 'technolog-farm-builder-plan-v1';
@@ -114,14 +116,14 @@ interface EquipmentDef {
   id: string;
   name: L;
   unitCostTl: number;
-  quantity: (ctx: { areaDa: number; areaM2: number; plan: FarmPlan }) => number; // 0 → not suggested
+  quantity: (ctx: { areaDa: number; areaM2: number; plan: FarmPlan; irrigatedDa: number }) => number; // 0 → not suggested
 }
 
 const EQUIPMENT: EquipmentDef[] = [
   { id: 'handTools', name: { en: 'Hand tools set', tr: 'El aletleri seti', fa: 'مجموعه ابزار دستی' }, unitCostTl: 8000, quantity: () => 1 },
-  { id: 'irrigationKit', name: { en: 'Irrigation pipes & emitters (per decare)', tr: 'Sulama boru ve damlatıcıları (dekar başına)', fa: 'لوله و قطره‌چکان آبیاری (هر دکار)' }, unitCostTl: 0, quantity: ({ areaDa, plan }) => (plan.system === 'rainfed' ? 0 : Math.max(1, Math.ceil(areaDa))) },
-  { id: 'pump', name: { en: 'Water pump', tr: 'Su pompası', fa: 'پمپ آب' }, unitCostTl: 15000, quantity: ({ plan }) => (plan.system === 'rainfed' || plan.source === 'municipal' ? 0 : 1) },
-  { id: 'tank', name: { en: 'Water tank (5 t)', tr: 'Su deposu (5 ton)', fa: 'مخزن آب (۵ تن)' }, unitCostTl: 12000, quantity: ({ plan }) => (plan.system === 'rainfed' ? 0 : 1) },
+  { id: 'irrigationKit', name: { en: 'Irrigation pipes & emitters (per decare)', tr: 'Sulama boru ve damlatıcıları (dekar başına)', fa: 'لوله و قطره‌چکان آبیاری (هر دکار)' }, unitCostTl: 0, quantity: ({ irrigatedDa }) => (irrigatedDa <= 0 ? 0 : Math.max(1, Math.ceil(irrigatedDa))) },
+  { id: 'pump', name: { en: 'Water pump', tr: 'Su pompası', fa: 'پمپ آب' }, unitCostTl: 15000, quantity: ({ plan, irrigatedDa }) => (irrigatedDa <= 0 || plan.source === 'municipal' ? 0 : 1) },
+  { id: 'tank', name: { en: 'Water tank (5 t)', tr: 'Su deposu (5 ton)', fa: 'مخزن آب (۵ تن)' }, unitCostTl: 12000, quantity: ({ irrigatedDa }) => (irrigatedDa <= 0 ? 0 : 1) },
   { id: 'greenhouse', name: { en: 'Greenhouse structure (per m²)', tr: 'Sera yapısı (m² başına)', fa: 'سازه گلخانه (هر متر مربع)' }, unitCostTl: 600, quantity: ({ areaM2, plan }) => (plan.greenhouse ? Math.round(areaM2) : 0) },
   { id: 'sensorNodes', name: { en: 'Technolog sensor & control nodes', tr: 'Technolog sensör ve kontrol modülleri', fa: 'ماژول‌های حسگر و کنترل تکنولاگ' }, unitCostTl: 4000, quantity: ({ areaM2 }) => Math.max(1, Math.ceil(areaM2 / 1000)) },
   { id: 'tiller', name: { en: 'Walk-behind tiller', tr: 'Çapa makinesi', fa: 'تیلر دستی' }, unitCostTl: 35000, quantity: ({ areaDa }) => (areaDa >= 1 && areaDa <= 20 ? 1 : 0) },
@@ -140,6 +142,10 @@ const T = {
   // step 3
   s3Title: { en: 'Irrigation System', tr: 'Sulama Sistemi', fa: 'سیستم آبیاری' },
   system: { en: 'Irrigation method', tr: 'Sulama yöntemi', fa: 'روش آبیاری' },
+  defaultSystem: { en: 'Default method (new crops)', tr: 'Varsayılan yöntem (yeni ürünler)', fa: 'روش پیش‌فرض (محصولات جدید)' },
+  applyAll: { en: 'Apply to all crops', tr: 'Tüm ürünlere uygula', fa: 'اعمال برای همه محصولات' },
+  effCol: { en: 'Efficiency', tr: 'Verim', fa: 'راندمان' },
+  perCropNote: { en: 'Each crop can use its own method — pick it in the table. Water need is reduced by ~60% of rain (none in a greenhouse) and divided by the method’s efficiency.', tr: 'Her ürün kendi yöntemini kullanabilir — tablodan seçin. Su ihtiyacından yağışın ~%60’ı düşülür (serada düşülmez) ve yöntemin verimine bölünür.', fa: 'هر محصول می‌تواند روش آبیاری خودش را داشته باشد — در جدول انتخاب کنید. حدود ۶۰٪ بارش از نیاز کم می‌شود (در گلخانه نه) و بر راندمان روش تقسیم می‌شود.' },
   drip: { en: 'Drip', tr: 'Damla', fa: 'قطره‌ای' },
   sprinkler: { en: 'Sprinkler', tr: 'Yağmurlama', fa: 'بارانی' },
   surface: { en: 'Surface / furrow', tr: 'Salma / karık', fa: 'سطحی / جوی‌پشته' },
@@ -358,13 +364,14 @@ function useCalc(areaM2Raw: number | null, crops: FarmCropRow[], plan: FarmPlan)
     const farmM2 = (areaM2 * (100 - land.nonFarm)) / 100;
     // Normalize crop % to the farmable part so totals stay consistent even if the user's sum ≠ 100.
     const shareOf = (id: string) => (land.cropSum > 0 ? (farmM2 * land.pct[id]) / land.cropSum : farmM2 / Math.max(crops.length, 1));
-    const eff = EFFICIENCY[plan.system];
 
     const cropRows = crops.map((crop) => {
       const shareM2 = shareOf(crop.id);
       const group = cropGroup(crop);
       const needMm = cropWaterMm(crop);
-      const deficitMm = plan.system === 'rainfed' ? 0 : Math.max(0, needMm - plan.annualRainMm * (plan.greenhouse ? 0 : 0.6));
+      const system: IrrigationSystem = plan.cropSystem?.[crop.id] ?? plan.system;
+      const eff = EFFICIENCY[system];
+      const deficitMm = system === 'rainfed' ? 0 : Math.max(0, needMm - plan.annualRainMm * (plan.greenhouse ? 0 : 0.6));
       const waterM3 = ((deficitMm / 1000) * shareM2) / eff;
       const cp = plan.crops[crop.id] ?? {
         pricePerKgTl: 0,
@@ -378,6 +385,8 @@ function useCalc(areaM2Raw: number | null, crops: FarmCropRow[], plan: FarmPlan)
         crop,
         group,
         shareM2,
+        system,
+        eff,
         needMm,
         waterM3,
         hPerDa,
@@ -397,10 +406,15 @@ function useCalc(areaM2Raw: number | null, crops: FarmCropRow[], plan: FarmPlan)
     const totalWaterM3 = cropRows.reduce((s, r) => s + r.waterM3, 0);
     const peakFlowM3h = totalWaterM3 > 0 ? (totalWaterM3 / 150) * 1.5 / 8 : 0;
 
-    const ctx = { areaDa, areaM2, plan };
+    const irrigatedRows = cropRows.filter((r) => r.system !== 'rainfed');
+    const irrigatedDa = irrigatedRows.reduce((sum, r) => sum + r.shareM2 / 1000, 0);
+    const kitCostPerDa = irrigatedDa > 0
+      ? Math.round(irrigatedRows.reduce((sum, r) => sum + IRRIGATION_COST_PER_DECARE[r.system] * (r.shareM2 / 1000), 0) / irrigatedDa)
+      : 0;
+    const ctx = { areaDa, areaM2, plan, irrigatedDa };
     const equipment = EQUIPMENT.map((def) => {
       const suggestedQty = def.quantity(ctx);
-      const defaultUnit = def.id === 'irrigationKit' ? IRRIGATION_COST_PER_DECARE[plan.system] : def.unitCostTl;
+      const defaultUnit = def.id === 'irrigationKit' ? kitCostPerDa : def.unitCostTl;
       const saved = plan.equipment[def.id];
       const item: EquipmentItem = saved ?? { id: def.id, selected: suggestedQty > 0, quantity: Math.max(suggestedQty, 1), unitCostTl: defaultUnit };
       return { def, item, total: item.selected ? item.quantity * item.unitCostTl : 0 };
@@ -434,7 +448,7 @@ function useCalc(areaM2Raw: number | null, crops: FarmCropRow[], plan: FarmPlan)
 
     return {
       areaKnown: !!(areaM2Raw && areaM2Raw > 0),
-      areaM2, areaDa, farmM2, nonFarmPct: land.nonFarm, eff, cropRows, totalWaterM3, peakFlowM3h,
+      areaM2, areaDa, farmM2, nonFarmPct: land.nonFarm, cropRows, totalWaterM3, peakFlowM3h,
       equipment, equipmentTotal, laborH, ownerH, hiredH, needM, ownerM, hiredM, workersM, peakWorkers, fte, workerHM,
       inputsTl, waterTl, laborTl, yearlyCost, revenue, result,
     };
@@ -521,12 +535,17 @@ export default function FarmPlanSteps({
         {header(<Droplets className="h-5 w-5 text-farmLime" />, t('s3Title'))}
         <div className="grid gap-4 md:grid-cols-3">
           <fieldset className={card}>
-            <legend className="mb-2 text-xs font-medium text-gray-300">{t('system')}</legend>
+            <legend className="mb-2 text-xs font-medium text-gray-300">{t('defaultSystem')}</legend>
             {systems.map((s) => (
               <label key={s} className="flex cursor-pointer items-center gap-2 py-1 text-sm text-gray-200">
                 <input type="radio" name="system" checked={plan.system === s} onChange={() => update('system', s)} className="accent-[#6DD100]" /> {t(s)}
               </label>
             ))}
+            {calc.cropRows.length > 0 && (
+              <button type="button" onClick={() => setPlan((p) => ({ ...p, cropSystem: {} }))} className="mt-2 rounded-md border border-[#1B6C1E]/50 px-3 py-1 text-xs text-gray-300 hover:bg-white/5">
+                {t('applyAll')}
+              </button>
+            )}
           </fieldset>
           <fieldset className={card}>
             <legend className="mb-2 text-xs font-medium text-gray-300">{t('source')}</legend>
@@ -550,6 +569,8 @@ export default function FarmPlanSteps({
                 <tr className="border-b border-[#1B6C1E]/30">
                   <th className="py-2 text-start">{t('crop')}</th>
                   <th className="py-2 text-end">{t('share')}</th>
+                  <th className="px-2 py-2 text-start">{t('system')}</th>
+                  <th className="py-2 text-end">{t('effCol')}</th>
                   <th className="py-2 text-end">{t('cropWater')}</th>
                   <th className="py-2 text-end">{t('irrigationWater')}</th>
                 </tr>
@@ -559,6 +580,17 @@ export default function FarmPlanSteps({
                   <tr key={r.crop.id} className="border-b border-[#1B6C1E]/15 text-gray-200">
                     <td className="py-2">{r.crop.turkishName}</td>
                     <td className="py-2 text-end font-mono"><span dir="ltr">{nf1.format(r.shareM2 / 1000)} {t('decare')}</span></td>
+                    <td className="px-2 py-2">
+                      <select
+                        value={r.system}
+                        onChange={(e) => setPlan((p) => ({ ...p, cropSystem: { ...(p.cropSystem ?? {}), [r.crop.id]: e.target.value as IrrigationSystem } }))}
+                        aria-label={`${r.crop.turkishName} — ${t('system')}`}
+                        className="rounded-md border border-[#1B6C1E]/50 bg-[#0D150F] px-2 py-1 text-xs text-white focus:border-farmLime focus:outline-none"
+                      >
+                        {systems.map((s) => <option key={s} value={s}>{t(s)}</option>)}
+                      </select>
+                    </td>
+                    <td className="py-2 text-end font-mono"><span dir="ltr">{r.system === 'rainfed' ? '—' : `${Math.round(r.eff * 100)}%`}</span></td>
                     <td className="py-2 text-end font-mono"><span dir="ltr">{nf.format(r.needMm)}</span></td>
                     <td className="py-2 text-end font-mono"><span dir="ltr">{nf.format(r.waterM3)}</span></td>
                   </tr>
@@ -571,7 +603,7 @@ export default function FarmPlanSteps({
           <Stat label={t('totalWater')} value={`${nf.format(calc.totalWaterM3)} m³`} accent />
           <Stat label={t('peakFlow')} value={`${nf1.format(calc.peakFlowM3h)} m³/h`} />
         </div>
-        {plan.system !== 'rainfed' && <p className="mt-2 text-xs text-gray-500">{t('efficiencyNote', { eff: Math.round(calc.eff * 100) })}</p>}
+        <p className="mt-2 text-xs text-gray-500">{t('perCropNote')}</p>
       </section>
     );
   }
@@ -870,7 +902,9 @@ export default function FarmPlanSteps({
   }
 
   // ----- Step 8: Final Review -----
-  const sysLabel = t(plan.system);
+  const sysLabel = calc.cropRows.length
+    ? Array.from(new Set(calc.cropRows.map((r) => r.system))).map((x) => t(x)).join(' / ')
+    : t(plan.system);
   return (
     <section className="print:text-black">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
