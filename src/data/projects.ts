@@ -106,6 +106,7 @@ export interface Project {
   bottlenecks?: Bottleneck[];
   resources?: Resource[];
   media?: MediaContent[];
+  thumbnail?: string; // small card image on the projects list
   feasibility?: Feasibility; // بخش جدید
   /** Longer step-by-step write-up shown on the project page. */
   details?: { title: LocalizedText; body: LocalizedText }[];
@@ -114,6 +115,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "technolog-smart-farm-nodes",
+    thumbnail: "/images/projects/thumbs/technolog-smart-farm-nodes.jpg",
     categories: ["agritech", "microcontroller", "mechatronics", "ai"],
     title: {
       en: "Technolog Smart Farm Nodes",
@@ -145,6 +147,7 @@ export const projects: Project[] = [
   },
   {
     slug: "enercrop-mini-proportional-valve",
+    thumbnail: "/images/projects/thumbs/enercrop-mini-proportional-valve.jpg",
     categories: ["flow_control", "mechatronics", "microcontroller"],
     title: {
       en: "Enercrop Mini Proportional Valve (V13901NC)",
@@ -200,6 +203,7 @@ export const projects: Project[] = [
   },
   {
     slug: "enercrop-mass-flow-controller",
+    thumbnail: "/images/projects/thumbs/enercrop-mass-flow-controller.jpg",
     categories: ["flow_control", "microcontroller", "mechatronics"],
     title: {
       en: "Mass Flow Controller (MFC) Prototype",
@@ -273,6 +277,7 @@ export const projects: Project[] = [
   },
   {
     slug: "enercrop-pressure-controller",
+    thumbnail: "/images/projects/thumbs/enercrop-pressure-controller.jpg",
     categories: ["flow_control", "microcontroller"],
     title: {
       en: "Electronic Pressure Controller Prototype",
@@ -339,6 +344,7 @@ export const projects: Project[] = [
   },
   {
     slug: "industrial-pressure-transmitter",
+    thumbnail: "/images/projects/thumbs/industrial-pressure-transmitter.jpg",
     categories: ["mechatronics", "flow_control"],
     title: {
       en: "Industrial Pressure Transmitter — Mechanical Design",
@@ -368,6 +374,7 @@ export const projects: Project[] = [
   },
   {
     slug: "windcrop-urban-wind-turbine",
+    thumbnail: "/images/projects/thumbs/windcrop-urban-wind-turbine.jpg",
     categories: ["wind_turbine", "energy_generation", "mechatronics"],
     title: {
       en: "Windcrop 2–5 kW Urban Wind Turbine (HAWT)",
@@ -531,6 +538,7 @@ export const projects: Project[] = [
   },
   {
     slug: "windcrop-remote-monitoring",
+    thumbnail: "/images/projects/thumbs/windcrop-remote-monitoring.jpg",
     categories: ["wind_turbine", "microcontroller", "software"],
     title: {
       en: "Windcrop Remote Monitoring System & Android App",
@@ -560,6 +568,7 @@ export const projects: Project[] = [
   },
   {
     slug: "axial-flux-generator-design-app",
+    thumbnail: "/images/projects/thumbs/axial-flux-generator-design-app.jpg",
     categories: ["energy_generation", "software", "ai"],
     title: {
       en: "Axial-Flux PM Generator Design & Optimization App (MATLAB)",
@@ -589,6 +598,7 @@ export const projects: Project[] = [
   },
   {
     slug: "technolog-minimal-lamp",
+    thumbnail: "/images/projects/thumbs/technolog-minimal-lamp.jpg",
     categories: ["lighting", "home_appliances", "3d-printing"],
     title: {
       en: "Technolog Minimal Reading Lamp",
@@ -618,6 +628,7 @@ export const projects: Project[] = [
   },
   {
     slug: "archimedes-wind-turbine-10w",
+    thumbnail: "/images/projects/thumbs/archimedes-wind-turbine-10w.jpg",
     categories: ["wind_turbine", "energy_generation", "3d-printing"],
     title: {
       en: "3D-Printed 10 W Archimedes Wind Turbine",
@@ -647,6 +658,7 @@ export const projects: Project[] = [
   },
   {
     slug: "mini-stirling-engine",
+    thumbnail: "/images/projects/thumbs/mini-stirling-engine.jpg",
     categories: ["energy_generation", "mechatronics"],
     title: {
       en: "Mini Stirling Engine — Built Prototype",
@@ -687,6 +699,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ang-gas-storage-mof",
+    thumbnail: "/images/projects/thumbs/ang-gas-storage-mof.jpg",
     categories: ["energy_storage"],
     title: {
       fa: "ذخیره‌سازی گاز طبیعی به روش جذب سطحی (ANG) روی MOFها",
@@ -714,6 +727,7 @@ export const projects: Project[] = [
   },
   {
     slug: "edc-reactor-vent-oxygen-control",
+    thumbnail: "/images/projects/thumbs/edc-reactor-vent-oxygen-control.jpg",
     categories: ["process_engineering", "flow_control"],
     title: {
       en: "Feed-Forward + Feedback Oxygen Control on EDC Reactor Vents",
@@ -736,6 +750,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hcl-to-chlorine-recovery",
+    thumbnail: "/images/projects/thumbs/hcl-to-chlorine-recovery.jpg",
     categories: ["process_engineering", "energy_generation"],
     title: {
       en: "HCl → Chlorine Recovery: Technology Review & RuO₂ Catalyst Test Setup",
@@ -839,17 +854,18 @@ export const projects: Project[] = [
     ]
   },
   {
-    slug: "lego-modular-test-setup",
+    slug: "technolog-modular-lab",
+    thumbnail: "/images/projects/thumbs/technolog-modular-lab.jpg",
     categories: ["process_engineering", "mechatronics", "flow_control"],
     title: {
-      en: "LEGO Setup — Modular Test Rig for Catalysts, Absorbents & Chemicals",
-      fa: "LEGO Setup — ست‌آپ ماژولار تست کاتالیست، جاذب و مواد شیمیایی",
-      tr: "LEGO Setup — Katalizör, Adsorban ve Kimyasallar için Modüler Test Düzeneği"
+      en: "Technolog Modular Lab — Modular Test Rig for Catalysts, Absorbents & Chemicals",
+      fa: "Technolog Modular Lab — ست‌آپ ماژولار تست کاتالیست، جاذب و مواد شیمیایی",
+      tr: "Technolog Modular Lab — Katalizör, Adsorban ve Kimyasallar için Modüler Test Düzeneği"
     },
     summary: {
-      en: "A research proposal I wrote at Arvand Petrochemical (2012) for a small, flexible test rig built like LEGO: one set of standard shells, heads, packing sections, jackets, distributors and nozzles that can be reassembled into seven different scaled-down process units. The plant had no way to test new or locally made catalysts, absorbents and chemicals without risking production; this rig would test them at under 1% of the cost of a plant trial. The full plan was ready to execute (scale-down calculations, WBS, team, equipment list and budget) but it was not funded.",
-      fa: "پروپوزال پژوهشی که در پتروشیمی اروند (۱۳۹۱) نوشتم برای یک ست‌آپ تست کوچک و انعطاف‌پذیر به سبک «لگو»: مجموعه‌ای از بدنه‌ها، کلگی‌ها، بخش‌های پکینگ، ژاکت‌ها، توزیع‌کننده‌ها و نازل‌های استاندارد که با جابه‌جا کردن آن‌ها هفت واحد فرآیندی کوچک‌مقیاس مختلف ساخته می‌شود. مجتمع امکانی برای تست کاتالیست، جاذب و مواد شیمیایی جدید یا ساخت داخل بدون ریسک توقف تولید نداشت؛ این ست‌آپ هزینه تست را به کمتر از ۱٪ تست در واحد صنعتی می‌رساند. طرح کامل آماده اجرا بود (محاسبات کوچک‌سازی، WBS، تیم، لیست تجهیزات و بودجه) اما بودجه نگرفت.",
-      tr: "Arvand Petrokimya’da (2012) yazdığım, LEGO gibi kurulan küçük ve esnek bir test düzeneği için araştırma önerisi: standart gövde, kapak, dolgu bölümü, ceket, dağıtıcı ve nozullardan oluşan tek bir set, yeniden birleştirilerek yedi farklı küçültülmüş proses ünitesine dönüşür. Tesisin yeni veya yerli üretim katalizör, adsorban ve kimyasalları üretimi riske atmadan test etme imkânı yoktu; bu düzenek bunları tesis denemesinin %1’inden daha az maliyetle test edecekti. Tam plan uygulamaya hazırdı (küçültme hesapları, iş kırılım yapısı, ekip, ekipman listesi ve bütçe) ancak finanse edilmedi."
+      en: "A research proposal I wrote at Arvand Petrochemical (2012) for a small, flexible test rig built from standard modules: one set of standard shells, heads, packing sections, jackets, distributors and nozzles that can be reassembled into seven different scaled-down process units. The plant had no way to test new or locally made catalysts, absorbents and chemicals without risking production; this rig would test them at under 1% of the cost of a plant trial. The full plan was ready to execute (scale-down calculations, WBS, team, equipment list and budget) but it was not funded.",
+      fa: "پروپوزال پژوهشی که در پتروشیمی اروند (۱۳۹۱) نوشتم برای یک ست‌آپ تست کوچک و انعطاف‌پذیر از ماژول‌های استاندارد: مجموعه‌ای از بدنه‌ها، کلگی‌ها، بخش‌های پکینگ، ژاکت‌ها، توزیع‌کننده‌ها و نازل‌های استاندارد که با جابه‌جا کردن آن‌ها هفت واحد فرآیندی کوچک‌مقیاس مختلف ساخته می‌شود. مجتمع امکانی برای تست کاتالیست، جاذب و مواد شیمیایی جدید یا ساخت داخل بدون ریسک توقف تولید نداشت؛ این ست‌آپ هزینه تست را به کمتر از ۱٪ تست در واحد صنعتی می‌رساند. طرح کامل آماده اجرا بود (محاسبات کوچک‌سازی، WBS، تیم، لیست تجهیزات و بودجه) اما بودجه نگرفت.",
+      tr: "Arvand Petrokimya’da (2012) yazdığım, standart modüllerden kurulan küçük ve esnek bir test düzeneği için araştırma önerisi: standart gövde, kapak, dolgu bölümü, ceket, dağıtıcı ve nozullardan oluşan tek bir set, yeniden birleştirilerek yedi farklı küçültülmüş proses ünitesine dönüşür. Tesisin yeni veya yerli üretim katalizör, adsorban ve kimyasalları üretimi riske atmadan test etme imkânı yoktu; bu düzenek bunları tesis denemesinin %1’inden daha az maliyetle test edecekti. Tam plan uygulamaya hazırdı (küçültme hesapları, iş kırılım yapısı, ekip, ekipman listesi ve bütçe) ancak finanse edilmedi."
     },
     tags: ["Process Design", "Scale-Down", "Modular Pilot", "Catalyst Testing", "PFD / P&ID", "Project Planning"],
     phases: [
@@ -871,7 +887,7 @@ export const projects: Project[] = [
         }
       },
       {
-        title: { en: "2. The LEGO idea", fa: "۲. ایده لگو", tr: "2. LEGO fikri" },
+        title: { en: "2. The modular idea", fa: "۲. ایده ماژولار", tr: "2. Modüler fikir" },
         body: {
           en: "Instead of building one rig per equipment type, the plant equipment was broken into about 16 standard modules (shell sections, heads, packed and catalyst beds, jackets, sprayers, distributors, cyclone/riser, stands). Bolted together in different ways, the same kit becomes a packed column, spray column, bubble tank, CSTR reactor, fluidized-bed reactor, scrubber tower or flash tank — and later dryers or tray columns. A small 'starter' set was defined to build the first units quickly.",
           fa: "به جای ساخت یک ست‌آپ برای هر نوع تجهیز، تجهیزات واحد به حدود ۱۶ ماژول استاندارد تقسیم شد (بخش‌های بدنه، کلگی، بستر پکینگ و کاتالیست، ژاکت، اسپری، توزیع‌کننده، سیکلون/رایزر، پایه). همین کیت با پیچ کردن به شکل‌های مختلف تبدیل به برج پرشده، برج پاششی، مخزن مولد حباب، راکتور CSTR، راکتور بستر سیال، برج اسکرابر یا فلش تانک می‌شود — و بعدها خشک‌کن یا برج سینی‌دار. یک مجموعه «استارتر» کوچک هم برای ساخت سریع اولین واحدها تعریف شد.",
@@ -913,23 +929,30 @@ export const projects: Project[] = [
     ],
     media: [
       {
+        type: "video",
+        url: "/videos/technolog-modular-lab.mp4",
+        alt: "Modules assembling into process units",
+        caption: { en: "Animation: the same 16 modules assemble into 7 designed units, plus 6 more suggested by AI", fa: "انیمیشن: همان ۱۶ ماژول به ۷ واحد طراحی‌شده و ۶ واحد پیشنهادی هوش مصنوعی مونتاژ می‌شوند", tr: "Animasyon: aynı 16 modül 7 tasarlanmış üniteye ve yapay zekânın önerdiği 6 üniteye birleşiyor" }
+      },
+      {
         type: "image",
-        url: "/images/projects/lego-units-v2.jpg",
+        url: "/images/projects/modular-lab-units.jpg",
         alt: "Seven process units built from the same modules",
         caption: { en: "Seven units from one kit: packed, spray, bubble, CSTR, fluidized bed, flash, scrubber", fa: "هفت واحد از یک کیت: برج پرشده، پاششی، حباب، CSTR، بستر سیال، فلش، اسکرابر", tr: "Tek kitten yedi ünite: dolgulu, püskürtme, kabarcık, CSTR, akışkan yatak, flaş, yıkayıcı" }
       },
       {
         type: "image",
-        url: "/images/projects/lego-modules-v2.jpg",
+        url: "/images/projects/modular-lab-modules.jpg",
         alt: "Standard module kit A–P",
         caption: { en: "The standard module kit (A–P) — see step 6 for each part", fa: "کیت ماژول‌های استاندارد (A تا P)", tr: "Standart modül kiti (A–P)" }
       },
-      { type: "image", url: "/images/projects/lego-setup-schedule.jpg", alt: "Project schedule", caption: { en: "Planned 280-day schedule from the proposal’s WBS", fa: "برنامه زمانی ۲۸۰ روزه بر اساس WBS پروپوزال", tr: "Öneri iş kırılım yapısına göre 280 günlük plan" } },
-      { type: "image", url: "/images/projects/lego-setup-budget.jpg", alt: "Equipment budget", caption: { en: "Equipment and materials budget from the proposal", fa: "بودجه تجهیزات و مواد در پروپوزال", tr: "Önerideki ekipman ve malzeme bütçesi" } }
+      { type: "image", url: "/images/projects/modular-lab-schedule.jpg", alt: "Project schedule", caption: { en: "Planned 280-day schedule from the proposal’s WBS", fa: "برنامه زمانی ۲۸۰ روزه بر اساس WBS پروپوزال", tr: "Öneri iş kırılım yapısına göre 280 günlük plan" } },
+      { type: "image", url: "/images/projects/modular-lab-budget.jpg", alt: "Equipment budget", caption: { en: "Equipment and materials budget from the proposal", fa: "بودجه تجهیزات و مواد در پروپوزال", tr: "Önerideki ekipman ve malzeme bütçesi" } }
     ]
   },
   {
     slug: "lake-urmia-water-loss-study",
+    thumbnail: "/images/projects/thumbs/lake-urmia-water-loss-study.jpg",
     categories: ["environment"],
     title: {
       en: "Saving Lake Urmia — Water-Loss Study",
@@ -948,6 +971,7 @@ export const projects: Project[] = [
   },
   {
     slug: "persona-ai-assistant",
+    thumbnail: "/images/projects/thumbs/persona-ai-assistant.jpg",
     categories: ["ai", "software"],
     title: {
       en: "Persona — AI Persona Builder",

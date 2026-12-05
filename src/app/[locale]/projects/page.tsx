@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useLocale } from 'next-intl';
 import { projects, PROJECT_CATEGORIES } from '@/data/projects';
 import ProjectProgressBar from '@/components/ProjectProgressBar';
@@ -100,7 +101,17 @@ export default function ProjectsPage() {
               href={`/${currentLocale}/projects/${item.slug}`}
               className="group block p-6 border border-zinc-900 rounded-xl bg-zinc-950/40 hover:border-zinc-700 hover:bg-zinc-900/30 transition-all flex flex-col justify-between"
             >
-              <div>
+              <div className="flex items-start gap-4">
+                {(() => {
+                  const firstImg = item.media?.find((m) => m.type === 'image') as { url: string } | undefined;
+                  const thumb = item.thumbnail || firstImg?.url;
+                  return thumb ? (
+                    <div className="relative shrink-0 w-24 h-[72px] sm:w-32 sm:h-24 rounded-lg overflow-hidden bg-white border border-zinc-800 group-hover:border-zinc-600 transition-colors">
+                      <Image src={thumb} alt="" fill sizes="128px" className="object-cover" />
+                    </div>
+                  ) : null;
+                })()}
+              <div className="min-w-0 flex-1">
                 {/* بج‌های دسته‌بندی پروژه */}
                 <div className="flex flex-wrap gap-1.5 mb-3">
                   {item.categories?.map((catId) => {
@@ -124,6 +135,7 @@ export default function ProjectsPage() {
                 <p className="text-sm text-zinc-400 leading-relaxed line-clamp-3 mb-4">
                   {item.summary[currentLocale] || item.summary.en}
                 </p>
+              </div>
               </div>
 
               {/* نوار پیشرفت فازها */}
