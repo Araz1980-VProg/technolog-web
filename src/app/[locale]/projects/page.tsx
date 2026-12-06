@@ -106,8 +106,8 @@ export default function ProjectsPage() {
                   const firstImg = item.media?.find((m) => m.type === 'image') as { url: string } | undefined;
                   const thumb = item.thumbnail || firstImg?.url;
                   return thumb ? (
-                    <div className="relative shrink-0 w-24 h-[72px] sm:w-32 sm:h-24 rounded-lg overflow-hidden bg-white border border-zinc-800 group-hover:border-zinc-600 transition-colors">
-                      <Image src={thumb} alt="" fill sizes="128px" className="object-cover" />
+                    <div className="relative shrink-0 w-20 h-20 sm:w-28 sm:h-28 rounded-lg overflow-hidden bg-white border border-zinc-800 group-hover:border-zinc-600 transition-colors">
+                      <Image src={thumb} alt="" fill sizes="112px" className="object-cover" />
                     </div>
                   ) : null;
                 })()}

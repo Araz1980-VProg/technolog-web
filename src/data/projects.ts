@@ -115,7 +115,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "technolog-smart-farm-nodes",
-    thumbnail: "/images/projects/thumbs/technolog-smart-farm-nodes.jpg",
+    thumbnail: "/images/projects/thumbs/technolog-smart-farm-nodes-sq.jpg",
     categories: ["agritech", "microcontroller", "mechatronics", "ai"],
     title: {
       en: "Technolog Smart Farm Nodes",
@@ -142,12 +142,14 @@ export const projects: Project[] = [
       { task: { en: "Test greenhouse for 24/7 field trials", fa: "گلخانه آزمایشی برای تست شبانه‌روزی", tr: "7/24 saha testi için deneme serası" }, isSolved: false }
     ],
     media: [
-      { type: "image", url: "/images/projects/farm-node-housing-cad.jpg", alt: "Farm node 3D-printed housing", caption: { en: "3D-printable node housing part (rendered from the STL, ~90 mm)", fa: "قطعه بدنه ماژول قابل پرینت سه‌بعدی (رندر از STL، حدود ۹۰ میلی‌متر)", tr: "3D basılabilir modül gövde parçası (STL’den render, ~90 mm)" } }
+      { type: "image", url: "/images/projects/farm-node-sensor-arm.jpg", alt: "Farm node sensor arm", caption: { en: "Wall/post-mounted sensor arm with vented sensor cage (SolidWorks)", fa: "بازوی سنسور نصب روی دیوار/پایه با محفظه سنسور تهویه‌دار (سالیدورکس)", tr: "Duvar/direk montajlı sensör kolu ve havalandırmalı sensör kafesi (SolidWorks)" } },
+      { type: "image", url: "/images/projects/farm-node-hanging-sensor.jpg", alt: "Hanging farm sensor node", caption: { en: "Hanging air sensor node for greenhouses (SolidWorks)", fa: "ماژول سنسور هوای آویز برای گلخانه (سالیدورکس)", tr: "Seralar için asılı hava sensörü modülü (SolidWorks)" } },
+      { type: "image", url: "/images/projects/farm-node-soil-probe.jpg", alt: "Soil probe farm node", caption: { en: "Soil probe node: sensor head with stake for soil moisture (SolidWorks)", fa: "ماژول پراب خاک: سر سنسور با میله برای رطوبت خاک (سالیدورکس)", tr: "Toprak probu modülü: toprak nemi için kazıklı sensör başlığı (SolidWorks)" } }
     ]
   },
   {
     slug: "enercrop-mini-proportional-valve",
-    thumbnail: "/images/projects/thumbs/enercrop-mini-proportional-valve.jpg",
+    thumbnail: "/images/projects/thumbs/enercrop-mini-proportional-valve-sq.jpg",
     categories: ["flow_control", "mechatronics", "microcontroller"],
     title: {
       en: "Enercrop Mini Proportional Valve (V13901NC)",
@@ -203,7 +205,7 @@ export const projects: Project[] = [
   },
   {
     slug: "enercrop-mass-flow-controller",
-    thumbnail: "/images/projects/thumbs/enercrop-mass-flow-controller.jpg",
+    thumbnail: "/images/projects/thumbs/enercrop-mass-flow-controller-sq.jpg",
     categories: ["flow_control", "microcontroller", "mechatronics"],
     title: {
       en: "Mass Flow Controller (MFC) Prototype",
@@ -277,7 +279,7 @@ export const projects: Project[] = [
   },
   {
     slug: "enercrop-pressure-controller",
-    thumbnail: "/images/projects/thumbs/enercrop-pressure-controller.jpg",
+    thumbnail: "/images/projects/thumbs/enercrop-pressure-controller-sq.jpg",
     categories: ["flow_control", "microcontroller"],
     title: {
       en: "Electronic Pressure Controller Prototype",
@@ -344,7 +346,7 @@ export const projects: Project[] = [
   },
   {
     slug: "industrial-pressure-transmitter",
-    thumbnail: "/images/projects/thumbs/industrial-pressure-transmitter.jpg",
+    thumbnail: "/images/projects/thumbs/industrial-pressure-transmitter-sq.jpg",
     categories: ["mechatronics", "flow_control"],
     title: {
       en: "Industrial Pressure Transmitter — Mechanical Design",
@@ -374,7 +376,7 @@ export const projects: Project[] = [
   },
   {
     slug: "windcrop-urban-wind-turbine",
-    thumbnail: "/images/projects/thumbs/windcrop-urban-wind-turbine.jpg",
+    thumbnail: "/images/projects/thumbs/windcrop-urban-wind-turbine-sq.jpg",
     categories: ["wind_turbine", "energy_generation", "mechatronics"],
     title: {
       en: "Windcrop 2–5 kW Urban Wind Turbine (HAWT)",
@@ -538,7 +540,7 @@ export const projects: Project[] = [
   },
   {
     slug: "windcrop-remote-monitoring",
-    thumbnail: "/images/projects/thumbs/windcrop-remote-monitoring.jpg",
+    thumbnail: "/images/projects/thumbs/windcrop-remote-monitoring-sq.jpg",
     categories: ["wind_turbine", "microcontroller", "software"],
     title: {
       en: "Windcrop Remote Monitoring System & Android App",
@@ -568,7 +570,7 @@ export const projects: Project[] = [
   },
   {
     slug: "axial-flux-generator-design-app",
-    thumbnail: "/images/projects/thumbs/axial-flux-generator-design-app.jpg",
+    thumbnail: "/images/projects/thumbs/axial-flux-generator-design-app-sq.jpg",
     categories: ["energy_generation", "software", "ai"],
     title: {
       en: "Axial-Flux PM Generator Design & Optimization App (MATLAB)",
@@ -598,7 +600,7 @@ export const projects: Project[] = [
   },
   {
     slug: "technolog-minimal-lamp",
-    thumbnail: "/images/projects/thumbs/technolog-minimal-lamp.jpg",
+    thumbnail: "/images/projects/thumbs/technolog-minimal-lamp-sq.jpg",
     categories: ["lighting", "home_appliances", "3d-printing"],
     title: {
       en: "Technolog Minimal Reading Lamp",
@@ -628,7 +630,7 @@ export const projects: Project[] = [
   },
   {
     slug: "archimedes-wind-turbine-10w",
-    thumbnail: "/images/projects/thumbs/archimedes-wind-turbine-10w.jpg",
+    thumbnail: "/images/projects/thumbs/archimedes-wind-turbine-10w-sq.jpg",
     categories: ["wind_turbine", "energy_generation", "3d-printing"],
     title: {
       en: "3D-Printed 10 W Archimedes Wind Turbine",
@@ -657,49 +659,8 @@ export const projects: Project[] = [
     ]
   },
   {
-    slug: "mini-stirling-engine",
-    thumbnail: "/images/projects/thumbs/mini-stirling-engine.jpg",
-    categories: ["energy_generation", "mechatronics"],
-    title: {
-      en: "Mini Stirling Engine — Built Prototype",
-      fa: "موتور استرلینگ کوچک — نمونه ساخته‌شده",
-      tr: "Mini Stirling Motoru — Üretilmiş Prototip"
-    },
-    summary: {
-      en: "A small hot-air (Stirling) engine designed in SolidWorks through several versions (V0.1 → V1.0) with full part drawings, then machined from brass and aluminum and run as a working prototype in 2016. It was a hands-on study of heat engines for small off-grid power and solar heat use.",
-      fa: "یک موتور هوای گرم (استرلینگ) کوچک که طی چند نسخه (V0.1 ← V1.0) با نقشه کامل قطعات در SolidWorks طراحی شد، سپس از برنج و آلومینیوم ماشین‌کاری و در سال ۲۰۱۶ به‌عنوان نمونه کارا راه‌اندازی شد. یک مطالعه عملی روی موتورهای حرارتی برای تولید برق کوچک مستقل از شبکه و استفاده از گرمای خورشید.",
-      tr: "SolidWorks’te birkaç sürümde (V0.1 → V1.0) tüm parça çizimleriyle tasarlanan, ardından pirinç ve alüminyumdan işlenerek 2016’da çalışan prototip olarak çalıştırılan küçük bir sıcak hava (Stirling) motoru. Şebekeden bağımsız küçük güç üretimi ve güneş ısısı kullanımı için ısı motorları üzerine uygulamalı bir çalışma."
-    },
-    tags: ["Stirling Engine", "SolidWorks", "Machining", "Thermodynamics"],
-    phases: [
-      { key: "concept", progress: 100, status: "completed" },
-      { key: "cad_design", progress: 100, status: "completed" },
-      { key: "prototyping", progress: 100, status: "completed" }
-    ],
-    media: [
-      {
-        type: "image",
-        url: "/images/projects/mini-stirling.jpg",
-        alt: "Machined brass mini Stirling engine",
-        caption: { en: "The finished mini Stirling engine (2016)", fa: "موتور استرلینگ کوچک ساخته‌شده (۲۰۱۶)", tr: "Tamamlanmış mini Stirling motoru (2016)" }
-      },
-      {
-        type: "image",
-        url: "/images/projects/stirling-drawing-cylinder.jpg",
-        alt: "Hot cylinder head drawing",
-        caption: { en: "Workshop drawing — finned hot cylinder head", fa: "نقشه ساخت — سرسیلندر داغ پره‌دار", tr: "İmalat çizimi — kanatçıklı sıcak silindir kafası" }
-      },
-      {
-        type: "image",
-        url: "/images/projects/stirling-drawing-rocker.jpg",
-        alt: "Rocker arm drawing",
-        caption: { en: "Workshop drawing — rocker arm", fa: "نقشه ساخت — اهرم رابط (راکر)", tr: "İmalat çizimi — külbütör kolu" }
-      }
-    ]
-  },
-  {
     slug: "ang-gas-storage-mof",
-    thumbnail: "/images/projects/thumbs/ang-gas-storage-mof.jpg",
+    thumbnail: "/images/projects/thumbs/ang-gas-storage-mof-sq.jpg",
     categories: ["energy_storage"],
     title: {
       fa: "ذخیره‌سازی گاز طبیعی به روش جذب سطحی (ANG) روی MOFها",
@@ -727,7 +688,7 @@ export const projects: Project[] = [
   },
   {
     slug: "edc-reactor-vent-oxygen-control",
-    thumbnail: "/images/projects/thumbs/edc-reactor-vent-oxygen-control.jpg",
+    thumbnail: "/images/projects/thumbs/edc-reactor-vent-oxygen-control-sq.jpg",
     categories: ["process_engineering", "flow_control"],
     title: {
       en: "Feed-Forward + Feedback Oxygen Control on EDC Reactor Vents",
@@ -750,7 +711,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hcl-to-chlorine-recovery",
-    thumbnail: "/images/projects/thumbs/hcl-to-chlorine-recovery.jpg",
+    thumbnail: "/images/projects/thumbs/hcl-to-chlorine-recovery-sq.jpg",
     categories: ["process_engineering", "energy_generation"],
     title: {
       en: "HCl → Chlorine Recovery: Technology Review & RuO₂ Catalyst Test Setup",
@@ -855,7 +816,7 @@ export const projects: Project[] = [
   },
   {
     slug: "technolog-modular-lab",
-    thumbnail: "/images/projects/thumbs/technolog-modular-lab.jpg",
+    thumbnail: "/images/projects/thumbs/technolog-modular-lab-sq.jpg",
     categories: ["process_engineering", "mechatronics", "flow_control"],
     title: {
       en: "Technolog Modular Lab — Modular Test Rig for Catalysts, Absorbents & Chemicals",
@@ -952,7 +913,7 @@ export const projects: Project[] = [
   },
   {
     slug: "lake-urmia-water-loss-study",
-    thumbnail: "/images/projects/thumbs/lake-urmia-water-loss-study.jpg",
+    thumbnail: "/images/projects/thumbs/lake-urmia-water-loss-study-sq.jpg",
     categories: ["environment"],
     title: {
       en: "Saving Lake Urmia — Water-Loss Study",
@@ -971,7 +932,7 @@ export const projects: Project[] = [
   },
   {
     slug: "persona-ai-assistant",
-    thumbnail: "/images/projects/thumbs/persona-ai-assistant.jpg",
+    thumbnail: "/images/projects/thumbs/persona-ai-assistant-sq.jpg",
     categories: ["ai", "software"],
     title: {
       en: "Persona — AI Persona Builder",
