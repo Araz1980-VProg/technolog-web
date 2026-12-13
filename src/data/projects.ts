@@ -981,7 +981,7 @@ export const projects: Project[] = [
     },
   {
     slug: "menchineh-mobile-game",
-    thumbnail: "/images/projects/thumbs/menchineh-mobile-game-sq.jpg",
+    thumbnail: "/images/projects/thumbs/menchineh-mobile-game-logo-sq.jpg",
     categories: ["software", "toys_fun"],
     title: {
       en: "Menchineh — Mench (Ludo) Mobile Game",
@@ -1003,7 +1003,15 @@ export const projects: Project[] = [
       { key: "deployment_scale", progress: 50, status: "in_progress" }
     ],
     media: [
-      { type: "image", url: "/images/projects/thumbs/menchineh-mobile-game-sq.jpg", alt: "Menchineh board" }
+      { type: "image", url: "/images/projects/menchineh/menchineh-logo.jpg", alt: "Menchineh logo", caption: { en: "Menchineh app icon", fa: "آیکون بازی منچینه", tr: "Menchineh uygulama simgesi" } },
+      { type: "image", url: "/images/projects/menchineh/menchineh-1.jpg", alt: "Menchineh screenshot 1", caption: { en: "Main menu: offline (free) or online with friends", fa: "منوی اصلی: آفلاین رایگان یا آنلاین با دوستان", tr: "Ana menü: çevrimdışı (ücretsiz) veya arkadaşlarla çevrimiçi" } },
+      { type: "image", url: "/images/projects/menchineh/menchineh-2.jpg", alt: "Menchineh screenshot 2", caption: { en: "Classic Mench on a 3D wooden board", fa: "منچ کلاسیک روی صفحه سه‌بعدی چوبی", tr: "3D ahşap tahtada klasik oyun" } },
+      { type: "image", url: "/images/projects/menchineh/menchineh-3.jpg", alt: "Menchineh screenshot 3", caption: { en: "Rostam's Hand: a power that turns the game around", fa: "دست رستم: ابرقدرتی که ورق بازی را برمی‌گرداند", tr: "Rüstem'in Eli: oyunu tersine çeviren bir güç" } },
+      { type: "image", url: "/images/projects/menchineh/menchineh-4.jpg", alt: "Menchineh screenshot 4", caption: { en: "Troublemaker donkey steals an opponent's piece", fa: "شرخر: مهره حریف را می‌دزدد", tr: "Belalı eşek: rakibin taşını çalar" } },
+      { type: "image", url: "/images/projects/menchineh/menchineh-5.jpg", alt: "Menchineh screenshot 5", caption: { en: "Zeppelin drops bombs from the sky", fa: "زپلین: از آسمان بمب می‌ریزد", tr: "Zeplin: gökten bomba yağdırır" } },
+      { type: "image", url: "/images/projects/menchineh/menchineh-6.jpg", alt: "Menchineh screenshot 6", caption: { en: "Sniper ambushes opponent pieces", fa: "تک‌تیرانداز: در کمین مهره‌های حریف", tr: "Keskin nişancı: rakip taşları pusuda bekler" } },
+      { type: "image", url: "/images/projects/menchineh/menchineh-7.jpg", alt: "Menchineh screenshot 7", caption: { en: "4 vs 4: eight-player team game", fa: "۴ در برابر ۴: بازی هشت‌نفره و تیمی", tr: "4'e 4: sekiz kişilik takım oyunu" } },
+      { type: "image", url: "/images/projects/menchineh/menchineh-8.jpg", alt: "Menchineh screenshot 8", caption: { en: "Different boards: classic, monkey and beach", fa: "صفحه‌های مختلف: کلاسیک، میمون و ساحل", tr: "Farklı tahtalar: klasik, maymun ve plaj" } }
     ]
   }
 ];
