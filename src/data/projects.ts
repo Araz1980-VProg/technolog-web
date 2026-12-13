@@ -978,5 +978,32 @@ export const projects: Project[] = [
       { title: "FastMCP — Model Context Protocol Framework", url: "https://gofastmcp.com" },
       { title: "Next.js", url: "https://nextjs.org" }
     ]
+    },
+  {
+    slug: "menchineh-mobile-game",
+    thumbnail: "/images/projects/thumbs/menchineh-mobile-game-sq.jpg",
+    categories: ["software", "toys_fun"],
+    title: {
+      en: "Menchineh — Mench (Ludo) Mobile Game",
+      fa: "منچینه — بازی موبایلی منچ",
+      tr: "Menchineh — Kızma Birader (Ludo) Mobil Oyunu"
+    },
+    summary: {
+      en: "A mobile Mench (Ludo) game with a classic wooden-board look and menus in Turkish, English and Persian. Offline play against the computer or on the same phone is free classic Mench; online Menchineh adds special powers, coin-entry rooms, friends and private rooms. It runs on its own game server, has guest and \"Login with Bazaar\" sign-in, and version 1.0 has been submitted to Cafe Bazaar; Google Play is next.",
+      fa: "بازی موبایلی منچ با ظاهر تخته چوبی کلاسیک و منوهای ترکی، انگلیسی و فارسی. بازی آفلاین با کامپیوتر یا روی یک گوشی، منچ کلاسیک و رایگان است؛ منچینه آنلاین قدرت‌های ویژه، اتاق‌های با ورودی سکه، دوستان و اتاق خصوصی دارد. روی سرور اختصاصی بازی اجرا می‌شود، ورود مهمان و «ورود با بازار» دارد و نسخه ۱.۰ برای کافه‌بازار ارسال شده است؛ گوگل‌پلی مرحله بعد است.",
+      tr: "Klasik ahşap tahta görünümlü, Türkçe, İngilizce ve Farsça menülü bir mobil Kızma Birader (Ludo) oyunu. Bilgisayara karşı veya aynı telefonda çevrimdışı oyun ücretsiz klasik oyundur; çevrimiçi Menchineh özel güçler, jetonla girilen odalar, arkadaşlar ve özel odalar ekler. Kendi oyun sunucusunda çalışır, misafir ve \"Bazaar ile giriş\" desteği vardır; 1.0 sürümü Cafe Bazaar'a gönderildi, sırada Google Play var."
+    },
+    tags: ["Mobile Game", "Android", "Online Multiplayer", "Game Server", "In-App Purchases", "Cafe Bazaar", "Multilingual"],
+    phases: [
+      { key: "market_research", progress: 100, status: "completed" },
+      { key: "architecture_design", progress: 100, status: "completed" },
+      { key: "core_backend", progress: 100, status: "completed" },
+      { key: "ui_integration", progress: 100, status: "completed" },
+      { key: "evaluation_qa", progress: 80, status: "in_progress" },
+      { key: "deployment_scale", progress: 50, status: "in_progress" }
+    ],
+    media: [
+      { type: "image", url: "/images/projects/thumbs/menchineh-mobile-game-sq.jpg", alt: "Menchineh board" }
+    ]
   }
 ];
