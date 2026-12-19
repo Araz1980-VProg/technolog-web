@@ -3,7 +3,7 @@ import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { projects, PROJECT_CATEGORIES } from '@/data/projects';
 import MediaCarousel from './MediaCarousel';
-import { ArrowLeft, ArrowRight, Tag, Layers, Cpu, Activity } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Tag, Layers, Cpu, Activity, ShoppingCart, ExternalLink } from 'lucide-react';
 import { PHASE_CONFIG } from '@/components/phase-config';
 import { BottlenecksSection } from '../BottlenecksSection'; // مسیر اصلاح شده
 
@@ -71,6 +71,27 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           <p className="text-lg text-zinc-400 leading-relaxed">
             {project.summary[locale] || project.summary.en}
           </p>
+
+          {project.buyLinks && project.buyLinks.length > 0 && (
+            <div className="flex flex-wrap gap-3 pt-2">
+              {project.buyLinks.map((b) => (
+                <a
+                  key={b.url}
+                  href={b.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-3 rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-5 py-3 text-cyan-300 transition-colors hover:border-cyan-400 hover:bg-cyan-500/20 hover:text-cyan-200"
+                >
+                  <ShoppingCart className="h-5 w-5 shrink-0" />
+                  <span className="flex flex-col leading-tight">
+                    <span className="text-base font-semibold">{b.label[locale] || b.label.en}</span>
+                    <span className="text-xs text-zinc-400 group-hover:text-zinc-300" dir="ltr">{b.platform} · MQL5 Market</span>
+                  </span>
+                  <ExternalLink className="h-4 w-4 shrink-0 opacity-60" />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
 
         

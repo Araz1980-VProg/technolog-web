@@ -109,6 +109,8 @@ export interface Project {
   media?: MediaContent[];
   thumbnail?: string; // small card image on the projects list
   feasibility?: Feasibility; // بخش جدید
+  /** Store or download buttons shown under the summary (e.g. "Buy for MT4"). */
+  buyLinks?: { label: LocalizedText; platform: string; url: string }[];
   /** Longer step-by-step write-up shown on the project page. */
   details?: { title: LocalizedText; body: LocalizedText }[];
 }
@@ -1025,10 +1027,14 @@ export const projects: Project[] = [
       tr: "Technolog Trade Manager — MetaTrader 4/5 İşlem Paneli"
     },
     summary: {
-      en: "A trade manager panel for MetaTrader 4 and 5 that sits on the chart and does the routine work of manual trading. It sizes each trade from the risk you choose, lets you place entry, stop-loss and take-profit by dragging lines, and then manages open trades with breakeven, trailing stop, partial close and hidden (stealth) SL/TP. It adds one-click close tools, a daily loss/profit guard, grid, martingale and hedge tools, and a news filter that pauses new trades around high-, medium- or low-impact events and draws them on the chart. A STATS tab and an account report show profit factor, drawdown, Sharpe ratio and other tester-style figures for the live account. A Basic/Advanced switch keeps the panel simple for beginners. One source compiles for both MT4 and MT5, and it is being prepared for the MQL5 Market.",
-      fa: "پنل مدیریت معامله برای متاتریدر ۴ و ۵ که روی چارت قرار می‌گیرد و کارهای تکراری معامله دستی را انجام می‌دهد. حجم هر معامله را از ریسک انتخابی شما حساب می‌کند، ورود، حد ضرر و حد سود را با کشیدن خطوط روی چارت تنظیم می‌کند و سپس معاملات باز را با سربه‌سر، حد ضرر متحرک، بستن بخشی و SL/TP مخفی مدیریت می‌کند. ابزارهای بستن یک‌کلیکی، محافظ سود و زیان روزانه، گرید، مارتینگل و هج دارد و فیلتر اخبار، معاملات جدید را در اطراف رویدادهای با اهمیت بالا، متوسط یا کم متوقف می‌کند و آن‌ها را روی چارت نشان می‌دهد. تب آمار و گزارش حساب، فاکتور سود، افت سرمایه، نسبت شارپ و دیگر شاخص‌های گزارش تستر را برای حساب واقعی نشان می‌دهد. کلید ساده/پیشرفته پنل را برای تازه‌کارها ساده نگه می‌دارد. یک سورس برای هر دو MT4 و MT5 کامپایل می‌شود و برای انتشار در MQL5 Market آماده می‌شود.",
-      tr: "MetaTrader 4 ve 5 için grafik üzerinde duran ve manuel işlemin rutin işlerini yapan bir işlem yönetim paneli. Her işlemin lotunu seçtiğiniz riske göre hesaplar, giriş, zarar durdur ve kâr al seviyelerini çizgileri sürükleyerek ayarlatır, ardından açık işlemleri başabaş, iz süren stop, kısmi kapanış ve gizli SL/TP ile yönetir. Tek tıkla kapatma araçları, günlük zarar/kâr koruması, grid, martingale ve hedge araçları ekler; haber filtresi yüksek, orta veya düşük etkili olaylar çevresinde yeni işlemleri durdurur ve bunları grafikte gösterir. STATS sekmesi ve hesap raporu, canlı hesap için kâr faktörü, düşüş, Sharpe oranı ve diğer test raporu değerlerini gösterir. Basit/Gelişmiş anahtarı paneli yeni başlayanlar için sade tutar. Tek kaynak kod hem MT4 hem MT5 için derlenir ve MQL5 Market için hazırlanıyor."
+      en: "A trade manager panel for MetaTrader 4 and 5 that sits on the chart and does the routine work of manual trading. It sizes each trade from the risk you choose, lets you place entry, stop-loss and take-profit by dragging lines, and then manages open trades with breakeven, trailing stop, partial close and hidden (stealth) SL/TP. It adds one-click close tools, a daily loss/profit guard, grid, martingale and hedge tools, and a news filter that pauses new trades around high-, medium- or low-impact events and draws them on the chart. A STATS tab and an account report show profit factor, drawdown, Sharpe ratio and other tester-style figures for the live account. A Basic/Advanced switch keeps the panel simple for beginners. One source compiles for both MT4 and MT5, and both versions are available on the MQL5 Market.",
+      fa: "پنل مدیریت معامله برای متاتریدر ۴ و ۵ که روی چارت قرار می‌گیرد و کارهای تکراری معامله دستی را انجام می‌دهد. حجم هر معامله را از ریسک انتخابی شما حساب می‌کند، ورود، حد ضرر و حد سود را با کشیدن خطوط روی چارت تنظیم می‌کند و سپس معاملات باز را با سربه‌سر، حد ضرر متحرک، بستن بخشی و SL/TP مخفی مدیریت می‌کند. ابزارهای بستن یک‌کلیکی، محافظ سود و زیان روزانه، گرید، مارتینگل و هج دارد و فیلتر اخبار، معاملات جدید را در اطراف رویدادهای با اهمیت بالا، متوسط یا کم متوقف می‌کند و آن‌ها را روی چارت نشان می‌دهد. تب آمار و گزارش حساب، فاکتور سود، افت سرمایه، نسبت شارپ و دیگر شاخص‌های گزارش تستر را برای حساب واقعی نشان می‌دهد. کلید ساده/پیشرفته پنل را برای تازه‌کارها ساده نگه می‌دارد. یک سورس برای هر دو MT4 و MT5 کامپایل می‌شود و هر دو نسخه در MQL5 Market عرضه شده‌اند.",
+      tr: "MetaTrader 4 ve 5 için grafik üzerinde duran ve manuel işlemin rutin işlerini yapan bir işlem yönetim paneli. Her işlemin lotunu seçtiğiniz riske göre hesaplar, giriş, zarar durdur ve kâr al seviyelerini çizgileri sürükleyerek ayarlatır, ardından açık işlemleri başabaş, iz süren stop, kısmi kapanış ve gizli SL/TP ile yönetir. Tek tıkla kapatma araçları, günlük zarar/kâr koruması, grid, martingale ve hedge araçları ekler; haber filtresi yüksek, orta veya düşük etkili olaylar çevresinde yeni işlemleri durdurur ve bunları grafikte gösterir. STATS sekmesi ve hesap raporu, canlı hesap için kâr faktörü, düşüş, Sharpe oranı ve diğer test raporu değerlerini gösterir. Basit/Gelişmiş anahtarı paneli yeni başlayanlar için sade tutar. Tek kaynak kod hem MT4 hem MT5 için derlenir ve iki sürüm de MQL5 Market'te satışta."
     },
+    buyLinks: [
+      { platform: "MetaTrader 4", url: "https://www.mql5.com/en/market/product/219004", label: { en: "Buy for MT4", fa: "خرید نسخه MT4", tr: "MT4 için satın al" } },
+      { platform: "MetaTrader 5", url: "https://www.mql5.com/en/market/product/219009", label: { en: "Buy for MT5", fa: "خرید نسخه MT5", tr: "MT5 için satın al" } }
+    ],
     tags: ["MQL4", "MQL5", "MetaTrader", "Trade Manager", "Risk Management", "News Filter", "Expert Advisor"],
     phases: [
       { key: "market_research", progress: 100, status: "completed" },
@@ -1036,7 +1042,7 @@ export const projects: Project[] = [
       { key: "core_backend", progress: 100, status: "completed" },
       { key: "ui_integration", progress: 100, status: "completed" },
       { key: "evaluation_qa", progress: 70, status: "in_progress" },
-      { key: "deployment_scale", progress: 30, status: "in_progress" }
+      { key: "deployment_scale", progress: 100, status: "completed" }
     ],
     media: [
       { type: "image", url: "/images/projects/technolog-trade-manager/ttm-trade.jpg", alt: "Technolog Trade Manager trade tab", caption: { en: "TRADE: risk-based lot size and drag-and-drop entry, SL and TP lines", fa: "TRADE: حجم بر اساس ریسک و خطوط ورود، حد ضرر و حد سود قابل کشیدن روی چارت", tr: "TRADE: riske göre lot ve grafikte sürüklenebilir giriş, SL ve TP çizgileri" } },
