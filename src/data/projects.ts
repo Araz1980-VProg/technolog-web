@@ -93,6 +93,7 @@ export const PROJECT_CATEGORIES: CategoryMeta[] = [
   { id: "environment", label: { fa: "محیط زیست و آب", en: "Environment & Water", tr: "Çevre ve Su" } },
   { id: "lighting", label: { fa: "روشنایی", en: "Lighting", tr: "Aydınlatma" } },
   { id: "toys_fun", label: { fa: "اسباب بازی و سرگرمی", en: "Toys & Gadgets", tr: "Oyuncak ve Hobi" } },
+  { id: "trading", label: { fa: "ابزارهای معامله‌گری", en: "Trading Tools", tr: "Alım Satım Araçları" } },
 ];
 
 export interface Project {
@@ -1012,6 +1013,41 @@ export const projects: Project[] = [
       { type: "image", url: "/images/projects/menchineh/menchineh-6.jpg", alt: "Menchineh screenshot 6", caption: { en: "Sniper ambushes opponent pieces", fa: "تک‌تیرانداز: در کمین مهره‌های حریف", tr: "Keskin nişancı: rakip taşları pusuda bekler" } },
       { type: "image", url: "/images/projects/menchineh/menchineh-7.jpg", alt: "Menchineh screenshot 7", caption: { en: "4 vs 4: eight-player team game", fa: "۴ در برابر ۴: بازی هشت‌نفره و تیمی", tr: "4'e 4: sekiz kişilik takım oyunu" } },
       { type: "image", url: "/images/projects/menchineh/menchineh-8.jpg", alt: "Menchineh screenshot 8", caption: { en: "Different boards: classic, monkey and beach", fa: "صفحه‌های مختلف: کلاسیک، میمون و ساحل", tr: "Farklı tahtalar: klasik, maymun ve plaj" } }
+    ]
+  },
+  {
+    slug: "technolog-trade-manager",
+    thumbnail: "/images/projects/thumbs/technolog-trade-manager-sq.jpg",
+    categories: ["trading", "software"],
+    title: {
+      en: "Technolog Trade Manager — MetaTrader 4/5 Trading Panel",
+      fa: "تکنولاگ ترید منیجر — پنل معامله‌گری متاتریدر ۴ و ۵",
+      tr: "Technolog Trade Manager — MetaTrader 4/5 İşlem Paneli"
+    },
+    summary: {
+      en: "A trade manager panel for MetaTrader 4 and 5 that sits on the chart and does the routine work of manual trading. It sizes each trade from the risk you choose, lets you place entry, stop-loss and take-profit by dragging lines, and then manages open trades with breakeven, trailing stop, partial close and hidden (stealth) SL/TP. It adds one-click close tools, a daily loss/profit guard, grid, martingale and hedge tools, and a news filter that pauses new trades around high-, medium- or low-impact events and draws them on the chart. A STATS tab and an account report show profit factor, drawdown, Sharpe ratio and other tester-style figures for the live account. A Basic/Advanced switch keeps the panel simple for beginners. One source compiles for both MT4 and MT5, and it is being prepared for the MQL5 Market.",
+      fa: "پنل مدیریت معامله برای متاتریدر ۴ و ۵ که روی چارت قرار می‌گیرد و کارهای تکراری معامله دستی را انجام می‌دهد. حجم هر معامله را از ریسک انتخابی شما حساب می‌کند، ورود، حد ضرر و حد سود را با کشیدن خطوط روی چارت تنظیم می‌کند و سپس معاملات باز را با سربه‌سر، حد ضرر متحرک، بستن بخشی و SL/TP مخفی مدیریت می‌کند. ابزارهای بستن یک‌کلیکی، محافظ سود و زیان روزانه، گرید، مارتینگل و هج دارد و فیلتر اخبار، معاملات جدید را در اطراف رویدادهای با اهمیت بالا، متوسط یا کم متوقف می‌کند و آن‌ها را روی چارت نشان می‌دهد. تب آمار و گزارش حساب، فاکتور سود، افت سرمایه، نسبت شارپ و دیگر شاخص‌های گزارش تستر را برای حساب واقعی نشان می‌دهد. کلید ساده/پیشرفته پنل را برای تازه‌کارها ساده نگه می‌دارد. یک سورس برای هر دو MT4 و MT5 کامپایل می‌شود و برای انتشار در MQL5 Market آماده می‌شود.",
+      tr: "MetaTrader 4 ve 5 için grafik üzerinde duran ve manuel işlemin rutin işlerini yapan bir işlem yönetim paneli. Her işlemin lotunu seçtiğiniz riske göre hesaplar, giriş, zarar durdur ve kâr al seviyelerini çizgileri sürükleyerek ayarlatır, ardından açık işlemleri başabaş, iz süren stop, kısmi kapanış ve gizli SL/TP ile yönetir. Tek tıkla kapatma araçları, günlük zarar/kâr koruması, grid, martingale ve hedge araçları ekler; haber filtresi yüksek, orta veya düşük etkili olaylar çevresinde yeni işlemleri durdurur ve bunları grafikte gösterir. STATS sekmesi ve hesap raporu, canlı hesap için kâr faktörü, düşüş, Sharpe oranı ve diğer test raporu değerlerini gösterir. Basit/Gelişmiş anahtarı paneli yeni başlayanlar için sade tutar. Tek kaynak kod hem MT4 hem MT5 için derlenir ve MQL5 Market için hazırlanıyor."
+    },
+    tags: ["MQL4", "MQL5", "MetaTrader", "Trade Manager", "Risk Management", "News Filter", "Expert Advisor"],
+    phases: [
+      { key: "market_research", progress: 100, status: "completed" },
+      { key: "architecture_design", progress: 100, status: "completed" },
+      { key: "core_backend", progress: 100, status: "completed" },
+      { key: "ui_integration", progress: 100, status: "completed" },
+      { key: "evaluation_qa", progress: 70, status: "in_progress" },
+      { key: "deployment_scale", progress: 30, status: "in_progress" }
+    ],
+    media: [
+      { type: "image", url: "/images/projects/technolog-trade-manager/ttm-trade.jpg", alt: "Technolog Trade Manager trade tab", caption: { en: "TRADE: risk-based lot size and drag-and-drop entry, SL and TP lines", fa: "TRADE: حجم بر اساس ریسک و خطوط ورود، حد ضرر و حد سود قابل کشیدن روی چارت", tr: "TRADE: riske göre lot ve grafikte sürüklenebilir giriş, SL ve TP çizgileri" } },
+      { type: "image", url: "/images/projects/technolog-trade-manager/ttm-manage.jpg", alt: "Manage tab", caption: { en: "MANAGE: breakeven, trailing stop, partial close and stealth SL/TP; each title is its on/off switch", fa: "MANAGE: سربه‌سر، حد ضرر متحرک، بستن بخشی و SL/TP مخفی؛ عنوان هر سرویس کلید روشن/خاموش آن است", tr: "MANAGE: başabaş, iz süren stop, kısmi kapanış ve gizli SL/TP; her başlık kendi aç/kapa düğmesi" } },
+      { type: "image", url: "/images/projects/technolog-trade-manager/ttm-orders.jpg", alt: "Orders tab", caption: { en: "ORDERS: every open trade and pending order of the chart in one list", fa: "ORDERS: همه معاملات باز و سفارش‌های معلق چارت در یک فهرست", tr: "ORDERS: grafiğin tüm açık işlemleri ve bekleyen emirleri tek listede" } },
+      { type: "image", url: "/images/projects/technolog-trade-manager/ttm-auto.jpg", alt: "Auto tab", caption: { en: "AUTO: daily loss/profit guard and automations", fa: "AUTO: محافظ سود و زیان روزانه و اتوماسیون‌ها", tr: "AUTO: günlük zarar/kâr koruması ve otomasyonlar" } },
+      { type: "image", url: "/images/projects/technolog-trade-manager/ttm-grid.jpg", alt: "Grid tab", caption: { en: "GRID: grid, martingale and hedge tools (Advanced mode)", fa: "GRID: ابزارهای گرید، مارتینگل و هج (حالت پیشرفته)", tr: "GRID: grid, martingale ve hedge araçları (Gelişmiş mod)" } },
+      { type: "image", url: "/images/projects/technolog-trade-manager/ttm-news.jpg", alt: "News tab", caption: { en: "NEWS: high/medium/low impact filters with their own minutes, and colour-coded news lines on the chart", fa: "NEWS: فیلتر اخبار با اهمیت بالا، متوسط و کم، هرکدام با دقیقه‌های جداگانه، و خطوط رنگی اخبار روی چارت", tr: "NEWS: kendi dakikalarıyla yüksek/orta/düşük etkili haber filtreleri ve grafikte renkli haber çizgileri" } },
+      { type: "image", url: "/images/projects/technolog-trade-manager/ttm-close.jpg", alt: "Close tab", caption: { en: "CLOSE: one-click close of all, buys, sells, profit or loss trades", fa: "CLOSE: بستن یک‌کلیکی همه، خریدها، فروش‌ها، سودده‌ها یا زیان‌ده‌ها", tr: "CLOSE: tek tıkla hepsini, alışları, satışları, kârdakileri veya zarardakileri kapat" } },
+      { type: "image", url: "/images/projects/technolog-trade-manager/ttm-report.jpg", alt: "Stats and account report", caption: { en: "STATS: live dashboard plus an account report with profit factor, drawdown, Sharpe ratio and more", fa: "STATS: داشبورد زنده و گزارش حساب با فاکتور سود، افت سرمایه، نسبت شارپ و موارد دیگر", tr: "STATS: canlı pano ve kâr faktörü, düşüş, Sharpe oranı gibi değerlerle hesap raporu" } },
+      { type: "image", url: "/images/projects/technolog-trade-manager/ttm-basic.jpg", alt: "Basic view", caption: { en: "Basic mode keeps only the essentials: trade, news, close and stats", fa: "حالت ساده فقط موارد اصلی را نشان می‌دهد: معامله، اخبار، بستن و آمار", tr: "Basit mod yalnızca temel sekmeleri gösterir: işlem, haber, kapanış ve istatistik" } }
     ]
   }
 ];
