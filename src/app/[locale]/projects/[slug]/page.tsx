@@ -1,16 +1,16 @@
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { projects, PROJECT_CATEGORIES } from '@/data/projects';
 import MediaCarousel from './MediaCarousel';
-import { ArrowLeft, ArrowRight, Tag, Layers, Cpu, Activity, ShoppingCart, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Tag, Layers, Cpu, Activity, ShoppingCart, ExternalLink, Send } from 'lucide-react';
 import { PHASE_CONFIG } from '@/components/phase-config';
 import { BottlenecksSection } from '../BottlenecksSection'; // مسیر اصلاح شده
 
 export async function generateStaticParams() {
   const locales = ['en', 'fa', 'tr'];
   return locales.flatMap((locale) =>
-    projects.map((project) => ({
+    projects.filter((project) => !project.path).map((project) => ({
       locale,
       slug: project.slug,
     }))
@@ -33,6 +33,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
   if (!project) {
     notFound();
   }
+  if (project.path) redirect(`/${locale}${project.path}`);
 
   const isRtl = locale === 'fa';
   const BackArrow = isRtl ? ArrowRight : ArrowLeft;
@@ -90,6 +91,18 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                   <ExternalLink className="h-4 w-4 shrink-0 opacity-60" />
                 </a>
               ))}
+              {project.relatedPage && (
+                <Link
+                  href={`/${locale}${project.relatedPage.path}`}
+                  className="group inline-flex items-center gap-3 rounded-xl border border-zinc-700 px-5 py-3 text-zinc-200 transition-colors hover:border-cyan-400 hover:text-cyan-200"
+                >
+                  <Send className="h-5 w-5 shrink-0" />
+                  <span className="flex flex-col leading-tight">
+                    <span className="text-base font-semibold">{project.relatedPage.label[locale] || project.relatedPage.label.en}</span>
+                    <span className="text-xs text-zinc-400 group-hover:text-zinc-300">{project.relatedPage.note[locale] || project.relatedPage.note.en}</span>
+                  </span>
+                </Link>
+              )}
             </div>
           )}
         </div>

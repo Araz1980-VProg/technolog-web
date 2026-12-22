@@ -98,6 +98,8 @@ export const PROJECT_CATEGORIES: CategoryMeta[] = [
 
 export interface Project {
   slug: string;
+  /** Set when the project has its own page outside /projects, e.g. "/technolog-link". */
+  path?: string;
   categories: string[];
   title: { fa: string; en: string; tr: string };
   summary: { fa: string; en: string; tr: string };
@@ -111,9 +113,13 @@ export interface Project {
   feasibility?: Feasibility; // بخش جدید
   /** Store or download buttons shown under the summary (e.g. "Buy for MT4"). */
   buyLinks?: { label: LocalizedText; platform: string; url: string }[];
+  /** Button to another page of this site, shown after the buy buttons. */
+  relatedPage?: { label: LocalizedText; note: LocalizedText; path: string };
   /** Longer step-by-step write-up shown on the project page. */
   details?: { title: LocalizedText; body: LocalizedText }[];
 }
+
+export const projectPath = (p: Project) => p.path ?? `/projects/${p.slug}`;
 
 export const ALL_UTILITY_LINKS = [
   { platform: "MetaTrader 4", url: "https://www.mql5.com/en/market/product/220123", label: { en: "Buy for MT4", fa: "خرید نسخه MT4", tr: "MT4 için satın al" } },
@@ -1037,6 +1043,11 @@ export const projects: Project[] = [
       tr: "All Utility V1, yedi işlem modülünü MetaTrader grafiğindeki tek bir panelde toplar. TRADE her işlemin lotunu riskinize göre hesaplar ve işlemi birden çok kâr al, başabaş ve iz süren stop ile yönetir. PROTECT, günlük zarar, düşüş veya kâr hedefi kuralına ulaşıldığında işlemleri kapatır. COPY, aynı bilgisayardaki MT4 ve MT5 terminalleri arasında işlem kopyalar ve Telegram kanallarındaki sinyalleri okur. JOURNAL istatistiklerinizi gösterir, CHART haberler, piyasa tarayıcısı ve Renko grafikleri ekler, SIM geçmiş fiyatlarla pratik yapmanızı sağlar, SETUP ise ayarlarınızı profil olarak kaydeder. İki sürüm de ücretsiz demosuyla MQL5 Market'te. Panel bir araçtır ve herhangi bir sonuç vaat etmez."
     },
     buyLinks: ALL_UTILITY_LINKS,
+    relatedPage: {
+      path: "/technolog-link",
+      label: { en: "Get Technolog Link", fa: "دریافت تکنولاگ لینک", tr: "Technolog Link'i indir" },
+      note: { en: "Free Windows app for Telegram signals", fa: "برنامهٔ رایگان ویندوز برای سیگنال‌های تلگرام", tr: "Telegram sinyalleri için ücretsiz Windows uygulaması" }
+    },
     tags: ["MQL4", "MQL5", "MetaTrader", "Risk Management", "Trade Copier", "Telegram Signals", "News Filter", "Expert Advisor"],
     phases: [
       { key: "market_research", progress: 100, status: "completed" },
@@ -1056,6 +1067,31 @@ export const projects: Project[] = [
       { type: "image", url: "/images/projects/all-utility-v1/au-scan.jpg", alt: "All Utility V1: Scan tab", caption: { en: "SCAN: RSI and EMA signals for every symbol in Market Watch", fa: "SCAN: سیگنال‌های RSI و EMA برای همهٔ نمادهای Market Watch", tr: "SCAN: Market Watch'taki tüm semboller için RSI ve EMA sinyalleri" } },
       { type: "image", url: "/images/projects/all-utility-v1/au-renko.jpg", alt: "All Utility V1: Renko chart", caption: { en: "CUSTOM: Renko, range and tick charts", fa: "CUSTOM: چارت‌های رنکو، رنج و تیک", tr: "CUSTOM: Renko, range ve tick grafikleri" } },
       { type: "image", url: "/images/projects/all-utility-v1/au-sim.jpg", alt: "All Utility V1: Sim tab", caption: { en: "SIM: practise by hand on past prices in the Strategy Tester", fa: "SIM: تمرین معاملهٔ دستی روی قیمت‌های گذشته در Strategy Tester", tr: "SIM: Strategy Tester'da geçmiş fiyatlarla elle işlem pratiği" } }
+    ]
+  },
+  {
+    slug: "technolog-link",
+    path: "/technolog-link",
+    thumbnail: "/images/projects/thumbs/technolog-link-sq.jpg",
+    categories: ["trading", "software"],
+    title: {
+      en: "Technolog Link — Telegram Signals to MetaTrader",
+      fa: "تکنولاگ لینک — سیگنال‌های تلگرام در متاتریدر",
+      tr: "Technolog Link — Telegram Sinyalleri MetaTrader'da"
+    },
+    summary: {
+      en: "A free Windows app that reads the Telegram channels you are in, private ones too, and passes new signals to the All Utility V1 panel, which trades them in MetaTrader 4 or 5.",
+      fa: "برنامهٔ رایگان ویندوز که پیام‌های کانال‌های تلگرام شما، حتی کانال‌های خصوصی، را می‌خواند و سیگنال‌های جدید را به پنل All Utility V1 می‌فرستد تا در متاتریدر ۴ یا ۵ معامله شوند.",
+      tr: "Üyesi olduğunuz Telegram kanallarını, özel olanlar dahil, okuyan ve yeni sinyalleri All Utility V1 paneline ileten ücretsiz Windows uygulaması. Panel bu sinyalleri MetaTrader 4 veya 5'te işleme dönüştürür."
+    },
+    tags: ["Telegram", "Windows", "Python", "MetaTrader", "Trading Signals"],
+    phases: [
+      { key: "market_research", progress: 100, status: "completed" },
+      { key: "architecture_design", progress: 100, status: "completed" },
+      { key: "core_backend", progress: 100, status: "completed" },
+      { key: "ui_integration", progress: 100, status: "completed" },
+      { key: "evaluation_qa", progress: 100, status: "completed" },
+      { key: "deployment_scale", progress: 100, status: "completed" }
     ]
   }
 ];

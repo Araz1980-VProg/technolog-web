@@ -3,7 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import Link from "next/link";
 import Image from "next/image";
 import { Printer, Sparkles, ArrowRight } from "lucide-react";
-import { projects } from "@/data/projects";
+import { projects, projectPath } from "@/data/projects";
 
 export default async function HomePage({
   params,
@@ -103,7 +103,7 @@ function HomeContent({ locale }: { locale: string }) {
           {projects.map((item) => (
             <Link
               key={item.slug}
-              href={`/${locale}/projects/${item.slug}`}
+              href={`/${locale}${projectPath(item)}`}
               className="block cursor-pointer p-6 rounded-2xl border border-zinc-800 bg-zinc-900/40 hover:border-cyan-500/50 hover:bg-zinc-900/80 transition-all group"
             >
               <div>

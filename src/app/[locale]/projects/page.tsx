@@ -4,7 +4,7 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useLocale } from 'next-intl';
-import { projects, PROJECT_CATEGORIES } from '@/data/projects';
+import { projects, projectPath, PROJECT_CATEGORIES } from '@/data/projects';
 import ProjectProgressBar from '@/components/ProjectProgressBar';
 
 export default function ProjectsPage() {
@@ -98,7 +98,7 @@ export default function ProjectsPage() {
           {filteredProjects.map((item) => (
             <Link
               key={item.slug}
-              href={`/${currentLocale}/projects/${item.slug}`}
+              href={`/${currentLocale}${projectPath(item)}`}
               className="group block p-6 border border-zinc-900 rounded-xl bg-zinc-950/40 hover:border-zinc-700 hover:bg-zinc-900/30 transition-all flex flex-col justify-between"
             >
               <div className="flex items-start gap-4">
