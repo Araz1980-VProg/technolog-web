@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { setRequestLocale } from 'next-intl/server';
-import { BookOpen, Download, ShieldCheck } from 'lucide-react';
+import { BookOpen, Download, ShieldCheck, ShoppingCart } from 'lucide-react';
 import { content, type LinkLocale } from './content';
+import { ALL_UTILITY_LINKS } from '@/data/projects';
 
 // Replace these together with the files in public/downloads.
 const APP = {
@@ -60,6 +61,20 @@ export default async function TechnologLinkPage({ params }: PageProps) {
               {t.version} <bdi>{APP.version}</bdi> · <bdi>{APP.size}</bdi> · {t.system}
             </p>
             <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm leading-relaxed text-amber-100">{t.needs}</p>
+            <div className="flex flex-wrap gap-3">
+              {ALL_UTILITY_LINKS.map((b) => (
+                <a
+                  key={b.url}
+                  href={b.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/40 px-4 py-2 text-sm font-semibold text-cyan-300 transition-colors hover:border-cyan-400 hover:text-cyan-200"
+                >
+                  <ShoppingCart className="h-4 w-4 shrink-0" />
+                  {b.label[locale as LinkLocale] ?? b.label.en}
+                </a>
+              ))}
+            </div>
           </div>
 
           <Image

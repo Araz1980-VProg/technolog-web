@@ -31,7 +31,7 @@ export const content: Record<LinkLocale, LinkContent> = {
     guide: 'Read the guide (PDF)',
     version: 'Version',
     system: 'Windows 10 or later, 64-bit',
-    needs: 'Technolog Link does not trade by itself. It needs the All Utility V1 panel, which is coming to the MQL5 Market.',
+    needs: 'Technolog Link does not trade by itself. It needs the All Utility V1 panel, which is on the MQL5 Market.',
     startTitle: 'Get started',
     steps: [
       { title: 'Open the app', body: 'Put it on the same computer or VPS as MetaTrader. There is nothing to install.' },
@@ -67,7 +67,7 @@ export const content: Record<LinkLocale, LinkContent> = {
     guide: 'راهنما (PDF انگلیسی)',
     version: 'نسخهٔ',
     system: 'ویندوز ۱۰ یا جدیدتر، ۶۴ بیتی',
-    needs: 'تکنولاگ لینک به‌تنهایی معامله نمی‌کند. برای کار با آن به پنل All Utility V1 نیاز دارید که به‌زودی در MQL5 Market عرضه می‌شود.',
+    needs: 'تکنولاگ لینک به‌تنهایی معامله نمی‌کند. برای کار با آن به پنل All Utility V1 نیاز دارید که در MQL5 Market موجود است.',
     startTitle: 'شروع کار',
     steps: [
       { title: 'برنامه را باز کنید', body: 'آن را روی همان کامپیوتر یا VPS بگذارید که متاتریدر روی آن است. نیازی به نصب ندارد.' },
@@ -103,7 +103,7 @@ export const content: Record<LinkLocale, LinkContent> = {
     guide: 'Kılavuz (İngilizce PDF)',
     version: 'Sürüm',
     system: 'Windows 10 veya üzeri, 64 bit',
-    needs: "Technolog Link tek başına işlem açmaz. Yakında MQL5 Market'te satışa çıkacak All Utility V1 paneliyle birlikte çalışır.",
+    needs: "Technolog Link tek başına işlem açmaz. MQL5 Market'te satılan All Utility V1 paneliyle birlikte çalışır.",
     startTitle: 'Başlangıç',
     steps: [
       { title: 'Uygulamayı açın', body: "MetaTrader'ın çalıştığı bilgisayara veya VPS'e koyun. Kurulum gerekmez." },

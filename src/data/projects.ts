@@ -115,6 +115,11 @@ export interface Project {
   details?: { title: LocalizedText; body: LocalizedText }[];
 }
 
+export const ALL_UTILITY_LINKS = [
+  { platform: "MetaTrader 4", url: "https://www.mql5.com/en/market/product/220123", label: { en: "Buy for MT4", fa: "خرید نسخه MT4", tr: "MT4 için satın al" } },
+  { platform: "MetaTrader 5", url: "https://www.mql5.com/en/market/product/220127", label: { en: "Buy for MT5", fa: "خرید نسخه MT5", tr: "MT5 için satın al" } }
+];
+
 export const projects: Project[] = [
   {
     slug: "technolog-smart-farm-nodes",
@@ -1018,42 +1023,39 @@ export const projects: Project[] = [
     ]
   },
   {
-    slug: "technolog-trade-manager",
-    thumbnail: "/images/projects/thumbs/technolog-trade-manager-sq.jpg",
+    slug: "all-utility-v1",
+    thumbnail: "/images/projects/thumbs/all-utility-v1-sq.jpg",
     categories: ["trading", "software"],
     title: {
-      en: "Technolog Trade Manager — MetaTrader 4/5 Trading Panel",
-      fa: "تکنولاگ ترید منیجر — پنل معامله‌گری متاتریدر ۴ و ۵",
-      tr: "Technolog Trade Manager — MetaTrader 4/5 İşlem Paneli"
+      en: "All Utility V1 — MetaTrader 4/5 Trading Panel",
+      fa: "All Utility V1 — پنل معامله‌گری متاتریدر ۴ و ۵",
+      tr: "All Utility V1 — MetaTrader 4/5 İşlem Paneli"
     },
     summary: {
-      en: "A trade manager panel for MetaTrader 4 and 5 that sits on the chart and does the routine work of manual trading. It sizes each trade from the risk you choose, lets you place entry, stop-loss and take-profit by dragging lines, and then manages open trades with breakeven, trailing stop, partial close and hidden (stealth) SL/TP. It adds one-click close tools, a daily loss/profit guard, grid, martingale and hedge tools, and a news filter that pauses new trades around high-, medium- or low-impact events and draws them on the chart. A STATS tab and an account report show profit factor, drawdown, Sharpe ratio and other tester-style figures for the live account. A Basic/Advanced switch keeps the panel simple for beginners. One source compiles for both MT4 and MT5, and both versions are available on the MQL5 Market.",
-      fa: "پنل مدیریت معامله برای متاتریدر ۴ و ۵ که روی چارت قرار می‌گیرد و کارهای تکراری معامله دستی را انجام می‌دهد. حجم هر معامله را از ریسک انتخابی شما حساب می‌کند، ورود، حد ضرر و حد سود را با کشیدن خطوط روی چارت تنظیم می‌کند و سپس معاملات باز را با سربه‌سر، حد ضرر متحرک، بستن بخشی و SL/TP مخفی مدیریت می‌کند. ابزارهای بستن یک‌کلیکی، محافظ سود و زیان روزانه، گرید، مارتینگل و هج دارد و فیلتر اخبار، معاملات جدید را در اطراف رویدادهای با اهمیت بالا، متوسط یا کم متوقف می‌کند و آن‌ها را روی چارت نشان می‌دهد. تب آمار و گزارش حساب، فاکتور سود، افت سرمایه، نسبت شارپ و دیگر شاخص‌های گزارش تستر را برای حساب واقعی نشان می‌دهد. کلید ساده/پیشرفته پنل را برای تازه‌کارها ساده نگه می‌دارد. یک سورس برای هر دو MT4 و MT5 کامپایل می‌شود و هر دو نسخه در MQL5 Market عرضه شده‌اند.",
-      tr: "MetaTrader 4 ve 5 için grafik üzerinde duran ve manuel işlemin rutin işlerini yapan bir işlem yönetim paneli. Her işlemin lotunu seçtiğiniz riske göre hesaplar, giriş, zarar durdur ve kâr al seviyelerini çizgileri sürükleyerek ayarlatır, ardından açık işlemleri başabaş, iz süren stop, kısmi kapanış ve gizli SL/TP ile yönetir. Tek tıkla kapatma araçları, günlük zarar/kâr koruması, grid, martingale ve hedge araçları ekler; haber filtresi yüksek, orta veya düşük etkili olaylar çevresinde yeni işlemleri durdurur ve bunları grafikte gösterir. STATS sekmesi ve hesap raporu, canlı hesap için kâr faktörü, düşüş, Sharpe oranı ve diğer test raporu değerlerini gösterir. Basit/Gelişmiş anahtarı paneli yeni başlayanlar için sade tutar. Tek kaynak kod hem MT4 hem MT5 için derlenir ve iki sürüm de MQL5 Market'te satışta."
+      en: "All Utility V1 puts seven trading modules in one panel on the MetaTrader chart. TRADE sizes each trade from your risk and manages it with several take profits, breakeven and trailing stop. PROTECT closes trades when a daily loss, drawdown or profit target rule is reached. COPY copies trades between MT4 and MT5 terminals on the same computer and reads signals from Telegram channels. JOURNAL shows your statistics, CHART adds news, a market scanner and Renko charts, SIM lets you practise on past prices, and SETUP saves your settings as profiles. Both versions are on the MQL5 Market with a free demo. The panel is a tool and does not promise any result.",
+      fa: "All Utility V1 هفت ماژول معاملاتی را در یک پنل روی چارت متاتریدر جمع کرده است. TRADE حجم هر معامله را از ریسک شما حساب می‌کند و آن را با چند حد سود، سربه‌سر و حد ضرر متحرک مدیریت می‌کند. PROTECT با رسیدن به حد زیان روزانه، افت سرمایه یا هدف سود، معاملات را می‌بندد. COPY معاملات را بین ترمینال‌های MT4 و MT5 روی یک کامپیوتر کپی می‌کند و سیگنال‌ها را از کانال‌های تلگرام می‌خواند. JOURNAL آمار شما را نشان می‌دهد، CHART اخبار، اسکنر بازار و چارت رنکو را اضافه می‌کند، SIM امکان تمرین روی قیمت‌های گذشته را می‌دهد و SETUP تنظیمات را به صورت پروفایل ذخیره می‌کند. هر دو نسخه با دموی رایگان در MQL5 Market موجود است. این پنل یک ابزار است و هیچ نتیجه‌ای را تضمین نمی‌کند.",
+      tr: "All Utility V1, yedi işlem modülünü MetaTrader grafiğindeki tek bir panelde toplar. TRADE her işlemin lotunu riskinize göre hesaplar ve işlemi birden çok kâr al, başabaş ve iz süren stop ile yönetir. PROTECT, günlük zarar, düşüş veya kâr hedefi kuralına ulaşıldığında işlemleri kapatır. COPY, aynı bilgisayardaki MT4 ve MT5 terminalleri arasında işlem kopyalar ve Telegram kanallarındaki sinyalleri okur. JOURNAL istatistiklerinizi gösterir, CHART haberler, piyasa tarayıcısı ve Renko grafikleri ekler, SIM geçmiş fiyatlarla pratik yapmanızı sağlar, SETUP ise ayarlarınızı profil olarak kaydeder. İki sürüm de ücretsiz demosuyla MQL5 Market'te. Panel bir araçtır ve herhangi bir sonuç vaat etmez."
     },
-    buyLinks: [
-      { platform: "MetaTrader 4", url: "https://www.mql5.com/en/market/product/219004", label: { en: "Buy for MT4", fa: "خرید نسخه MT4", tr: "MT4 için satın al" } },
-      { platform: "MetaTrader 5", url: "https://www.mql5.com/en/market/product/219009", label: { en: "Buy for MT5", fa: "خرید نسخه MT5", tr: "MT5 için satın al" } }
-    ],
-    tags: ["MQL4", "MQL5", "MetaTrader", "Trade Manager", "Risk Management", "News Filter", "Expert Advisor"],
+    buyLinks: ALL_UTILITY_LINKS,
+    tags: ["MQL4", "MQL5", "MetaTrader", "Risk Management", "Trade Copier", "Telegram Signals", "News Filter", "Expert Advisor"],
     phases: [
       { key: "market_research", progress: 100, status: "completed" },
       { key: "architecture_design", progress: 100, status: "completed" },
       { key: "core_backend", progress: 100, status: "completed" },
       { key: "ui_integration", progress: 100, status: "completed" },
-      { key: "evaluation_qa", progress: 70, status: "in_progress" },
+      { key: "evaluation_qa", progress: 100, status: "completed" },
       { key: "deployment_scale", progress: 100, status: "completed" }
     ],
     media: [
-      { type: "image", url: "/images/projects/technolog-trade-manager/ttm-trade.jpg", alt: "Technolog Trade Manager trade tab", caption: { en: "TRADE: risk-based lot size and drag-and-drop entry, SL and TP lines", fa: "TRADE: حجم بر اساس ریسک و خطوط ورود، حد ضرر و حد سود قابل کشیدن روی چارت", tr: "TRADE: riske göre lot ve grafikte sürüklenebilir giriş, SL ve TP çizgileri" } },
-      { type: "image", url: "/images/projects/technolog-trade-manager/ttm-manage.jpg", alt: "Manage tab", caption: { en: "MANAGE: breakeven, trailing stop, partial close and stealth SL/TP; each title is its on/off switch", fa: "MANAGE: سربه‌سر، حد ضرر متحرک، بستن بخشی و SL/TP مخفی؛ عنوان هر سرویس کلید روشن/خاموش آن است", tr: "MANAGE: başabaş, iz süren stop, kısmi kapanış ve gizli SL/TP; her başlık kendi aç/kapa düğmesi" } },
-      { type: "image", url: "/images/projects/technolog-trade-manager/ttm-orders.jpg", alt: "Orders tab", caption: { en: "ORDERS: every open trade and pending order of the chart in one list", fa: "ORDERS: همه معاملات باز و سفارش‌های معلق چارت در یک فهرست", tr: "ORDERS: grafiğin tüm açık işlemleri ve bekleyen emirleri tek listede" } },
-      { type: "image", url: "/images/projects/technolog-trade-manager/ttm-auto.jpg", alt: "Auto tab", caption: { en: "AUTO: daily loss/profit guard and automations", fa: "AUTO: محافظ سود و زیان روزانه و اتوماسیون‌ها", tr: "AUTO: günlük zarar/kâr koruması ve otomasyonlar" } },
-      { type: "image", url: "/images/projects/technolog-trade-manager/ttm-grid.jpg", alt: "Grid tab", caption: { en: "GRID: grid, martingale and hedge tools (Advanced mode)", fa: "GRID: ابزارهای گرید، مارتینگل و هج (حالت پیشرفته)", tr: "GRID: grid, martingale ve hedge araçları (Gelişmiş mod)" } },
-      { type: "image", url: "/images/projects/technolog-trade-manager/ttm-news.jpg", alt: "News tab", caption: { en: "NEWS: high/medium/low impact filters with their own minutes, and colour-coded news lines on the chart", fa: "NEWS: فیلتر اخبار با اهمیت بالا، متوسط و کم، هرکدام با دقیقه‌های جداگانه، و خطوط رنگی اخبار روی چارت", tr: "NEWS: kendi dakikalarıyla yüksek/orta/düşük etkili haber filtreleri ve grafikte renkli haber çizgileri" } },
-      { type: "image", url: "/images/projects/technolog-trade-manager/ttm-close.jpg", alt: "Close tab", caption: { en: "CLOSE: one-click close of all, buys, sells, profit or loss trades", fa: "CLOSE: بستن یک‌کلیکی همه، خریدها، فروش‌ها، سودده‌ها یا زیان‌ده‌ها", tr: "CLOSE: tek tıkla hepsini, alışları, satışları, kârdakileri veya zarardakileri kapat" } },
-      { type: "image", url: "/images/projects/technolog-trade-manager/ttm-report.jpg", alt: "Stats and account report", caption: { en: "STATS: live dashboard plus an account report with profit factor, drawdown, Sharpe ratio and more", fa: "STATS: داشبورد زنده و گزارش حساب با فاکتور سود، افت سرمایه، نسبت شارپ و موارد دیگر", tr: "STATS: canlı pano ve kâr faktörü, düşüş, Sharpe oranı gibi değerlerle hesap raporu" } },
-      { type: "image", url: "/images/projects/technolog-trade-manager/ttm-basic.jpg", alt: "Basic view", caption: { en: "Basic mode keeps only the essentials: trade, news, close and stats", fa: "حالت ساده فقط موارد اصلی را نشان می‌دهد: معامله، اخبار، بستن و آمار", tr: "Basit mod yalnızca temel sekmeleri gösterir: işlem, haber, kapanış ve istatistik" } }
+      { type: "image", url: "/images/projects/all-utility-v1/au-trade.jpg", alt: "All Utility V1: Trade tab", caption: { en: "TRADE: lot size from your risk, with entry, SL and TP lines you drag on the chart", fa: "TRADE: حجم بر اساس ریسک شما، با خطوط ورود، حد ضرر و حد سود که روی چارت می‌کشید", tr: "TRADE: riskinize göre lot ve grafikte sürüklediğiniz giriş, SL ve TP çizgileri" } },
+      { type: "image", url: "/images/projects/all-utility-v1/au-tps.jpg", alt: "All Utility V1: Take profits tab", caption: { en: "TPs: up to three targets, each closing its own share of the trade", fa: "TPs: تا سه هدف که هرکدام بخشی از معامله را می‌بندد", tr: "TPs: her biri işlemin bir bölümünü kapatan en fazla üç hedef" } },
+      { type: "image", url: "/images/projects/all-utility-v1/au-protect.jpg", alt: "All Utility V1: Protect tab", caption: { en: "PROTECT: daily loss, drawdown and profit target rules for the whole account", fa: "PROTECT: قوانین زیان روزانه، افت سرمایه و هدف سود برای کل حساب", tr: "PROTECT: tüm hesap için günlük zarar, düşüş ve kâr hedefi kuralları" } },
+      { type: "image", url: "/images/projects/all-utility-v1/au-copy.jpg", alt: "All Utility V1: Copy tab", caption: { en: "COPY: copies trades between MT4 and MT5 terminals on the same computer", fa: "COPY: کپی معاملات بین ترمینال‌های MT4 و MT5 روی یک کامپیوتر", tr: "COPY: aynı bilgisayardaki MT4 ve MT5 terminalleri arasında işlem kopyalar" } },
+      { type: "image", url: "/images/projects/all-utility-v1/au-signals.jpg", alt: "All Utility V1: Signals tab", caption: { en: "SIGNALS: trades signals from Telegram channels, including follow-up messages", fa: "SIGNALS: معاملهٔ سیگنال‌های کانال‌های تلگرام، همراه با پیام‌های بعدی آن‌ها", tr: "SIGNALS: Telegram kanallarındaki sinyalleri, takip mesajlarıyla birlikte işleme dönüştürür" } },
+      { type: "image", url: "/images/projects/all-utility-v1/au-news.jpg", alt: "All Utility V1: News tab", caption: { en: "NEWS: pauses new trades around events and marks them on the chart", fa: "NEWS: توقف معاملات جدید در اطراف اخبار و نمایش آن‌ها روی چارت", tr: "NEWS: haberler çevresinde yeni işlemleri durdurur ve haberleri grafikte gösterir" } },
+      { type: "image", url: "/images/projects/all-utility-v1/au-scan.jpg", alt: "All Utility V1: Scan tab", caption: { en: "SCAN: RSI and EMA signals for every symbol in Market Watch", fa: "SCAN: سیگنال‌های RSI و EMA برای همهٔ نمادهای Market Watch", tr: "SCAN: Market Watch'taki tüm semboller için RSI ve EMA sinyalleri" } },
+      { type: "image", url: "/images/projects/all-utility-v1/au-renko.jpg", alt: "All Utility V1: Renko chart", caption: { en: "CUSTOM: Renko, range and tick charts", fa: "CUSTOM: چارت‌های رنکو، رنج و تیک", tr: "CUSTOM: Renko, range ve tick grafikleri" } },
+      { type: "image", url: "/images/projects/all-utility-v1/au-sim.jpg", alt: "All Utility V1: Sim tab", caption: { en: "SIM: practise by hand on past prices in the Strategy Tester", fa: "SIM: تمرین معاملهٔ دستی روی قیمت‌های گذشته در Strategy Tester", tr: "SIM: Strategy Tester'da geçmiş fiyatlarla elle işlem pratiği" } }
     ]
   }
 ];
